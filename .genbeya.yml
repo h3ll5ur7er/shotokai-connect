@@ -1,0 +1,11 @@
+name: shotokai-connect
+wikiRoot: docs
+wikiHome: Home.md
+taskRoot: tasks
+taskPrefix: SKS
+statuses:
+  - backlog
+  - todo
+  - in-progress
+  - review
+  - done
