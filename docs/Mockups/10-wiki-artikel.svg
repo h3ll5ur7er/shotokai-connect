@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 804" width="384" height="804" font-family="Inter, 'Ubuntu Sans', Ubuntu, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs><clipPath id="scr"><rect x="0" y="0" width="360" height="780" rx="30"/></clipPath></defs>
+<rect x="0" y="0" width="384" height="804" fill="#16181B" rx="42"/>
+<g transform="translate(12,12)" clip-path="url(#scr)">
+<rect x="0" y="0" width="360" height="780" fill="#F6F4F0"/>
+<rect x="0" y="0" width="360" height="60" fill="#FFFFFF"/>
+<line x1="0" y1="60" x2="360" y2="60" stroke="#E4E1DB" stroke-width="1"/>
+<path d="M24 22 L16 30 L24 38" fill="none" stroke="#1F4E5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="35" font-size="14" font-weight="400" fill="#1F4E5F">Wiki</text>
+<text x="200.0" y="36" font-size="16" font-weight="600" fill="#1F2328" text-anchor="middle"></text>
+<text x="340" y="36" font-size="14" font-weight="600" fill="#1F4E5F" text-anchor="end">Bearbeiten</text>
+<text x="20" y="96" font-size="21" font-weight="700" fill="#1F2328">Mae-Geri: Hüfte und</text>
+<text x="20" y="122" font-size="21" font-weight="700" fill="#1F2328">Standbein</text>
+<rect x="20" y="136" width="58.95756000000001" height="22" fill="#E3F1E8" rx="11"/>
+<text x="49.47878" y="151.5" font-size="11.5" font-weight="600" fill="#2F7D4F" text-anchor="middle">Geprüft</text>
+<text x="86.95756" y="151.5" font-size="12" font-weight="400" fill="#6B7280">Version 3 · Freigabe TK, 02.12.2026</text>
+<rect x="16" y="168" width="328" height="52" fill="#FBF1DC" rx="10"/>
+<text x="30" y="190" font-size="12.5" font-weight="600" fill="#9A6410">Version 4 wartet auf Prüfung.</text>
+<text x="30" y="208" font-size="12.5" font-weight="600" fill="#1F4E5F">Ungeprüfte Fassung ansehen</text>
+<text x="20" y="244" font-size="12.5" font-weight="400" fill="#6B7280">Anna Keller · erstellt 12.10.2026</text>
+<text x="20" y="262" font-size="12.5" font-weight="400" fill="#6B7280">zuletzt geändert 09.01.2027 von Jonas Meier</text>
+<line x1="20" y1="277" x2="340" y2="277" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="306" font-size="17" font-weight="700" fill="#1F2328">Ausgangslage</text>
+<text x="20" y="332" font-size="14" font-weight="400" fill="#1F2328">Der Mae-Geri ist ein gerader Fusstritt nach vorne.</text>
+<text x="20" y="353" font-size="14" font-weight="400" fill="#1F2328">In diesem Beitrag beschreibe ich, worauf ich beim</text>
+<text x="20" y="374" font-size="14" font-weight="400" fill="#1F2328">Standbein und bei der Hüfte achte, und welche</text>
+<text x="20" y="395" font-size="14" font-weight="400" fill="#1F2328">Fehler ich bei mir selbst oft beobachte.</text>
+<rect x="20" y="424" width="320" height="150" fill="#DAD6CE" rx="10"/>
+<circle cx="180" cy="499" r="24" fill="#FFFFFF"/>
+<path d="M173 487 L192 499 L173 511 Z" fill="#1F4E5F" stroke="#1F4E5F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="562" font-size="12" font-weight="600" fill="#FFFFFF">Video · 0:42</text>
+<text x="20" y="606" font-size="17" font-weight="700" fill="#1F2328">Standbein</text>
+<text x="20" y="632" font-size="14" font-weight="400" fill="#1F2328">Das Knie des Standbeins bleibt leicht gebeugt …</text>
+<rect x="20" y="660" width="76.793" height="28" fill="#E3EEF1" rx="14" stroke="#E3EEF1" stroke-width="1"/>
+<text x="58.3965" y="679" font-size="13" font-weight="400" fill="#1F4E5F" text-anchor="middle">Mae-Geri</text>
+<rect x="104.793" y="660" width="57.527" height="28" fill="#E3EEF1" rx="14" stroke="#E3EEF1" stroke-width="1"/>
+<text x="133.5565" y="679" font-size="13" font-weight="400" fill="#1F4E5F" text-anchor="middle">Kihon</text>
+<rect x="170.32" y="660" width="84.67099999999999" height="28" fill="#E3EEF1" rx="14" stroke="#E3EEF1" stroke-width="1"/>
+<text x="212.6555" y="679" font-size="13" font-weight="400" fill="#1F4E5F" text-anchor="middle">Beinarbeit</text>
+<text x="340" y="679" font-size="13" font-weight="600" fill="#1F4E5F" text-anchor="end">Versionen</text>
+<rect x="0" y="716" width="360" height="64" fill="#FFFFFF"/>
+<line x1="0" y1="716" x2="360" y2="716" stroke="#E4E1DB" stroke-width="1"/>
+<path d="M36 737 L45 729 L54 737 M39 735 V744 H51 V735" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Start</text>
+<path d="M127 731 H143 V744 H127 Z M127 735 H143 M131 728 V732 M139 728 V732" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="135" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Kalender</text>
+<path d="M217 730 H230 A3 3 0 0 1 233 733 V744 H217 Z M221 735 H229 M221 739 H227" fill="none" stroke="#1F4E5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225" y="764" font-size="11" font-weight="600" fill="#1F4E5F" text-anchor="middle">Wiki</text>
+<circle cx="308" cy="737" r="1.8" fill="#6B7280"/>
+<circle cx="315" cy="737" r="1.8" fill="#6B7280"/>
+<circle cx="322" cy="737" r="1.8" fill="#6B7280"/>
+<text x="315" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Mehr</text>
+</g>
+</svg>

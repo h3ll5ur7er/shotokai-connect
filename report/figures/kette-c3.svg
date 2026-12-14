@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 698" width="640" height="698" font-family="'Ubuntu Sans', Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<rect x="0" y="0" width="640" height="698" fill="#FFFFFF"/>
+<text x="25" y="102" font-size="10.5" font-weight="600" fill="#6B7280" transform="rotate(-52 25 102)">Trainingsleitung</text>
+<line x1="22" y1="112" x2="22" y2="668" stroke="#D9D5CD" stroke-width="1" stroke-linecap="round"/>
+<circle cx="22" cy="112" r="2.6" fill="#6B7280"/>
+<text x="49" y="102" font-size="10.5" font-weight="600" fill="#6B7280" transform="rotate(-52 49 102)">Web-App</text>
+<line x1="46" y1="112" x2="46" y2="668" stroke="#D9D5CD" stroke-width="1" stroke-linecap="round"/>
+<circle cx="46" cy="112" r="2.6" fill="#6B7280"/>
+<text x="73" y="102" font-size="10.5" font-weight="600" fill="#6B7280" transform="rotate(-52 73 102)">Handy-Speicher</text>
+<line x1="70" y1="112" x2="70" y2="668" stroke="#D9D5CD" stroke-width="1" stroke-linecap="round"/>
+<circle cx="70" cy="112" r="2.6" fill="#6B7280"/>
+<text x="97" y="102" font-size="10.5" font-weight="600" fill="#6B7280" transform="rotate(-52 97 102)">API-Endpunkt</text>
+<line x1="94" y1="112" x2="94" y2="668" stroke="#D9D5CD" stroke-width="1" stroke-linecap="round"/>
+<circle cx="94" cy="112" r="2.6" fill="#6B7280"/>
+<text x="121" y="102" font-size="10.5" font-weight="600" fill="#9A6410" transform="rotate(-52 121 102)">Security</text>
+<line x1="118" y1="112" x2="118" y2="668" stroke="#D9D5CD" stroke-width="1" stroke-linecap="round"/>
+<circle cx="118" cy="112" r="2.6" fill="#9A6410"/>
+<text x="145" y="102" font-size="10.5" font-weight="600" fill="#1F4E5F" transform="rotate(-52 145 102)">AttendanceManager</text>
+<line x1="142" y1="112" x2="142" y2="668" stroke="#D9D5CD" stroke-width="1" stroke-linecap="round"/>
+<circle cx="142" cy="112" r="2.6" fill="#1F4E5F"/>
+<text x="169" y="102" font-size="10.5" font-weight="600" fill="#2F7D4F" transform="rotate(-52 169 102)">TrainingAccess</text>
+<line x1="166" y1="112" x2="166" y2="668" stroke="#D9D5CD" stroke-width="1" stroke-linecap="round"/>
+<circle cx="166" cy="112" r="2.6" fill="#2F7D4F"/>
+<text x="193" y="102" font-size="10.5" font-weight="600" fill="#2F7D4F" transform="rotate(-52 193 102)">MemberAccess</text>
+<line x1="190" y1="112" x2="190" y2="668" stroke="#D9D5CD" stroke-width="1" stroke-linecap="round"/>
+<circle cx="190" cy="112" r="2.6" fill="#2F7D4F"/>
+<text x="217" y="102" font-size="10.5" font-weight="600" fill="#9A6410" transform="rotate(-52 217 102)">Audit</text>
+<line x1="214" y1="112" x2="214" y2="668" stroke="#D9D5CD" stroke-width="1" stroke-linecap="round"/>
+<circle cx="214" cy="112" r="2.6" fill="#9A6410"/>
+<text x="241" y="102" font-size="10.5" font-weight="600" fill="#9A6410" transform="rotate(-52 241 102)">Events</text>
+<line x1="238" y1="112" x2="238" y2="668" stroke="#D9D5CD" stroke-width="1" stroke-linecap="round"/>
+<circle cx="238" cy="112" r="2.6" fill="#9A6410"/>
+<rect x="6" y="118.0" width="628" height="19" fill="#E3EEF1" rx="4"/>
+<text x="14" y="131.5" font-size="10.5" font-weight="600" fill="#1F4E5F">Vor dem Training, mit Verbindung</text>
+<line x1="46" y1="150.5" x2="89" y2="150.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="46" cy="150.5" r="2.4" fill="#1F2328"/>
+<polygon points="94,150.5 87.5,147.1 87.5,153.9" fill="#1F2328"/>
+<text x="284" y="154.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">1</text>
+<text x="291" y="154.5" font-size="10.5" font-weight="400" fill="#1F2328">Erfassungsblatt für das heutige Training anfordern</text>
+<line x1="94" y1="173.5" x2="113" y2="173.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="94" cy="173.5" r="2.4" fill="#1F2328"/>
+<polygon points="118,173.5 111.5,170.1 111.5,176.9" fill="#1F2328"/>
+<text x="284" y="177.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">2</text>
+<text x="291" y="177.5" font-size="10.5" font-weight="400" fill="#1F2328">Wer ruft auf?</text>
+<line x1="94" y1="196.5" x2="137" y2="196.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="94" cy="196.5" r="2.4" fill="#1F2328"/>
+<polygon points="142,196.5 135.5,193.1 135.5,199.9" fill="#1F2328"/>
+<text x="284" y="200.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">3</text>
+<text x="291" y="200.5" font-size="10.5" font-weight="400" fill="#1F2328">Erfassungsblatt holen</text>
+<line x1="142" y1="219.5" x2="123" y2="219.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="219.5" r="2.4" fill="#1F2328"/>
+<polygon points="118,219.5 124.5,216.1 124.5,222.9" fill="#1F2328"/>
+<text x="284" y="223.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">4</text>
+<text x="291" y="223.5" font-size="10.5" font-weight="400" fill="#1F2328">Darf die Person für dieses Training erfassen?</text>
+<line x1="142" y1="242.5" x2="161" y2="242.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="242.5" r="2.4" fill="#1F2328"/>
+<polygon points="166,242.5 159.5,239.1 159.5,245.9" fill="#1F2328"/>
+<text x="284" y="246.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">5</text>
+<text x="291" y="246.5" font-size="10.5" font-weight="400" fill="#1F2328">Training und bisherige Einträge lesen</text>
+<line x1="142" y1="265.5" x2="185" y2="265.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="265.5" r="2.4" fill="#1F2328"/>
+<polygon points="190,265.5 183.5,262.1 183.5,268.9" fill="#1F2328"/>
+<text x="284" y="269.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">6</text>
+<text x="291" y="269.5" font-size="10.5" font-weight="400" fill="#1F2328">Mitgliederliste lesen: nur Namen und Kennungen</text>
+<line x1="142" y1="288.5" x2="51" y2="288.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="288.5" r="2.4" fill="#1F2328"/>
+<polygon points="46,288.5 52.5,285.1 52.5,291.9" fill="#1F2328"/>
+<text x="284" y="292.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">7</text>
+<text x="291" y="292.5" font-size="10.5" font-weight="400" fill="#1F2328">Erfassungsblatt zurückgeben</text>
+<line x1="46" y1="311.5" x2="65" y2="311.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="46" cy="311.5" r="2.4" fill="#1F2328"/>
+<polygon points="70,311.5 63.5,308.1 63.5,314.9" fill="#1F2328"/>
+<text x="284" y="315.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">8</text>
+<text x="291" y="315.5" font-size="10.5" font-weight="400" fill="#1F2328">Erfassungsblatt aufbewahren</text>
+<rect x="6" y="325.0" width="628" height="19" fill="#E3EEF1" rx="4"/>
+<text x="14" y="338.5" font-size="10.5" font-weight="600" fill="#1F4E5F">In der Halle, allenfalls ohne Verbindung</text>
+<line x1="22" y1="357.5" x2="41" y2="357.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="22" cy="357.5" r="2.4" fill="#1F2328"/>
+<polygon points="46,357.5 39.5,354.1 39.5,360.9" fill="#1F2328"/>
+<text x="284" y="361.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">9</text>
+<text x="291" y="361.5" font-size="10.5" font-weight="400" fill="#1F2328">Mitglieder antippen, Gäste eintippen, Leitung nennen</text>
+<line x1="46" y1="380.5" x2="65" y2="380.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="46" cy="380.5" r="2.4" fill="#1F2328"/>
+<polygon points="70,380.5 63.5,377.1 63.5,383.9" fill="#1F2328"/>
+<text x="284" y="384.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">10</text>
+<text x="291" y="384.5" font-size="10.5" font-weight="400" fill="#1F2328">Pro Änderung einen Befehl mit eigener Kennung einreihen</text>
+<rect x="6" y="394.0" width="628" height="19" fill="#E3EEF1" rx="4"/>
+<text x="14" y="407.5" font-size="10.5" font-weight="600" fill="#1F4E5F">Sobald eine Verbindung besteht</text>
+<line x1="46" y1="426.5" x2="89" y2="426.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="46" cy="426.5" r="2.4" fill="#1F2328"/>
+<polygon points="94,426.5 87.5,423.1 87.5,429.9" fill="#1F2328"/>
+<text x="284" y="430.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">11</text>
+<text x="291" y="430.5" font-size="10.5" font-weight="400" fill="#1F2328">Eingereihte Befehle senden</text>
+<line x1="94" y1="449.5" x2="113" y2="449.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="94" cy="449.5" r="2.4" fill="#1F2328"/>
+<polygon points="118,449.5 111.5,446.1 111.5,452.9" fill="#1F2328"/>
+<text x="284" y="453.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">12</text>
+<text x="291" y="453.5" font-size="10.5" font-weight="400" fill="#1F2328">Wer ruft auf?</text>
+<line x1="94" y1="472.5" x2="137" y2="472.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="94" cy="472.5" r="2.4" fill="#1F2328"/>
+<polygon points="142,472.5 135.5,469.1 135.5,475.9" fill="#1F2328"/>
+<text x="284" y="476.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">13</text>
+<text x="291" y="476.5" font-size="10.5" font-weight="400" fill="#1F2328">Befehle anwenden</text>
+<line x1="142" y1="495.5" x2="161" y2="495.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="495.5" r="2.4" fill="#1F2328"/>
+<polygon points="166,495.5 159.5,492.1 159.5,498.9" fill="#1F2328"/>
+<text x="284" y="499.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">14</text>
+<text x="291" y="499.5" font-size="10.5" font-weight="400" fill="#1F2328">Training lesen</text>
+<line x1="142" y1="518.5" x2="123" y2="518.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="518.5" r="2.4" fill="#1F2328"/>
+<polygon points="118,518.5 124.5,515.1 124.5,521.9" fill="#1F2328"/>
+<text x="284" y="522.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">15</text>
+<text x="291" y="522.5" font-size="10.5" font-weight="400" fill="#1F2328">Darf die Person jetzt für dieses Training erfassen?</text>
+<line x1="142" y1="541.5" x2="185" y2="541.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="541.5" r="2.4" fill="#1F2328"/>
+<polygon points="190,541.5 183.5,538.1 183.5,544.9" fill="#1F2328"/>
+<text x="284" y="545.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">16</text>
+<text x="291" y="545.5" font-size="10.5" font-weight="400" fill="#1F2328">Waren die Personen an diesem Tag aktiv?</text>
+<line x1="142" y1="564.5" x2="161" y2="564.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="564.5" r="2.4" fill="#1F2328"/>
+<polygon points="166,564.5 159.5,561.1 159.5,567.9" fill="#1F2328"/>
+<text x="284" y="568.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">17</text>
+<text x="291" y="568.5" font-size="10.5" font-weight="400" fill="#1F2328">Einträge speichern, ohne Doppel; als durchgeführt markieren</text>
+<line x1="142" y1="587.5" x2="209" y2="587.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="587.5" r="2.4" fill="#1F2328"/>
+<polygon points="214,587.5 207.5,584.1 207.5,590.9" fill="#1F2328"/>
+<text x="284" y="591.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">18</text>
+<text x="291" y="591.5" font-size="10.5" font-weight="400" fill="#1F2328">Pro Befehl ein Eintrag: Serverzeit und gemeldete Handyzeit</text>
+<line x1="142" y1="610.5" x2="233" y2="610.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="610.5" r="2.4" fill="#1F2328"/>
+<polygon points="238,610.5 231.5,607.1 231.5,613.9" fill="#1F2328"/>
+<text x="284" y="614.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">19</text>
+<text x="291" y="614.5" font-size="10.5" font-weight="400" fill="#1F2328">Ereignis «Anwesenheit erfasst»</text>
+<line x1="142" y1="633.5" x2="51" y2="633.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="142" cy="633.5" r="2.4" fill="#1F2328"/>
+<polygon points="46,633.5 52.5,630.1 52.5,636.9" fill="#1F2328"/>
+<text x="284" y="637.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">20</text>
+<text x="291" y="637.5" font-size="10.5" font-weight="400" fill="#1F2328">Liste im neuen Stand, mit Einträgen anderer vereint</text>
+<line x1="46" y1="656.5" x2="65" y2="656.5" stroke="#1F2328" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="46" cy="656.5" r="2.4" fill="#1F2328"/>
+<polygon points="70,656.5 63.5,653.1 63.5,659.9" fill="#1F2328"/>
+<text x="284" y="660.5" font-size="10" font-weight="600" fill="#6B7280" text-anchor="end">21</text>
+<text x="291" y="660.5" font-size="10.5" font-weight="400" fill="#1F2328">Gesendete Befehle entfernen</text>
+<circle cx="15" cy="682.5" r="3" fill="#6B7280"/>
+<text x="23" y="686" font-size="9.5" font-weight="400" fill="#6B7280">Mensch, Oberfläche</text>
+<circle cx="127.253" cy="682.5" r="3" fill="#1F4E5F"/>
+<text x="135.253" y="686" font-size="9.5" font-weight="400" fill="#6B7280">Ablauf</text>
+<circle cx="182.4015" cy="682.5" r="3" fill="#2F7D4F"/>
+<text x="190.4015" y="686" font-size="9.5" font-weight="400" fill="#6B7280">Zugriff</text>
+<circle cx="238.8135" cy="682.5" r="3" fill="#9A6410"/>
+<text x="246.8135" y="686" font-size="9.5" font-weight="400" fill="#6B7280">Querschnitt</text>
+<text x="628" y="686" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end">gestrichelt: später, nicht in derselben Anfrage</text>
+</svg>

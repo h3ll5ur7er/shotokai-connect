@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 804" width="384" height="804" font-family="Inter, 'Ubuntu Sans', Ubuntu, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs><clipPath id="scr"><rect x="0" y="0" width="360" height="780" rx="30"/></clipPath></defs>
+<rect x="0" y="0" width="384" height="804" fill="#16181B" rx="42"/>
+<g transform="translate(12,12)" clip-path="url(#scr)">
+<rect x="0" y="0" width="360" height="780" fill="#F6F4F0"/>
+<rect x="0" y="0" width="360" height="60" fill="#FFFFFF"/>
+<line x1="0" y1="60" x2="360" y2="60" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="37" font-size="19" font-weight="600" fill="#1F2328">Kalender</text>
+<text x="340" y="36" font-size="14" font-weight="600" fill="#1F4E5F" text-anchor="end">Monat</text>
+<rect x="16" y="72" width="47.784279999999995" height="28" fill="#1F4E5F" rx="14" stroke="#1F4E5F" stroke-width="1"/>
+<text x="39.89214" y="91" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Alle</text>
+<rect x="71.78428" y="72" width="58.593" height="28" fill="#FFFFFF" rx="14" stroke="#E4E1DB" stroke-width="1"/>
+<text x="101.08078" y="91" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">Offen</text>
+<rect x="138.37727999999998" y="72" width="60.231" height="28" fill="#FFFFFF" rx="14" stroke="#E4E1DB" stroke-width="1"/>
+<text x="168.49277999999998" y="91" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">Meine</text>
+<rect x="206.60827999999998" y="72" width="79.614" height="28" fill="#FFFFFF" rx="14" stroke="#E4E1DB" stroke-width="1"/>
+<text x="246.41528" y="91" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">Abgesagt</text>
+<text x="20" y="128" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">JANUAR 2027</text>
+<rect x="0" y="140" width="360" height="62" fill="#FFFFFF"/>
+<line x1="16" y1="202" x2="360" y2="202" stroke="#E4E1DB" stroke-width="1"/>
+<text x="36" y="164" font-size="12" font-weight="600" fill="#6B7280" text-anchor="middle">Mo</text>
+<text x="36" y="186" font-size="19" font-weight="700" fill="#1F2328" text-anchor="middle">11</text>
+<text x="68" y="166" font-size="14.5" font-weight="600" fill="#1F2328">19:00–20:30 · Turnhalle A</text>
+<text x="68" y="186" font-size="13" font-weight="400" fill="#6B7280">Eva Steiner · 14 anwesend</text>
+<text x="344" y="186" font-size="11.5" font-weight="600" fill="#2F7D4F" text-anchor="end">Durchgeführt</text>
+<circle cx="255.47034000000002" cy="182" r="7" fill="#2F7D4F" stroke="#2F7D4F" stroke-width="2"/>
+<path d="M251.97034000000002 182 L254.47034000000002 184.8 L259.27034000000003 179.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="202" width="360" height="62" fill="#FFFFFF"/>
+<line x1="16" y1="264" x2="360" y2="264" stroke="#E4E1DB" stroke-width="1"/>
+<text x="36" y="226" font-size="12" font-weight="600" fill="#6B7280" text-anchor="middle">Di</text>
+<text x="36" y="248" font-size="19" font-weight="700" fill="#1F2328" text-anchor="middle">12</text>
+<text x="68" y="228" font-size="14.5" font-weight="600" fill="#1F2328">19:00–20:30 · Turnhalle A</text>
+<text x="68" y="248" font-size="13" font-weight="400" fill="#6B7280">Peter Graf · 11 anwesend</text>
+<text x="344" y="248" font-size="11.5" font-weight="600" fill="#2F7D4F" text-anchor="end">Durchgeführt</text>
+<circle cx="255.47034000000002" cy="244" r="7" fill="#2F7D4F" stroke="#2F7D4F" stroke-width="2"/>
+<path d="M251.97034000000002 244 L254.47034000000002 246.8 L259.27034000000003 241.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="264" width="360" height="62" fill="#FFFFFF"/>
+<line x1="16" y1="326" x2="360" y2="326" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="0" y="264" width="4" height="62" fill="#1F4E5F"/>
+<text x="36" y="288" font-size="12" font-weight="600" fill="#1F4E5F" text-anchor="middle">Do</text>
+<text x="36" y="310" font-size="19" font-weight="700" fill="#1F4E5F" text-anchor="middle">14</text>
+<text x="68" y="290" font-size="14.5" font-weight="600" fill="#1F2328">19:00–20:30 · Turnhalle A</text>
+<text x="68" y="310" font-size="13" font-weight="400" fill="#6B7280">Marco Frei</text>
+<text x="344" y="310" font-size="11.5" font-weight="600" fill="#1F4E5F" text-anchor="end">Besetzt</text>
+<circle cx="288.32239" cy="306" r="7" fill="#1F4E5F" stroke="#1F4E5F" stroke-width="2"/>
+<rect x="0" y="326" width="360" height="62" fill="#FFFFFF"/>
+<line x1="16" y1="388" x2="360" y2="388" stroke="#E4E1DB" stroke-width="1"/>
+<text x="36" y="350" font-size="12" font-weight="600" fill="#6B7280" text-anchor="middle">Mo</text>
+<text x="36" y="372" font-size="19" font-weight="700" fill="#1F2328" text-anchor="middle">18</text>
+<text x="68" y="352" font-size="14.5" font-weight="600" fill="#1F2328">19:00–20:30 · Turnhalle A</text>
+<text x="68" y="372" font-size="13" font-weight="400" fill="#6B7280">Noch keine Leitung</text>
+<text x="344" y="372" font-size="11.5" font-weight="600" fill="#9A6410" text-anchor="end">Offen</text>
+<circle cx="297.56241" cy="368" r="7" fill="#FFFFFF" stroke="#9A6410" stroke-width="2"/>
+<rect x="0" y="388" width="360" height="62" fill="#FFFFFF"/>
+<line x1="16" y1="450" x2="360" y2="450" stroke="#E4E1DB" stroke-width="1"/>
+<text x="36" y="412" font-size="12" font-weight="600" fill="#6B7280" text-anchor="middle">Di</text>
+<text x="36" y="434" font-size="19" font-weight="700" fill="#1F2328" text-anchor="middle">19</text>
+<text x="68" y="414" font-size="14.5" font-weight="600" fill="#1F2328">19:00–20:30 · Turnhalle A</text>
+<text x="68" y="434" font-size="13" font-weight="400" fill="#6B7280">Marco Frei, Eva Steiner</text>
+<text x="344" y="434" font-size="11.5" font-weight="600" fill="#1F4E5F" text-anchor="end">Besetzt</text>
+<circle cx="288.32239" cy="430" r="7" fill="#1F4E5F" stroke="#1F4E5F" stroke-width="2"/>
+<rect x="0" y="450" width="360" height="62" fill="#FFFFFF"/>
+<line x1="16" y1="512" x2="360" y2="512" stroke="#E4E1DB" stroke-width="1"/>
+<text x="36" y="474" font-size="12" font-weight="600" fill="#6B7280" text-anchor="middle">Do</text>
+<text x="36" y="496" font-size="19" font-weight="700" fill="#1F2328" text-anchor="middle">21</text>
+<text x="68" y="476" font-size="14.5" font-weight="400" fill="#6B7280" text-decoration="line-through">19:00–20:30 · Turnhalle A</text>
+<text x="68" y="496" font-size="13" font-weight="400" fill="#6B7280">Halle gesperrt</text>
+<text x="344" y="496" font-size="11.5" font-weight="600" fill="#6B7280" text-anchor="end">Abgesagt</text>
+<circle cx="277.85118" cy="492" r="7" fill="#EEECE8" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M274.85118 489 L280.85118 495 M280.85118 489 L274.85118 495" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="512" width="360" height="62" fill="#FFFFFF"/>
+<line x1="16" y1="574" x2="360" y2="574" stroke="#E4E1DB" stroke-width="1"/>
+<text x="36" y="536" font-size="12" font-weight="600" fill="#6B7280" text-anchor="middle">Mo</text>
+<text x="36" y="558" font-size="19" font-weight="700" fill="#1F2328" text-anchor="middle">25</text>
+<text x="68" y="538" font-size="14.5" font-weight="600" fill="#1F2328">19:00–20:30 · Turnhalle A</text>
+<text x="68" y="558" font-size="13" font-weight="400" fill="#6B7280">Noch keine Leitung</text>
+<text x="344" y="558" font-size="11.5" font-weight="600" fill="#9A6410" text-anchor="end">Offen</text>
+<circle cx="297.56241" cy="554" r="7" fill="#FFFFFF" stroke="#9A6410" stroke-width="2"/>
+<rect x="0" y="574" width="360" height="62" fill="#FFFFFF"/>
+<line x1="16" y1="636" x2="360" y2="636" stroke="#E4E1DB" stroke-width="1"/>
+<text x="36" y="598" font-size="12" font-weight="600" fill="#6B7280" text-anchor="middle">Di</text>
+<text x="36" y="620" font-size="19" font-weight="700" fill="#1F2328" text-anchor="middle">26</text>
+<text x="68" y="600" font-size="14.5" font-weight="600" fill="#1F2328">19:00–20:30 · Turnhalle A</text>
+<text x="68" y="620" font-size="13" font-weight="400" fill="#6B7280">Peter Graf</text>
+<text x="344" y="620" font-size="11.5" font-weight="600" fill="#1F4E5F" text-anchor="end">Besetzt</text>
+<circle cx="288.32239" cy="616" r="7" fill="#1F4E5F" stroke="#1F4E5F" stroke-width="2"/>
+<rect x="0" y="636" width="360" height="62" fill="#FFFFFF"/>
+<line x1="16" y1="698" x2="360" y2="698" stroke="#E4E1DB" stroke-width="1"/>
+<text x="36" y="660" font-size="12" font-weight="600" fill="#6B7280" text-anchor="middle">Do</text>
+<text x="36" y="682" font-size="19" font-weight="700" fill="#1F2328" text-anchor="middle">28</text>
+<text x="68" y="662" font-size="14.5" font-weight="600" fill="#1F2328">19:00–20:30 · Turnhalle A</text>
+<text x="68" y="682" font-size="13" font-weight="400" fill="#6B7280">Marco Frei</text>
+<text x="344" y="682" font-size="11.5" font-weight="600" fill="#1F4E5F" text-anchor="end">Besetzt</text>
+<circle cx="288.32239" cy="678" r="7" fill="#1F4E5F" stroke="#1F4E5F" stroke-width="2"/>
+<rect x="0" y="716" width="360" height="64" fill="#FFFFFF"/>
+<line x1="0" y1="716" x2="360" y2="716" stroke="#E4E1DB" stroke-width="1"/>
+<path d="M36 737 L45 729 L54 737 M39 735 V744 H51 V735" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Start</text>
+<path d="M127 731 H143 V744 H127 Z M127 735 H143 M131 728 V732 M139 728 V732" fill="none" stroke="#1F4E5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="135" y="764" font-size="11" font-weight="600" fill="#1F4E5F" text-anchor="middle">Kalender</text>
+<path d="M217 730 H230 A3 3 0 0 1 233 733 V744 H217 Z M221 735 H229 M221 739 H227" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Wiki</text>
+<circle cx="308" cy="737" r="1.8" fill="#6B7280"/>
+<circle cx="315" cy="737" r="1.8" fill="#6B7280"/>
+<circle cx="322" cy="737" r="1.8" fill="#6B7280"/>
+<text x="315" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Mehr</text>
+</g>
+</svg>

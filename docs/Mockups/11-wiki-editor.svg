@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1224 784" width="1224" height="784" font-family="Inter, 'Ubuntu Sans', Ubuntu, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs><clipPath id="win"><rect x="0" y="0" width="1200" height="760" rx="12"/></clipPath></defs>
+<g transform="translate(12,12)" clip-path="url(#win)">
+<rect x="0" y="0" width="1200" height="760" fill="#F6F4F0"/>
+<rect x="0" y="0" width="1200" height="34" fill="#E9E6E0"/>
+<circle cx="20" cy="17" r="5.5" fill="#D9D5CD"/>
+<circle cx="38" cy="17" r="5.5" fill="#D9D5CD"/>
+<circle cx="56" cy="17" r="5.5" fill="#D9D5CD"/>
+<rect x="380" y="7" width="440" height="20" fill="#FFFFFF" rx="10"/>
+<text x="600" y="21.5" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="middle">Shotokai Connect</text>
+<rect x="0" y="34" width="208" height="726" fill="#FFFFFF"/>
+<line x1="208" y1="34" x2="208" y2="760" stroke="#E4E1DB" stroke-width="1"/>
+<text x="24" y="74" font-size="18" font-weight="700" fill="#1F4E5F">Shotokai</text>
+<text x="24" y="94" font-size="13" font-weight="400" fill="#6B7280">Connect</text>
+<text x="28" y="126" font-size="14.5" font-weight="400" fill="#1F2328">Start</text>
+<text x="28" y="166" font-size="14.5" font-weight="400" fill="#1F2328">Kalender</text>
+<text x="28" y="206" font-size="14.5" font-weight="400" fill="#1F2328">Auswertung</text>
+<rect x="12" y="225" width="184" height="34" fill="#E3EEF1" rx="8"/>
+<text x="28" y="246" font-size="14.5" font-weight="600" fill="#1F4E5F">Wiki</text>
+<text x="28" y="286" font-size="14.5" font-weight="400" fill="#1F2328">Prüfung</text>
+<text x="28" y="326" font-size="14.5" font-weight="400" fill="#1F2328">Verwaltung</text>
+<line x1="16" y1="698" x2="192" y2="698" stroke="#E4E1DB" stroke-width="1"/>
+<circle cx="34" cy="728" r="13" fill="#E3EEF1"/>
+<text x="34" y="732.5" font-size="11.5" font-weight="600" fill="#1F4E5F" text-anchor="middle">JM</text>
+<text x="56" y="733" font-size="13" font-weight="400" fill="#1F2328">Jonas Meier</text>
+<text x="240" y="68" font-size="12.5" font-weight="400" fill="#6B7280">Wiki  ›  Mae-Geri: Hüfte und Standbein</text>
+<text x="240" y="98" font-size="24" font-weight="700" fill="#1F2328">Artikel bearbeiten</text>
+<rect x="240" y="124" width="640" height="604" fill="#FFFFFF" rx="10" stroke="#E4E1DB" stroke-width="1"/>
+<text x="264" y="166" font-size="22" font-weight="700" fill="#1F2328">Mae-Geri: Hüfte und Standbein</text>
+<line x1="264" y1="184" x2="856" y2="184" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="264" y="196" width="25.24828" height="30" fill="#EEECE8" rx="6"/>
+<text x="276.62414" y="216" font-size="13" font-weight="600" fill="#1F2328" text-anchor="middle">F</text>
+<rect x="295.24828" y="196" width="26.392020000000002" height="30" fill="#EEECE8" rx="6"/>
+<text x="308.44429" y="216" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">K</text>
+<rect x="327.6403" y="196" width="35.37658" height="30" fill="#EEECE8" rx="6"/>
+<text x="345.32859" y="216" font-size="13" font-weight="600" fill="#1F2328" text-anchor="middle">H1</text>
+<rect x="369.01688" y="196" width="35.37658" height="30" fill="#EEECE8" rx="6"/>
+<text x="386.70517" y="216" font-size="13" font-weight="600" fill="#1F2328" text-anchor="middle">H2</text>
+<rect x="410.39346" y="196" width="55.4816" height="30" fill="#EEECE8" rx="6"/>
+<text x="438.13426" y="216" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">• Liste</text>
+<rect x="471.87506" y="196" width="63.239740000000005" height="30" fill="#EEECE8" rx="6"/>
+<text x="503.49493" y="216" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">Tabelle</text>
+<rect x="541.1148000000001" y="196" width="43.189840000000004" height="30" fill="#EEECE8" rx="6"/>
+<text x="562.7097200000001" y="216" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">Link</text>
+<rect x="590.3046400000001" y="196" width="41.7705" height="30" fill="#EEECE8" rx="6"/>
+<text x="611.1898900000001" y="216" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">Bild</text>
+<rect x="638.07514" y="196" width="53.828" height="30" fill="#EEECE8" rx="6"/>
+<text x="664.98914" y="216" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">Video</text>
+<line x1="264" y1="238" x2="856" y2="238" stroke="#E4E1DB" stroke-width="1"/>
+<text x="264" y="274" font-size="18" font-weight="700" fill="#1F2328">Ausgangslage</text>
+<text x="264" y="302" font-size="14.5" font-weight="400" fill="#1F2328">Der Mae-Geri ist ein gerader Fusstritt nach vorne. In diesem Beitrag beschreibe ich,</text>
+<text x="264" y="324" font-size="14.5" font-weight="400" fill="#1F2328">worauf ich beim Standbein und bei der Hüfte achte, und welche Fehler ich bei mir</text>
+<text x="264" y="346" font-size="14.5" font-weight="400" fill="#1F2328">selbst oft beobachte.</text>
+<rect x="264" y="370" width="280" height="150" fill="#DAD6CE" rx="10"/>
+<circle cx="404" cy="445" r="24" fill="#FFFFFF"/>
+<path d="M397 433 L416 445 L397 457 Z" fill="#1F4E5F" stroke="#1F4E5F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="276" y="508" font-size="12" font-weight="600" fill="#FFFFFF">mae-geri-seitlich.mp4 · 0:42 · 18 MB</text>
+<text x="564" y="396" font-size="13" font-weight="400" fill="#6B7280">Bild oder Video hier ablegen,</text>
+<text x="564" y="414" font-size="13" font-weight="400" fill="#6B7280">oder einen Link einfügen.</text>
+<text x="564" y="444" font-size="12.5" font-weight="400" fill="#6B7280">Erlaubt: JPG, PNG, MP4 bis 50 MB.</text>
+<text x="564" y="462" font-size="12.5" font-weight="400" fill="#6B7280">Lange Videos bitte verlinken.</text>
+<text x="264" y="556" font-size="18" font-weight="700" fill="#1F2328">Standbein</text>
+<text x="264" y="584" font-size="14.5" font-weight="400" fill="#1F2328">Das Knie des Standbeins bleibt leicht gebeugt. Siehe auch</text>
+<text x="640.2895000000001" y="584" font-size="14.5" font-weight="600" fill="#1F4E5F" text-decoration="underline">Kihon für Erwachsene</text>
+<rect x="264" y="606" width="2" height="20" fill="#1F4E5F"/>
+<text x="264" y="690" font-size="12.5" font-weight="400" fill="#6B7280">Automatisch gespeichert um 20:14 · basiert auf Version 3</text>
+<rect x="904" y="124" width="264" height="148" fill="#FFFFFF" rx="10" stroke="#E4E1DB" stroke-width="1"/>
+<text x="924" y="152" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">STAND</text>
+<rect x="924" y="164" width="83.1669" height="22" fill="#FBF1DC" rx="11"/>
+<text x="965.58345" y="179.5" font-size="11.5" font-weight="600" fill="#9A6410" text-anchor="middle">In Änderung</text>
+<text x="924" y="210" font-size="14" font-weight="600" fill="#1F2328">Version 4, ungeprüft</text>
+<text x="924" y="232" font-size="12.5" font-weight="400" fill="#6B7280">Die freigegebene Version 3</text>
+<text x="924" y="250" font-size="12.5" font-weight="400" fill="#6B7280">bleibt für alle sichtbar.</text>
+<rect x="904" y="288" width="264" height="196" fill="#FFFFFF" rx="10" stroke="#E4E1DB" stroke-width="1"/>
+<text x="924" y="316" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">SCHLAGWÖRTER</text>
+<rect x="924" y="328" width="90.07900000000001" height="28" fill="#E3EEF1" rx="14" stroke="#E3EEF1" stroke-width="1"/>
+<text x="969.0395" y="347" font-size="13" font-weight="400" fill="#1F4E5F" text-anchor="middle">Mae-Geri  ×</text>
+<rect x="1022.079" y="328" width="70.813" height="28" fill="#E3EEF1" rx="14" stroke="#E3EEF1" stroke-width="1"/>
+<text x="1057.4855" y="347" font-size="13" font-weight="400" fill="#1F4E5F" text-anchor="middle">Kihon  ×</text>
+<rect x="924" y="364" width="97.957" height="28" fill="#E3EEF1" rx="14" stroke="#E3EEF1" stroke-width="1"/>
+<text x="972.9784999999999" y="383" font-size="13" font-weight="400" fill="#1F4E5F" text-anchor="middle">Beinarbeit  ×</text>
+<rect x="924" y="404" width="224" height="36" fill="#FFFFFF" rx="8" stroke="#1F4E5F" stroke-width="1.5"/>
+<text x="936" y="427" font-size="14" font-weight="400" fill="#1F2328">mae geri</text>
+<rect x="924" y="442" width="224" height="34" fill="#E3EEF1" rx="8"/>
+<text x="936" y="464" font-size="12.5" font-weight="600" fill="#1F4E5F">Mae-Geri · schon vergeben</text>
+<rect x="904" y="500" width="264" height="96" fill="#FFFFFF" rx="10" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="924" y="518" width="22" height="22" fill="#1F4E5F" rx="5"/>
+<path d="M929 529.5 L933.5 534 L941 524.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="956" y="534" font-size="12.5" font-weight="400" fill="#1F2328">Ich darf dieses Material</text>
+<text x="956" y="552" font-size="12.5" font-weight="400" fill="#1F2328">verwenden. Abgebildete</text>
+<text x="956" y="570" font-size="12.5" font-weight="400" fill="#1F2328">Personen sind einverstanden.</text>
+<rect x="904" y="616" width="264" height="44" fill="#1F4E5F" rx="8"/>
+<text x="1036.0" y="643.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Zur Prüfung einreichen</text>
+<rect x="904" y="670" width="264" height="40" fill="#FFFFFF" rx="8" stroke="#1F4E5F" stroke-width="1.5"/>
+<text x="1036.0" y="695.04" font-size="14" font-weight="600" fill="#1F4E5F" text-anchor="middle">Speichern</text>
+</g>
+<rect x="12" y="12" width="1200" height="760" rx="12" fill="none" stroke="#CFCAC1" stroke-width="1.5"/>
+</svg>

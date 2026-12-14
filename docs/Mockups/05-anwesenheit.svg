@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 804" width="384" height="804" font-family="Inter, 'Ubuntu Sans', Ubuntu, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs><clipPath id="scr"><rect x="0" y="0" width="360" height="780" rx="30"/></clipPath></defs>
+<rect x="0" y="0" width="384" height="804" fill="#16181B" rx="42"/>
+<g transform="translate(12,12)" clip-path="url(#scr)">
+<rect x="0" y="0" width="360" height="780" fill="#F6F4F0"/>
+<rect x="0" y="0" width="360" height="60" fill="#FFFFFF"/>
+<line x1="0" y1="60" x2="360" y2="60" stroke="#E4E1DB" stroke-width="1"/>
+<path d="M24 22 L16 30 L24 38" fill="none" stroke="#1F4E5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="35" font-size="14" font-weight="400" fill="#1F4E5F">Start</text>
+<text x="200.0" y="30" font-size="16" font-weight="600" fill="#1F2328" text-anchor="middle">Anwesenheit</text>
+<text x="200.0" y="47" font-size="12" font-weight="400" fill="#6B7280" text-anchor="middle">Do 14. Januar · 19:00</text>
+<rect x="0" y="61" width="360" height="34" fill="#FBF1DC"/>
+<path d="M22 72 L29 84 H15 Z" fill="none" stroke="#9A6410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="83" font-size="12.5" font-weight="600" fill="#9A6410">Keine Verbindung · 6 Einträge warten auf Versand</text>
+<text x="20" y="120" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">GELEITET VON</text>
+<rect x="16" y="130" width="89.33098" height="28" fill="#1F4E5F" rx="14" stroke="#1F4E5F" stroke-width="1"/>
+<text x="60.66549" y="149" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Marco Frei</text>
+<rect x="113.33098" y="130" width="98.022" height="28" fill="#FFFFFF" rx="14" stroke="#E4E1DB" stroke-width="1"/>
+<text x="162.34198" y="149" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">+ Co-Leitung</text>
+<rect x="16" y="172" width="328" height="42" fill="#FFFFFF" rx="8" stroke="#E4E1DB" stroke-width="1.5"/>
+<text x="30" y="198.0" font-size="14.5" font-weight="400" fill="#6B7280">Name suchen</text>
+<circle cx="320" cy="192" r="6" fill="none" stroke="#9CA3AF" stroke-width="1.8"/>
+<path d="M324.5 196.5 L329 201" fill="none" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="226" width="360" height="44" fill="#FFFFFF"/>
+<line x1="16" y1="270" x2="360" y2="270" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="18" y="237" width="22" height="22" fill="#1F4E5F" rx="5"/>
+<path d="M23 248.5 L27.5 253 L35 243.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="254" font-size="15" font-weight="600" fill="#1F2328">Anna Keller</text>
+<rect x="0" y="270" width="360" height="44" fill="#FFFFFF"/>
+<line x1="16" y1="314" x2="360" y2="314" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="18" y="281" width="22" height="22" fill="#FFFFFF" rx="5" stroke="#9CA3AF" stroke-width="1.5"/>
+<text x="54" y="298" font-size="15" font-weight="400" fill="#1F2328">David Wyss</text>
+<rect x="0" y="314" width="360" height="44" fill="#FFFFFF"/>
+<line x1="16" y1="358" x2="360" y2="358" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="18" y="325" width="22" height="22" fill="#1F4E5F" rx="5"/>
+<path d="M23 336.5 L27.5 341 L35 331.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="342" font-size="15" font-weight="600" fill="#1F2328">Eva Steiner</text>
+<rect x="0" y="358" width="360" height="44" fill="#FFFFFF"/>
+<line x1="16" y1="402" x2="360" y2="402" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="18" y="369" width="22" height="22" fill="#1F4E5F" rx="5"/>
+<path d="M23 380.5 L27.5 385 L35 375.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="386" font-size="15" font-weight="600" fill="#1F2328">Jonas Meier</text>
+<rect x="0" y="402" width="360" height="44" fill="#FFFFFF"/>
+<line x1="16" y1="446" x2="360" y2="446" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="18" y="413" width="22" height="22" fill="#FFFFFF" rx="5" stroke="#9CA3AF" stroke-width="1.5"/>
+<text x="54" y="430" font-size="15" font-weight="400" fill="#1F2328">Lena Huber</text>
+<rect x="0" y="446" width="360" height="44" fill="#FFFFFF"/>
+<line x1="16" y1="490" x2="360" y2="490" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="18" y="457" width="22" height="22" fill="#1F4E5F" rx="5"/>
+<path d="M23 468.5 L27.5 473 L35 463.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="474" font-size="15" font-weight="600" fill="#1F2328">Luca Brunner</text>
+<rect x="0" y="490" width="360" height="44" fill="#FFFFFF"/>
+<line x1="16" y1="534" x2="360" y2="534" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="18" y="501" width="22" height="22" fill="#1F4E5F" rx="5"/>
+<path d="M23 512.5 L27.5 517 L35 507.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="518" font-size="15" font-weight="600" fill="#1F2328">Mia Suter</text>
+<rect x="0" y="534" width="360" height="44" fill="#FFFFFF"/>
+<line x1="16" y1="578" x2="360" y2="578" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="18" y="545" width="22" height="22" fill="#FFFFFF" rx="5" stroke="#9CA3AF" stroke-width="1.5"/>
+<text x="54" y="562" font-size="15" font-weight="400" fill="#1F2328">Sara Vogel</text>
+<rect x="0" y="578" width="360" height="44" fill="#FFFFFF"/>
+<line x1="16" y1="622" x2="360" y2="622" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="18" y="589" width="22" height="22" fill="#FFFFFF" rx="5" stroke="#9CA3AF" stroke-width="1.5"/>
+<text x="54" y="606" font-size="15" font-weight="400" fill="#1F2328">Tim Baumann</text>
+<text x="20" y="644" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">GÄSTE UND SCHNUPPERNDE</text>
+<rect x="16" y="654" width="145.082" height="28" fill="#E3EEF1" rx="14" stroke="#E3EEF1" stroke-width="1"/>
+<text x="88.541" y="673" font-size="13" font-weight="400" fill="#1F4E5F" text-anchor="middle">Luca (Schnuppern)  ×</text>
+<rect x="169.082" y="654" width="60.361000000000004" height="28" fill="#FFFFFF" rx="14" stroke="#E4E1DB" stroke-width="1"/>
+<text x="199.2625" y="673" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">+ Gast</text>
+<rect x="0" y="694" width="360" height="86" fill="#FFFFFF"/>
+<line x1="0" y1="694" x2="360" y2="694" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="716" font-size="13" font-weight="400" fill="#6B7280">5 Mitglieder · 1 Gast</text>
+<text x="340" y="716" font-size="12" font-weight="400" fill="#6B7280" text-anchor="end">wird gesendet, sobald online</text>
+<rect x="16" y="726" width="328" height="42" fill="#1F4E5F" rx="8"/>
+<text x="180.0" y="752.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Speichern</text>
+</g>
+</svg>

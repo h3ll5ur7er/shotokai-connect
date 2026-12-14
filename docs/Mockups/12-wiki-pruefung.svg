@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1224 784" width="1224" height="784" font-family="Inter, 'Ubuntu Sans', Ubuntu, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs><clipPath id="win"><rect x="0" y="0" width="1200" height="760" rx="12"/></clipPath></defs>
+<g transform="translate(12,12)" clip-path="url(#win)">
+<rect x="0" y="0" width="1200" height="760" fill="#F6F4F0"/>
+<rect x="0" y="0" width="1200" height="34" fill="#E9E6E0"/>
+<circle cx="20" cy="17" r="5.5" fill="#D9D5CD"/>
+<circle cx="38" cy="17" r="5.5" fill="#D9D5CD"/>
+<circle cx="56" cy="17" r="5.5" fill="#D9D5CD"/>
+<rect x="380" y="7" width="440" height="20" fill="#FFFFFF" rx="10"/>
+<text x="600" y="21.5" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="middle">Shotokai Connect</text>
+<rect x="0" y="34" width="208" height="726" fill="#FFFFFF"/>
+<line x1="208" y1="34" x2="208" y2="760" stroke="#E4E1DB" stroke-width="1"/>
+<text x="24" y="74" font-size="18" font-weight="700" fill="#1F4E5F">Shotokai</text>
+<text x="24" y="94" font-size="13" font-weight="400" fill="#6B7280">Connect</text>
+<text x="28" y="126" font-size="14.5" font-weight="400" fill="#1F2328">Start</text>
+<text x="28" y="166" font-size="14.5" font-weight="400" fill="#1F2328">Kalender</text>
+<text x="28" y="206" font-size="14.5" font-weight="400" fill="#1F2328">Auswertung</text>
+<text x="28" y="246" font-size="14.5" font-weight="400" fill="#1F2328">Wiki</text>
+<rect x="12" y="265" width="184" height="34" fill="#E3EEF1" rx="8"/>
+<text x="28" y="286" font-size="14.5" font-weight="600" fill="#1F4E5F">Prüfung</text>
+<text x="28" y="326" font-size="14.5" font-weight="400" fill="#1F2328">Verwaltung</text>
+<line x1="16" y1="698" x2="192" y2="698" stroke="#E4E1DB" stroke-width="1"/>
+<circle cx="34" cy="728" r="13" fill="#E3EEF1"/>
+<text x="34" y="732.5" font-size="11.5" font-weight="600" fill="#1F4E5F" text-anchor="middle">ES</text>
+<text x="56" y="733" font-size="13" font-weight="400" fill="#1F2328">Eva Steiner</text>
+<text x="240" y="68" font-size="12.5" font-weight="400" fill="#6B7280">Technische Kommission</text>
+<text x="240" y="98" font-size="24" font-weight="700" fill="#1F2328">Prüfung</text>
+<rect x="240" y="124" width="272" height="604" fill="#FFFFFF" rx="10" stroke="#E4E1DB" stroke-width="1"/>
+<text x="260" y="152" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">3 WARTEN AUF PRÜFUNG</text>
+<rect x="248" y="166" width="256" height="76" fill="#E3EEF1" rx="8"/>
+<text x="260" y="192" font-size="13.5" font-weight="600" fill="#1F2328">Mae-Geri: Hüfte und Standbein</text>
+<text x="260" y="212" font-size="12.5" font-weight="400" fill="#6B7280">Version 4 · Jonas Meier</text>
+<text x="260" y="230" font-size="12" font-weight="600" fill="#6B7280">seit 5 Tagen</text>
+<text x="260" y="276" font-size="13.5" font-weight="600" fill="#1F2328">Kata Heian Shodan: Ablauf</text>
+<text x="260" y="296" font-size="12.5" font-weight="400" fill="#6B7280">neu · David Wyss</text>
+<text x="260" y="314" font-size="12" font-weight="600" fill="#9A6410">seit 12 Tagen</text>
+<line x1="260" y1="330" x2="492" y2="330" stroke="#E4E1DB" stroke-width="1"/>
+<text x="260" y="360" font-size="13.5" font-weight="600" fill="#1F2328">Aufwärmen vor Beintechniken</text>
+<text x="260" y="380" font-size="12.5" font-weight="400" fill="#6B7280">neu · Mia Suter</text>
+<text x="260" y="398" font-size="12" font-weight="600" fill="#6B7280">seit 3 Tagen</text>
+<line x1="260" y1="414" x2="492" y2="414" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="528" y="124" width="640" height="396" fill="#FFFFFF" rx="10" stroke="#E4E1DB" stroke-width="1"/>
+<text x="552" y="160" font-size="19" font-weight="700" fill="#1F2328">Mae-Geri: Hüfte und Standbein</text>
+<text x="552" y="184" font-size="12.5" font-weight="400" fill="#6B7280">Vergleich: Version 3 (freigegeben am 02.12.2026) mit Version 4 von Jonas Meier, 09.01.2027</text>
+<line x1="552" y1="200" x2="1144" y2="200" stroke="#E4E1DB" stroke-width="1"/>
+<text x="552" y="232" font-size="16" font-weight="700" fill="#1F2328">Standbein</text>
+<text x="552.0" y="262" font-size="14" font-weight="400" fill="#1F2328">Das Knie des Standbeins bleibt </text>
+<rect x="745.1179999999999" y="248" width="63.472" height="20" fill="#F8E7E4" rx="3"/>
+<text x="747.1179999999999" y="262" font-size="14" font-weight="400" fill="#B4483B" text-decoration="line-through">gestreckt</text>
+<rect x="807.7959999999999" y="248" width="95.252" height="20" fill="#E3F1E8" rx="3"/>
+<text x="809.7959999999999" y="262" font-size="14" font-weight="400" fill="#2F7D4F">leicht gebeugt</text>
+<text x="901.0479999999999" y="262" font-size="14" font-weight="400" fill="#1F2328">. Die Ferse bleibt</text>
+<text x="552.0" y="286" font-size="14" font-weight="400" fill="#1F2328">am Boden. </text>
+<rect x="620.126" y="272" width="214.14" height="20" fill="#E3F1E8" rx="3"/>
+<text x="622.126" y="286" font-size="14" font-weight="400" fill="#2F7D4F">Siehe auch Kihon für Erwachsene.</text>
+<text x="552" y="328" font-size="16" font-weight="700" fill="#1F2328">Hüfte</text>
+<text x="552.0" y="358" font-size="14" font-weight="400" fill="#1F2328">Die Hüfte schiebt nach vorne, bevor das Bein streckt. </text>
+<rect x="550.0" y="368" width="378.262" height="20" fill="#E3F1E8" rx="3"/>
+<text x="552.0" y="382" font-size="14" font-weight="400" fill="#2F7D4F">Ich stelle mir dabei vor, eine Tür mit dem Fuss aufzustossen.</text>
+<rect x="552" y="412" width="280" height="84" fill="#DAD6CE" rx="10"/>
+<rect x="564" y="424" width="104.99919" height="22" fill="#E3F1E8" rx="11"/>
+<text x="616.499595" y="439.5" font-size="11.5" font-weight="600" fill="#2F7D4F" text-anchor="middle">Neu in Version 4</text>
+<text x="564" y="482" font-size="12" font-weight="600" fill="#FFFFFF">mae-geri-seitlich.mp4 · 0:42</text>
+<text x="852" y="446" font-size="13" font-weight="400" fill="#6B7280">2 Stellen geändert, 2 ergänzt,</text>
+<text x="852" y="464" font-size="13" font-weight="400" fill="#6B7280">1 Video neu.</text>
+<rect x="528" y="536" width="640" height="192" fill="#FFFFFF" rx="10" stroke="#E4E1DB" stroke-width="1"/>
+<rect x="548" y="552" width="600" height="44" fill="#E3EEF1" rx="8"/>
+<text x="564" y="571" font-size="13" font-weight="600" fill="#1F4E5F">Grundsatz: nur grobe technische Fehler korrigieren.</text>
+<text x="564" y="588" font-size="12.5" font-weight="400" fill="#1F4E5F">Persönliche Sichtweisen, Trainingsansätze und Stil bleiben.</text>
+<rect x="548" y="610" width="600" height="48" fill="#FFFFFF" rx="8" stroke="#E4E1DB" stroke-width="1.5"/>
+<text x="562" y="639.0" font-size="14.5" font-weight="400" fill="#6B7280">Begründung (nötig, wenn du zurückgibst)</text>
+<rect x="548" y="672" width="200" height="42" fill="#1F4E5F" rx="8"/>
+<text x="648.0" y="698.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Version 4 freigeben</text>
+<rect x="760" y="672" width="230" height="42" fill="#FFFFFF" rx="8" stroke="#1F4E5F" stroke-width="1.5"/>
+<text x="875.0" y="698.04" font-size="14" font-weight="600" fill="#1F4E5F" text-anchor="middle">Mit Begründung zurückgeben</text>
+<text x="1006" y="689" font-size="12" font-weight="400" fill="#6B7280">Der Entscheid wird mit</text>
+<text x="1006" y="705" font-size="12" font-weight="400" fill="#6B7280">Name und Zeit gespeichert.</text>
+</g>
+<rect x="12" y="12" width="1200" height="760" rx="12" fill="none" stroke="#CFCAC1" stroke-width="1.5"/>
+</svg>

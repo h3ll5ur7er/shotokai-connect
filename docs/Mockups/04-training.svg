@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 804" width="384" height="804" font-family="Inter, 'Ubuntu Sans', Ubuntu, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs><clipPath id="scr"><rect x="0" y="0" width="360" height="780" rx="30"/></clipPath></defs>
+<rect x="0" y="0" width="384" height="804" fill="#16181B" rx="42"/>
+<g transform="translate(12,12)" clip-path="url(#scr)">
+<rect x="0" y="0" width="360" height="780" fill="#F6F4F0"/>
+<rect x="0" y="0" width="360" height="60" fill="#FFFFFF"/>
+<line x1="0" y1="60" x2="360" y2="60" stroke="#E4E1DB" stroke-width="1"/>
+<path d="M24 22 L16 30 L24 38" fill="none" stroke="#1F4E5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="35" font-size="14" font-weight="400" fill="#1F4E5F">Kalender</text>
+<text x="200.0" y="36" font-size="16" font-weight="600" fill="#1F2328" text-anchor="middle">Mo 18. Januar</text>
+<rect x="16" y="76" width="328" height="104" fill="#FFFFFF" rx="14" stroke="#E4E1DB" stroke-width="1"/>
+<text x="32" y="106" font-size="18" font-weight="600" fill="#1F2328">Training Erwachsene</text>
+<text x="32" y="128" font-size="14" font-weight="400" fill="#6B7280">Montag, 18. Januar 2027</text>
+<text x="32" y="148" font-size="14" font-weight="400" fill="#6B7280">19:00–20:30 · Turnhalle A</text>
+<circle cx="39" cy="164" r="7" fill="#FFFFFF" stroke="#9A6410" stroke-width="2"/>
+<text x="54" y="168" font-size="12" font-weight="600" fill="#9A6410">Offen</text>
+<text x="20" y="212" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">LEITUNG</text>
+<rect x="16" y="224" width="328" height="150" fill="#FFFFFF" rx="14" stroke="#E4E1DB" stroke-width="1"/>
+<text x="32" y="252" font-size="14" font-weight="400" fill="#6B7280">Noch keine Leitung eingetragen.</text>
+<rect x="32" y="268" width="296" height="44" fill="#1F4E5F" rx="8"/>
+<text x="180.0" y="295.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Ich übernehme</text>
+<rect x="32" y="320" width="296" height="40" fill="#FFFFFF" rx="8" stroke="#1F4E5F" stroke-width="1.5"/>
+<text x="180.0" y="345.04" font-size="14" font-weight="600" fill="#1F4E5F" text-anchor="middle">Andere Person eintragen</text>
+<text x="20" y="406" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">TERMIN ÄNDERN</text>
+<rect x="0" y="418" width="360" height="50" fill="#FFFFFF"/>
+<line x1="16" y1="468" x2="360" y2="468" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="449" font-size="15" font-weight="400" fill="#1F2328">Verschieben</text>
+<path d="M332 437 L339 443 L332 449" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="468" width="360" height="50" fill="#FFFFFF"/>
+<line x1="16" y1="518" x2="360" y2="518" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="499" font-size="15" font-weight="400" fill="#B4483B">Absagen</text>
+<path d="M332 487 L339 493 L332 499" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="550" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">VERLAUF</text>
+<rect x="0" y="562" width="360" height="56" fill="#FFFFFF"/>
+<line x1="16" y1="618" x2="360" y2="618" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="585" font-size="14" font-weight="400" fill="#1F2328">Leitung entfernt: Peter Graf</text>
+<text x="20" y="605" font-size="12.5" font-weight="400" fill="#6B7280">08.01.2027, 18:40 · Peter Graf</text>
+<rect x="0" y="618" width="360" height="56" fill="#FFFFFF"/>
+<line x1="16" y1="674" x2="360" y2="674" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="641" font-size="14" font-weight="400" fill="#1F2328">Erzeugt mit Halbjahr 1/2027</text>
+<text x="20" y="661" font-size="12.5" font-weight="400" fill="#6B7280">13.12.2026, 14:02 · Eva Steiner</text>
+<rect x="0" y="716" width="360" height="64" fill="#FFFFFF"/>
+<line x1="0" y1="716" x2="360" y2="716" stroke="#E4E1DB" stroke-width="1"/>
+<path d="M36 737 L45 729 L54 737 M39 735 V744 H51 V735" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Start</text>
+<path d="M127 731 H143 V744 H127 Z M127 735 H143 M131 728 V732 M139 728 V732" fill="none" stroke="#1F4E5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="135" y="764" font-size="11" font-weight="600" fill="#1F4E5F" text-anchor="middle">Kalender</text>
+<path d="M217 730 H230 A3 3 0 0 1 233 733 V744 H217 Z M221 735 H229 M221 739 H227" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Wiki</text>
+<circle cx="308" cy="737" r="1.8" fill="#6B7280"/>
+<circle cx="315" cy="737" r="1.8" fill="#6B7280"/>
+<circle cx="322" cy="737" r="1.8" fill="#6B7280"/>
+<text x="315" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Mehr</text>
+</g>
+</svg>

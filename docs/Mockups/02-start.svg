@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 804" width="384" height="804" font-family="Inter, 'Ubuntu Sans', Ubuntu, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs><clipPath id="scr"><rect x="0" y="0" width="360" height="780" rx="30"/></clipPath></defs>
+<rect x="0" y="0" width="384" height="804" fill="#16181B" rx="42"/>
+<g transform="translate(12,12)" clip-path="url(#scr)">
+<rect x="0" y="0" width="360" height="780" fill="#F6F4F0"/>
+<rect x="0" y="0" width="360" height="60" fill="#FFFFFF"/>
+<line x1="0" y1="60" x2="360" y2="60" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="37" font-size="19" font-weight="600" fill="#1F2328">Start</text>
+<text x="340" y="36" font-size="14" font-weight="600" fill="#1F4E5F" text-anchor="end">Marco Frei</text>
+<text x="20" y="86" font-size="13" font-weight="400" fill="#6B7280">Donnerstag, 14. Januar 2027</text>
+<rect x="16" y="100" width="328" height="150" fill="#FFFFFF" rx="14" stroke="#E4E1DB" stroke-width="1"/>
+<text x="32" y="126" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">HEUTE · DU LEITEST</text>
+<text x="32" y="152" font-size="18" font-weight="600" fill="#1F2328">Training Erwachsene</text>
+<text x="32" y="174" font-size="14" font-weight="400" fill="#6B7280">19:00–20:30 · Turnhalle A</text>
+<rect x="32" y="192" width="296" height="44" fill="#1F4E5F" rx="8"/>
+<text x="180.0" y="219.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Anwesenheit erfassen</text>
+<text x="20" y="282" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">MEINE NÄCHSTEN TRAININGS</text>
+<rect x="0" y="294" width="360" height="60" fill="#FFFFFF"/>
+<line x1="16" y1="354" x2="360" y2="354" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="319" font-size="15" font-weight="600" fill="#1F2328">Di 19. Januar</text>
+<text x="20" y="339" font-size="13" font-weight="400" fill="#6B7280">19:00 · Turnhalle A · mit Eva Steiner</text>
+<text x="340" y="328" font-size="12" font-weight="600" fill="#1F4E5F" text-anchor="end">Besetzt</text>
+<circle cx="282.51032" cy="324" r="7" fill="#1F4E5F" stroke="#1F4E5F" stroke-width="2"/>
+<rect x="0" y="354" width="360" height="60" fill="#FFFFFF"/>
+<line x1="16" y1="414" x2="360" y2="414" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="379" font-size="15" font-weight="600" fill="#1F2328">Do 28. Januar</text>
+<text x="20" y="399" font-size="13" font-weight="400" fill="#6B7280">19:00 · Turnhalle A</text>
+<text x="340" y="388" font-size="12" font-weight="600" fill="#1F4E5F" text-anchor="end">Besetzt</text>
+<circle cx="282.51032" cy="384" r="7" fill="#1F4E5F" stroke="#1F4E5F" stroke-width="2"/>
+<text x="20" y="446" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">NOCH OHNE LEITUNG</text>
+<rect x="0" y="458" width="360" height="60" fill="#FFFFFF"/>
+<line x1="16" y1="518" x2="360" y2="518" stroke="#E4E1DB" stroke-width="1"/>
+<circle cx="27" cy="488" r="7" fill="#FFFFFF" stroke="#9A6410" stroke-width="2"/>
+<text x="44" y="483" font-size="15" font-weight="600" fill="#1F2328">Mo 18. Januar</text>
+<text x="44" y="503" font-size="13" font-weight="400" fill="#6B7280">19:00 · Turnhalle A</text>
+<rect x="232" y="471" width="112" height="34" fill="#FFFFFF" rx="8" stroke="#1F4E5F" stroke-width="1.5"/>
+<text x="288.0" y="492.68" font-size="13" font-weight="600" fill="#1F4E5F" text-anchor="middle">Übernehmen</text>
+<rect x="0" y="518" width="360" height="60" fill="#FFFFFF"/>
+<line x1="16" y1="578" x2="360" y2="578" stroke="#E4E1DB" stroke-width="1"/>
+<circle cx="27" cy="548" r="7" fill="#FFFFFF" stroke="#9A6410" stroke-width="2"/>
+<text x="44" y="543" font-size="15" font-weight="600" fill="#1F2328">Mo 25. Januar</text>
+<text x="44" y="563" font-size="13" font-weight="400" fill="#6B7280">19:00 · Turnhalle A</text>
+<rect x="232" y="531" width="112" height="34" fill="#FFFFFF" rx="8" stroke="#1F4E5F" stroke-width="1.5"/>
+<text x="288.0" y="552.68" font-size="13" font-weight="600" fill="#1F4E5F" text-anchor="middle">Übernehmen</text>
+<text x="20" y="610" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="0.6">DIESES HALBJAHR</text>
+<rect x="16" y="622" width="160" height="70" fill="#FFFFFF" rx="12" stroke="#E4E1DB" stroke-width="1"/>
+<text x="32" y="656" font-size="24" font-weight="700" fill="#1F4E5F">3</text>
+<text x="32" y="678" font-size="13" font-weight="400" fill="#6B7280">Besuche</text>
+<rect x="184" y="622" width="160" height="70" fill="#FFFFFF" rx="12" stroke="#E4E1DB" stroke-width="1"/>
+<text x="200" y="656" font-size="24" font-weight="700" fill="#1F4E5F">2</text>
+<text x="200" y="678" font-size="13" font-weight="400" fill="#6B7280">geleitet</text>
+<rect x="0" y="716" width="360" height="64" fill="#FFFFFF"/>
+<line x1="0" y1="716" x2="360" y2="716" stroke="#E4E1DB" stroke-width="1"/>
+<path d="M36 737 L45 729 L54 737 M39 735 V744 H51 V735" fill="none" stroke="#1F4E5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="45" y="764" font-size="11" font-weight="600" fill="#1F4E5F" text-anchor="middle">Start</text>
+<path d="M127 731 H143 V744 H127 Z M127 735 H143 M131 728 V732 M139 728 V732" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="135" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Kalender</text>
+<path d="M217 730 H230 A3 3 0 0 1 233 733 V744 H217 Z M221 735 H229 M221 739 H227" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Wiki</text>
+<circle cx="308" cy="737" r="1.8" fill="#6B7280"/>
+<circle cx="315" cy="737" r="1.8" fill="#6B7280"/>
+<circle cx="322" cy="737" r="1.8" fill="#6B7280"/>
+<text x="315" y="764" font-size="11" font-weight="400" fill="#6B7280" text-anchor="middle">Mehr</text>
+</g>
+</svg>

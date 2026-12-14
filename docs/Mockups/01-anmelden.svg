@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 804" width="384" height="804" font-family="Inter, 'Ubuntu Sans', Ubuntu, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs><clipPath id="scr"><rect x="0" y="0" width="360" height="780" rx="30"/></clipPath></defs>
+<rect x="0" y="0" width="384" height="804" fill="#16181B" rx="42"/>
+<g transform="translate(12,12)" clip-path="url(#scr)">
+<rect x="0" y="0" width="360" height="780" fill="#F6F4F0"/>
+<rect x="0" y="0" width="360" height="60" fill="#FFFFFF"/>
+<line x1="0" y1="60" x2="360" y2="60" stroke="#E4E1DB" stroke-width="1"/>
+<text x="20" y="37" font-size="19" font-weight="600" fill="#1F2328"></text>
+<rect x="0" y="0" width="360" height="62" fill="#F6F4F0"/>
+<text x="180.0" y="190" font-size="30" font-weight="700" fill="#1F4E5F" text-anchor="middle">Shotokai</text>
+<text x="180.0" y="216" font-size="16" font-weight="400" fill="#6B7280" text-anchor="middle">Connect</text>
+<text x="28" y="286" font-size="13" font-weight="600" fill="#6B7280">E-Mail</text>
+<rect x="24" y="296" width="312" height="48" fill="#FFFFFF" rx="8" stroke="#E4E1DB" stroke-width="1.5"/>
+<text x="38" y="325.0" font-size="14.5" font-weight="400" fill="#1F2328">marco.frei@beispiel.ch</text>
+<text x="28" y="376" font-size="13" font-weight="600" fill="#6B7280">Passwort</text>
+<rect x="24" y="386" width="312" height="48" fill="#FFFFFF" rx="8" stroke="#E4E1DB" stroke-width="1.5"/>
+<text x="38" y="415.0" font-size="14.5" font-weight="400" fill="#1F2328">••••••••••</text>
+<rect x="24" y="458" width="312" height="48" fill="#1F4E5F" rx="8"/>
+<text x="180.0" y="487.4" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">Anmelden</text>
+<text x="180.0" y="544" font-size="13.5" font-weight="600" fill="#1F4E5F" text-anchor="middle">Zugang verloren? Link per E-Mail senden</text>
+<text x="180.0" y="716" font-size="12" font-weight="400" fill="#6B7280" text-anchor="middle">Nur für Mitglieder. Konten erstellt die Administration.</text>
+</g>
+</svg>
