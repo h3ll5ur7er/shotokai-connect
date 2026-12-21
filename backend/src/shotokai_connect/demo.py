@@ -25,7 +25,7 @@ from shotokai_connect.schema import (
     SessionLeaderRow,
     TrainingSessionRow,
 )
-from shotokai_connect.utilities.security import Caller, Role
+from shotokai_connect.utilities.security import Caller, Permission, Role
 from shotokai_connect.utilities.sql import SqlAuditLog
 
 
@@ -37,6 +37,8 @@ class DemoPerson(_Model):
     id: UUID
     name: str
     roles: list[Role]
+    # What the roles allow. Not stored: the frontend demo reads it from the file.
+    permissions: list[Permission]
 
 
 class DemoCancellation(_Model):

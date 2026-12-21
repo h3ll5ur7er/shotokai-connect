@@ -1,0 +1,33 @@
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header>
+  <div class="bar">
+    <a class="brand" routerLink="/">
+      <img src="logo.png" alt="" width="44" height="44" />
+      <span>Shotokai Connect</span>
+    </a>
+    @if (user.me(); as me) {
+      <nav aria-label="Hauptnavigation">
+        <a routerLink="/start" routerLinkActive="current" ariaCurrentWhenActive="page">Start</a>
+        <a routerLink="/kalender" routerLinkActive="current" ariaCurrentWhenActive="page"
+          >Kalender</a
+        >
+      </nav>
+      <div class="who">
+        <span class="name">{{ me.displayName }}</span>
+        <button type="button" class="button small" (click)="signOut()">Wechseln</button>
+      </div>
+    }
+  </div>
+</header>
+
+<main id="inhalt">
+  <router-outlet />
+</main>
+
+<footer>
+  @if (note) {
+    <p class="demo-note">{{ note }}</p>
+  }
+  <p>Shotokai Karate Schweiz</p>
+</footer>

@@ -1,0 +1,40 @@
+<a class="back" routerLink="/kalender">‹ Kalender</a>
+
+<p class="notice failure" role="alert">{{ failure() || loadFailure() }}</p>
+
+@if (session(); as session) {
+  <section class="card summary">
+    <h1>Training Erwachsene</h1>
+    <p>{{ fullDay(session.day) }}</p>
+    <p>{{ timeRange(session.startTime, session.endTime) }} · {{ session.location }}</p>
+    <app-status-badge [status]="session.status" />
+    @if (session.cancellationReason) {
+      <p class="muted">Grund: {{ session.cancellationReason }}</p>
+    }
+  </section>
+
+  <h2>Leitung</h2>
+  <section class="card">
+    @if (session.leaders.length > 0) {
+      <ul class="leaders">
+        @for (leader of session.leaders; track leader.id) {
+          <li>{{ leader.displayName }}</li>
+        }
+      </ul>
+    } @else {
+      <p class="muted">Noch keine Leitung eingetragen.</p>
+    }
+
+    @if (canStaff()) {
+      @if (leading()) {
+        <button type="button" class="button" [disabled]="busy()" (click)="withdraw()">
+          Ich trage mich aus
+        </button>
+      } @else {
+        <button type="button" class="button primary" [disabled]="busy()" (click)="takeOver()">
+          Ich übernehme
+        </button>
+      }
+    }
+  </section>
+}

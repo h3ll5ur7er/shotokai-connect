@@ -1,11 +1,16 @@
 {
-  "about": "Fictitious demo data, used by the backend seed (sks seed-demo) and by the frontend demo build. Names, places and dates are invented.",
+  "about": "Fictitious demo data, used by the backend seed (sks seed-demo) and by the frontend demo build. Names, places and dates are invented. Holidays and breaks are month-day and apply to every year. The permissions repeat what the backend policy grants the roles; a backend test fails when they drift.",
   "people": [
     {
       "id": "f9de1c11-3668-5e5c-ad16-1de2c859974b",
       "name": "Anna Keller",
       "roles": [
         "member"
+      ],
+      "permissions": [
+        "attendance.read",
+        "calendar.read",
+        "wiki.read"
       ]
     },
     {
@@ -13,16 +18,29 @@
       "name": "David Wyss",
       "roles": [
         "member"
+      ],
+      "permissions": [
+        "attendance.read",
+        "calendar.read",
+        "wiki.read"
       ]
     },
     {
       "id": "813515f0-5367-53e1-9443-c5ff70c0d05a",
       "name": "Eva Steiner",
       "roles": [
-        "member",
-        "training-leader",
         "committee",
-        "technical-commission"
+        "member",
+        "technical-commission",
+        "training-leader"
+      ],
+      "permissions": [
+        "attendance.read",
+        "attendance.record",
+        "calendar.read",
+        "plan.generate",
+        "session.lead",
+        "wiki.read"
       ]
     },
     {
@@ -31,6 +49,11 @@
       "roles": [
         "member",
         "technical-commission"
+      ],
+      "permissions": [
+        "attendance.read",
+        "calendar.read",
+        "wiki.read"
       ]
     },
     {
@@ -38,6 +61,11 @@
       "name": "Lena Huber",
       "roles": [
         "member"
+      ],
+      "permissions": [
+        "attendance.read",
+        "calendar.read",
+        "wiki.read"
       ]
     },
     {
@@ -45,15 +73,28 @@
       "name": "Luca Brunner",
       "roles": [
         "member"
+      ],
+      "permissions": [
+        "attendance.read",
+        "calendar.read",
+        "wiki.read"
       ]
     },
     {
       "id": "0fc1c9fe-a6fe-5f5a-9a85-17bbaefdf9e7",
       "name": "Marco Frei",
       "roles": [
+        "committee",
         "member",
-        "training-leader",
-        "committee"
+        "training-leader"
+      ],
+      "permissions": [
+        "attendance.read",
+        "attendance.record",
+        "calendar.read",
+        "plan.generate",
+        "session.lead",
+        "wiki.read"
       ]
     },
     {
@@ -61,16 +102,29 @@
       "name": "Mia Suter",
       "roles": [
         "member"
+      ],
+      "permissions": [
+        "attendance.read",
+        "calendar.read",
+        "wiki.read"
       ]
     },
     {
       "id": "d85c160f-2cc1-5f30-8a8d-7c39e688d78f",
       "name": "Peter Graf",
       "roles": [
-        "member",
-        "training-leader",
+        "administration",
         "committee",
-        "administration"
+        "member",
+        "training-leader"
+      ],
+      "permissions": [
+        "attendance.read",
+        "attendance.record",
+        "calendar.read",
+        "plan.generate",
+        "session.lead",
+        "wiki.read"
       ]
     },
     {
@@ -79,15 +133,30 @@
       "roles": [
         "member",
         "training-leader"
+      ],
+      "permissions": [
+        "attendance.read",
+        "attendance.record",
+        "calendar.read",
+        "session.lead",
+        "wiki.read"
       ]
     },
     {
       "id": "d7d403d4-6b46-5a0e-bf65-c4f05cd8df94",
       "name": "Tim Baumann",
       "roles": [
-        "member",
         "assistant-leader",
-        "committee"
+        "committee",
+        "member"
+      ],
+      "permissions": [
+        "attendance.read",
+        "attendance.record",
+        "calendar.read",
+        "plan.generate",
+        "session.lead",
+        "wiki.read"
       ]
     }
   ],

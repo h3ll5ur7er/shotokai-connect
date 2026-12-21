@@ -1,0 +1,74 @@
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+
+import { IdentityGateway, TrainingGateway } from './gateways';
+import { HttpIdentityGateway, HttpTrainingGateway } from './http-gateways';
+import { PersonaChoice } from './persona-choice';
+import { PERSONA_HEADER, personaInterceptor } from './persona.interceptor';
+
+describe('the gateways on the API', () => {
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(withInterceptors([personaInterceptor])),
+        provideHttpClientTesting(),
+        { provide: IdentityGateway, useClass: HttpIdentityGateway },
+        { provide: TrainingGateway, useClass: HttpTrainingGateway },
+      ],
+    });
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => http.verify());
+
+  it('asks for the sessions of a period', async () => {
+    const sessions = TestBed.inject(TrainingGateway).sessions('2027-01-01', '2027-01-31');
+
+    const request = http.expectOne('/api/training/sessions?from=2027-01-01&to=2027-01-31');
+    expect(request.request.method).toBe('GET');
+    request.flush([]);
+    expect(await sessions).toEqual([]);
+  });
+
+  it('takes over with PUT and withdraws with DELETE on the same address', () => {
+    const training = TestBed.inject(TrainingGateway);
+
+    void training.takeOver('abc');
+    void training.withdraw('abc');
+
+    const [put, del] = http.match('/api/training/sessions/abc/leaders/me');
+    expect([put.request.method, del.request.method]).toEqual(['PUT', 'DELETE']);
+  });
+
+  it('tells the API which person is chosen, on every request', () => {
+    TestBed.inject(PersonaChoice).choose('person-1');
+
+    void TestBed.inject(IdentityGateway).me();
+    void TestBed.inject(TrainingGateway).session('abc');
+
+    expect(http.expectOne('/api/me').request.headers.get(PERSONA_HEADER)).toBe('person-1');
+    expect(http.expectOne('/api/training/sessions/abc').request.headers.get(PERSONA_HEADER)).toBe(
+      'person-1',
+    );
+  });
+
+  it('sends no person while nobody is chosen', () => {
+    void TestBed.inject(IdentityGateway).personas();
+
+    expect(http.expectOne('/api/personas').request.headers.has(PERSONA_HEADER)).toBe(false);
+  });
+
+  it('hands failures on with their code', async () => {
+    const session = TestBed.inject(TrainingGateway).session('missing');
+
+    http
+      .expectOne('/api/training/sessions/missing')
+      .flush({ code: 'not-found' }, { status: 404, statusText: 'Not Found' });
+
+    await expect(session).rejects.toMatchObject({ status: 404, error: { code: 'not-found' } });
+  });
+});

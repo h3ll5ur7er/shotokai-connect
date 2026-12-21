@@ -1,0 +1,18 @@
+<h1>Anmelden</h1>
+<p class="notice">
+  Testbetrieb: Wähle, als wen du die Anwendung ausprobieren möchtest. Die persönliche Anmeldung
+  folgt später.
+</p>
+
+<p class="notice failure" role="alert">{{ loadFailure() }}</p>
+
+<ul>
+  @for (persona of personas(); track persona.id) {
+    <li>
+      <button type="button" (click)="signInAs(persona)">
+        <strong>{{ persona.displayName }}</strong>
+        <span class="muted">{{ rolesOf(persona) }}</span>
+      </button>
+    </li>
+  }
+</ul>

@@ -1,0 +1,34 @@
+import { Routes } from '@angular/router';
+
+import { signedIn } from './core/signed-in.guard';
+
+export const routes: Routes = [
+  {
+    path: 'anmelden',
+    title: 'Anmelden · Shotokai Connect',
+    loadComponent: () => import('./sign-in/sign-in-page').then((m) => m.SignInPage),
+  },
+  {
+    path: '',
+    canActivate: [signedIn],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'start' },
+      {
+        path: 'start',
+        title: 'Start · Shotokai Connect',
+        loadComponent: () => import('./start/start-page').then((m) => m.StartPage),
+      },
+      {
+        path: 'kalender',
+        title: 'Kalender · Shotokai Connect',
+        loadComponent: () => import('./training/calendar-page').then((m) => m.CalendarPage),
+      },
+      {
+        path: 'kalender/:id',
+        title: 'Training · Shotokai Connect',
+        loadComponent: () => import('./training/session-page').then((m) => m.SessionPage),
+      },
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];

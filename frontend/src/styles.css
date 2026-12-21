@@ -1,0 +1,173 @@
+/* Look of Shotokai Connect, taken from shotokai.ch: red accent, dark ink on near-white,
+   Viga for headings, Roboto for text. Fonts are bundled; nothing is loaded from elsewhere. */
+@import '@fontsource/viga/latin-400.css';
+@import '@fontsource/roboto/latin-400.css';
+@import '@fontsource/roboto/latin-500.css';
+@import '@fontsource/roboto/latin-700.css';
+
+:root {
+  --sks-red: #bd1c2e;
+  --sks-red-dark: #9a1524;
+  --sks-red-soft: #fbeaec;
+  --sks-ink: #2e2e2e;
+  --sks-muted: #6b6b6b;
+  --sks-background: #fcfcfc;
+  --sks-surface: #ffffff;
+  --sks-band: #ededed;
+  --sks-line: #dedede;
+
+  --sks-open: #8a5a00;
+  --sks-open-soft: #fdf3dc;
+  --sks-held: #2c7a4b;
+  --sks-held-soft: #e4f2ea;
+  --sks-cancelled: #6b6b6b;
+
+  --sks-heading: 'Viga', 'Roboto', Arial, sans-serif;
+  --sks-text: 'Roboto', Arial, sans-serif;
+  --sks-radius: 10px;
+  --sks-content: 46rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--sks-background);
+  color: var(--sks-ink);
+  font: 1rem/1.5 var(--sks-text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--sks-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--sks-red);
+}
+
+:focus-visible {
+  outline: 3px solid var(--sks-ink);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--sks-muted);
+}
+
+.card {
+  background: var(--sks-surface);
+  border: 1px solid var(--sks-line);
+  border-radius: var(--sks-radius);
+  padding: 1rem;
+}
+
+.button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 2px solid var(--sks-red);
+  border-radius: 8px;
+  background: var(--sks-surface);
+  color: var(--sks-red);
+  font: 500 1rem var(--sks-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--sks-red-soft);
+}
+
+.button.primary {
+  background: var(--sks-red);
+  color: #fff;
+}
+
+.button.primary:hover {
+  background: var(--sks-red-dark);
+  border-color: var(--sks-red-dark);
+}
+
+.button.small {
+  min-height: 2.25rem;
+  padding: 0 0.8rem;
+  font-size: 0.9rem;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.chip {
+  appearance: none;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--sks-line);
+  border-radius: 999px;
+  background: var(--sks-surface);
+  color: var(--sks-ink);
+  font: 400 0.95rem var(--sks-text);
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--sks-ink);
+  border-color: var(--sks-ink);
+  color: #fff;
+  font-weight: 500;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: var(--sks-radius);
+  background: var(--sks-open-soft);
+  color: var(--sks-open);
+}
+
+.notice.failure {
+  background: var(--sks-red-soft);
+  color: var(--sks-red-dark);
+}
+
+.notice:empty {
+  display: none;
+}

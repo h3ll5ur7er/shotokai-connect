@@ -1,0 +1,27 @@
+.back {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.summary {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.summary app-status-badge {
+  margin-top: 0.35rem;
+}
+
+.leaders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 500;
+}
+
+.card .button {
+  margin-top: 1rem;
+  width: 100%;
+}

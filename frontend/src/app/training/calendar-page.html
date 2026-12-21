@@ -1,0 +1,44 @@
+<h1>Kalender</h1>
+
+<div class="controls">
+  <div class="chips" role="group" aria-label="Zeitraum">
+    @for (option of periods; track option.value) {
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="period() === option.value"
+        (click)="period.set(option.value)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+  <div class="chips" role="group" aria-label="Auswahl">
+    @for (option of filters; track option.value) {
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="filter() === option.value"
+        (click)="filter.set(option.value)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+</div>
+
+<p class="notice failure" role="alert">{{ failure() || loadFailure() }}</p>
+
+@for (group of months(); track group.month) {
+  <h2>{{ group.month }}</h2>
+  <app-session-list
+    [sessions]="group.sessions"
+    [today]="today"
+    [canLead]="user.may('session.lead')"
+    (takeOver)="takeOver($event)"
+  />
+} @empty {
+  @if (!loading() && !loadFailure()) {
+    <p class="none muted">Keine Trainings für diese Auswahl.</p>
+  }
+}

@@ -1,0 +1,27 @@
+.next {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 1.25rem;
+  border-left: 4px solid var(--sks-red);
+}
+
+.next h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.next .button {
+  margin-top: 0.75rem;
+}
+
+.label {
+  color: var(--sks-red);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.more {
+  margin-top: 1.5rem;
+}

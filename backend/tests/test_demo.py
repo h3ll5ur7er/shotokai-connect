@@ -11,6 +11,7 @@ from shotokai_connect import demo
 from shotokai_connect.access.training import SqlTrainingAccess
 from shotokai_connect.domain.training import HalfYear, SessionStatus
 from shotokai_connect.schema import AuditEntryRow, PersonRow
+from shotokai_connect.utilities.security import permissions_of
 
 DATA = demo.DemoData.load(Path(__file__).resolve().parents[2] / "demo" / "demo-data.json")
 TODAY = date(2027, 1, 14)
@@ -26,6 +27,12 @@ def test_the_file_is_valid_and_its_names_resolve() -> None:
 
     assert used <= names
     assert len({person.id for person in DATA.people}) == len(DATA.people)
+
+
+def test_the_listed_permissions_are_what_the_policy_grants_the_roles() -> None:
+    """The frontend demo has no backend to ask, so the file repeats the policy."""
+    for person in DATA.people:
+        assert set(person.permissions) == permissions_of(person.roles), person.name
 
 
 def test_month_day_entries_are_set_in_each_year() -> None:

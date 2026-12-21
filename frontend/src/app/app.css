@@ -1,0 +1,133 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.skip {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 2;
+  padding: 0.5rem 0.75rem;
+  background: var(--sks-surface);
+}
+
+header {
+  background: var(--sks-surface);
+  border-bottom: 1px solid var(--sks-line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: var(--sks-content);
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--sks-ink);
+  font: 1.2rem var(--sks-heading);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+nav a {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 3px solid transparent;
+  color: var(--sks-ink);
+  font: 0.95rem var(--sks-heading);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+nav a:hover,
+nav a.current {
+  color: var(--sks-red);
+}
+
+nav a.current {
+  border-bottom-color: var(--sks-red);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+  font-size: 0.92rem;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--sks-content);
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+}
+
+footer {
+  background: var(--sks-band);
+  color: var(--sks-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+footer p {
+  padding: 0.6rem 1rem;
+}
+
+.demo-note {
+  background: var(--sks-red);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* On a phone the navigation moves to the thumb, and the name gives way. */
+@media (max-width: 40rem) {
+  .name {
+    display: none;
+  }
+
+  nav {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 1;
+    justify-content: space-around;
+    background: var(--sks-surface);
+    border-top: 1px solid var(--sks-line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  nav a {
+    flex: 1;
+    padding: 0.9rem 0.5rem;
+    border-bottom: 0;
+    border-top: 3px solid transparent;
+    text-align: center;
+  }
+
+  nav a.current {
+    border-top-color: var(--sks-red);
+  }
+
+  footer {
+    padding-bottom: 3.5rem;
+  }
+}

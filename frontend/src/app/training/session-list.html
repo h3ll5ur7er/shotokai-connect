@@ -1,0 +1,28 @@
+<ul>
+  @for (session of sessions(); track session.id) {
+    <li [class.today]="session.day === today()" [class.cancelled]="session.status === 'cancelled'">
+      <a [routerLink]="['/kalender', session.id]">
+        <span class="when">
+          <strong>{{ shortDay(session.day) }}</strong>
+          @if (session.day === today()) {
+            <span class="today-mark">heute</span>
+          }
+        </span>
+        <span class="where"
+          >{{ timeRange(session.startTime, session.endTime) }} · {{ session.location }}</span
+        >
+        <span class="who muted">{{ leadersOf(session) }}</span>
+      </a>
+      <span class="state">
+        <app-status-badge [status]="session.status" />
+        @if (canLead() && session.status === 'open') {
+          <button type="button" class="button small" (click)="takeOver.emit(session)">
+            Übernehmen<span class="visually-hidden">: {{ shortDay(session.day) }}</span>
+          </button>
+        }
+      </span>
+    </li>
+  } @empty {
+    <li class="none muted">Keine Trainings.</li>
+  }
+</ul>
