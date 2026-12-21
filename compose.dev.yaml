@@ -1,0 +1,22 @@
+# For development: only the database, reachable from the host.
+#
+#   docker compose -f compose.dev.yaml up -d      (or: make dev-db)
+#
+# Backend and frontend then run on the host with reload; see the Makefile.
+
+name: shotokai-connect-dev
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_USER: sks
+      POSTGRES_PASSWORD: sks
+      POSTGRES_DB: sks
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - dev-db-data:/var/lib/postgresql/data
+
+volumes:
+  dev-db-data:

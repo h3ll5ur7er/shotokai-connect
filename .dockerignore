@@ -1,0 +1,14 @@
+.git
+**/node_modules
+**/dist
+**/.angular
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+frontend/src/app/api/generated
+docs
+tasks
+report
+tools

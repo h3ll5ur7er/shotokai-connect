@@ -1,0 +1,47 @@
+# What the proxy routes where. Requests under /api go to the backend,
+# everything else to the frontend. Read by Traefik's file provider.
+http:
+  routers:
+    api:
+      rule: PathPrefix(`/api`)
+      service: api
+      middlewares: [limit, headers]
+    web:
+      rule: PathPrefix(`/`)
+      service: web
+      middlewares: [limit, headers, web-policy, compress]
+
+  services:
+    api:
+      loadBalancer:
+        servers:
+          - url: http://api:8000
+        healthCheck:
+          path: /api/health
+          interval: 10s
+    web:
+      loadBalancer:
+        servers:
+          - url: http://web:8080
+
+  middlewares:
+    # A flood of requests from one address is slowed down (threat TH-10).
+    limit:
+      rateLimit:
+        average: 40
+        burst: 120
+    headers:
+      headers:
+        contentTypeNosniff: true
+        frameDeny: true
+        referrerPolicy: same-origin
+    # The application loads scripts, fonts and data from its own address only (threat TH-48).
+    # Styles need 'unsafe-inline' because Angular adds component styles at run time.
+    web-policy:
+      headers:
+        contentSecurityPolicy: >-
+          default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
+          img-src 'self' data:; font-src 'self'; connect-src 'self';
+          frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+    compress:
+      compress: {}

@@ -1,0 +1,32 @@
+# Adds HTTPS with certificates from Let's Encrypt, for a host that is reachable
+# from the internet under a domain:
+#
+#   SKS_DOMAIN=connect.example.ch SKS_ACME_EMAIL=you@example.ch \
+#     docker compose -f compose.yaml -f compose.tls.yaml up --build -d
+#
+# NOT YET TRIED on a real domain (task SKS-58). And the application itself is still
+# a test setup without personal sign-in (task SKS-16): do not put real data on it.
+
+services:
+  proxy:
+    command:
+      - --providers.file.filename=/etc/traefik/dynamic.yml
+      - --ping=true
+      - --log.level=INFO
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --entrypoints.websecure.http.tls.certresolver=letsencrypt
+      - --entrypoints.websecure.http.tls.domains[0].main=${SKS_DOMAIN:?set SKS_DOMAIN}
+      - --certificatesresolvers.letsencrypt.acme.email=${SKS_ACME_EMAIL:?set SKS_ACME_EMAIL}
+      - --certificatesresolvers.letsencrypt.acme.storage=/certificates/acme.json
+      - --certificatesresolvers.letsencrypt.acme.tlschallenge=true
+    ports: !override
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certificates:/certificates
+
+volumes:
+  certificates:
