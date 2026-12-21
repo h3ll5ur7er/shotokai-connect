@@ -1,0 +1,46 @@
+"""Composition root: builds managers from their PostgreSQL-backed parts.
+
+The functions are FastAPI dependencies. All of them share the unit of work of the
+request, so a use case is stored as a whole or not at all. Tests replace them
+through `app.dependency_overrides`.
+"""
+
+from collections.abc import Iterator
+from typing import Annotated
+
+from fastapi import Depends, Request
+from sqlalchemy.orm import Session
+
+from shotokai_connect.access.training import SqlTrainingAccess
+from shotokai_connect.managers.membership import MembershipManager
+from shotokai_connect.managers.training import TrainingManager
+from shotokai_connect.settings import Settings
+from shotokai_connect.utilities.security import Identities
+from shotokai_connect.utilities.sql import SqlAuditLog, SqlIdentities
+
+
+def settings(request: Request) -> Settings:
+    configured: Settings = request.app.state.settings
+    return configured
+
+
+def unit_of_work(request: Request) -> Iterator[Session]:
+    with request.app.state.database.unit_of_work() as session:
+        yield session
+
+
+# scope="function": the unit of work is committed before the response is sent,
+# so a failed commit can never hide behind a success answer.
+UnitOfWork = Annotated[Session, Depends(unit_of_work, scope="function")]
+
+
+def identities(db: UnitOfWork) -> Identities:
+    return SqlIdentities(db)
+
+
+def membership_manager(known: Annotated[Identities, Depends(identities)]) -> MembershipManager:
+    return MembershipManager(known)
+
+
+def training_manager(db: UnitOfWork) -> TrainingManager:
+    return TrainingManager(SqlTrainingAccess(db), SqlAuditLog(db))

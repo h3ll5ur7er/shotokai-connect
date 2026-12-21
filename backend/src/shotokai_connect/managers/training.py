@@ -1,0 +1,108 @@
+"""TrainingManager: the plan of a half-year and the life of a session.
+
+Each public method is one use case and one unit of work. Whether the caller may
+start the use case at all is decided before the manager is reached (api/deps.py);
+the manager applies the rules that depend on the object.
+"""
+
+from collections.abc import Callable
+from datetime import date, timedelta
+from uuid import UUID
+
+from shotokai_connect.access.ports import TrainingAccess
+from shotokai_connect.domain.errors import Conflict, Invalid, NotFound
+from shotokai_connect.domain.training import HalfYear, Plan, TrainingSession
+from shotokai_connect.engines import scheduling
+from shotokai_connect.utilities.audit import AuditLog
+from shotokai_connect.utilities.security import Caller
+
+MAX_PERIOD = timedelta(days=366)
+
+
+class TrainingManager:
+    def __init__(self, training: TrainingAccess, audit: AuditLog) -> None:
+        self._training = training
+        self._audit = audit
+
+    # --- planning
+
+    def preview_plan(self, period: HalfYear) -> Plan:
+        """What generating the period would create. Stores nothing."""
+        return scheduling.plan(
+            period,
+            self._training.planning_rules(),
+            self._training.origins_between(period.first_day, period.last_day),
+        )
+
+    def generate_plan(self, caller: Caller, period: HalfYear) -> Plan:
+        """Creates the missing sessions of the period.
+
+        The plan is computed again here and never taken from a preview.
+        """
+        plan = self.preview_plan(period)
+        self._training.add_planned(plan.to_create)
+        self._audit.record(
+            caller.person_id,
+            "plan.generated",
+            caller.person_id,
+            {"year": period.year, "half": period.half, "created": len(plan.to_create)},
+        )
+        return plan
+
+    # --- reading
+
+    def sessions(self, first_day: date, last_day: date) -> list[TrainingSession]:
+        if last_day < first_day:
+            raise Invalid("The period ends before it starts")
+        if last_day - first_day > MAX_PERIOD:
+            raise Invalid("The period is longer than a year")
+        return self._training.sessions_between(first_day, last_day)
+
+    def session(self, session_id: UUID) -> TrainingSession:
+        session = self._training.session(session_id)
+        if session is None:
+            raise NotFound("No such session")
+        return session
+
+    # --- staffing
+
+    def take_over(self, caller: Caller, session_id: UUID) -> TrainingSession:
+        """The caller enters themselves as a leader. Safe to repeat."""
+        return self._change_own_leading(
+            caller, session_id, leads_after=True, change=self._training.add_leader
+        )
+
+    def withdraw(self, caller: Caller, session_id: UUID) -> TrainingSession:
+        """The caller removes themselves as a leader. Safe to repeat."""
+        return self._change_own_leading(
+            caller, session_id, leads_after=False, change=self._training.remove_leader
+        )
+
+    def _change_own_leading(
+        self,
+        caller: Caller,
+        session_id: UUID,
+        *,
+        leads_after: bool,
+        change: Callable[[UUID, UUID], None],
+    ) -> TrainingSession:
+        session = self.session(session_id)
+        _require_staffable(session)
+        leads_now = caller.person_id in {leader.id for leader in session.leaders}
+        if leads_now == leads_after:
+            return session
+        change(session_id, caller.person_id)
+        self._audit.record(
+            caller.person_id,
+            "session.leader-added" if leads_after else "session.leader-removed",
+            session_id,
+            {"person": str(caller.person_id)},
+        )
+        return self.session(session_id)
+
+
+def _require_staffable(session: TrainingSession) -> None:
+    if session.cancelled:
+        raise Conflict("session-cancelled", "A cancelled session cannot be staffed")
+    if session.held:
+        raise Conflict("session-held", "A held session cannot be staffed")

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node and Angular
+node_modules/
+dist/
+.angular/
+frontend/src/app/api/generated/
+
+# Local configuration and editors
+.env
+.idea/
+.vscode/
+*.log

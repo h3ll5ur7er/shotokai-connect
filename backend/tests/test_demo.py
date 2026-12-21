@@ -1,0 +1,74 @@
+"""The demo data file and the seed."""
+
+from datetime import date
+from pathlib import Path
+
+import pytest
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from shotokai_connect import demo
+from shotokai_connect.access.training import SqlTrainingAccess
+from shotokai_connect.domain.training import HalfYear, SessionStatus
+from shotokai_connect.schema import AuditEntryRow, PersonRow
+
+DATA = demo.DemoData.load(Path(__file__).resolve().parents[2] / "demo" / "demo-data.json")
+TODAY = date(2027, 1, 14)
+
+
+def test_the_file_is_valid_and_its_names_resolve() -> None:
+    names = {person.name for person in DATA.people}
+    used = {
+        name
+        for group in (*DATA.sessions.past_leaders, *DATA.sessions.upcoming_leaders)
+        for name in group
+    }
+
+    assert used <= names
+    assert len({person.id for person in DATA.people}) == len(DATA.people)
+
+
+def test_month_day_entries_are_set_in_each_year() -> None:
+    rules = DATA.rules_for([2026, 2027])
+
+    assert {h.day for h in rules.holidays} >= {date(2026, 8, 1), date(2027, 8, 1)}
+    assert len(rules.breaks) == 2 * len(DATA.planning_rules["breaks"])
+
+
+@pytest.mark.parametrize(
+    ("today", "expected"),
+    [
+        (date(2027, 1, 14), [HalfYear(2027, 1), HalfYear(2027, 2)]),
+        (date(2026, 12, 21), [HalfYear(2026, 2), HalfYear(2027, 1)]),
+    ],
+)
+def test_the_seed_covers_this_half_year_and_the_next(today: date, expected: list[HalfYear]) -> None:
+    assert demo.periods_around(today) == expected
+
+
+@pytest.mark.integration
+def test_seeding_gives_people_and_a_calendar_in_every_state(db: Session) -> None:
+    assert demo.seed(db, DATA, TODAY) is True
+
+    assert db.scalar(select(func.count()).select_from(PersonRow)) == len(DATA.people)
+    sessions = SqlTrainingAccess(db).sessions_between(date(2027, 1, 1), date(2027, 12, 31))
+    past = [s for s in sessions if s.day < TODAY]
+    upcoming = [s for s in sessions if s.day >= TODAY]
+    assert past
+    assert {s.status for s in past} == {SessionStatus.HELD}
+    assert {s.status for s in upcoming} == {
+        SessionStatus.OPEN,
+        SessionStatus.STAFFED,
+        SessionStatus.CANCELLED,
+    }
+    assert upcoming[0].day == TODAY
+    assert [leader.display_name for leader in upcoming[0].leaders] == ["Marco Frei"]
+    assert upcoming[5].cancellation_reason == "Halle gesperrt"
+    assert db.scalar(select(func.count()).select_from(AuditEntryRow)) == 2
+
+
+@pytest.mark.integration
+def test_seeding_twice_changes_nothing(db: Session) -> None:
+    demo.seed(db, DATA, TODAY)
+
+    assert demo.seed(db, DATA, TODAY) is False

@@ -1,0 +1,52 @@
+"""Storage in two forms: in memory, and PostgreSQL in a container.
+
+Every test that takes `storage` runs against both, so the fakes used by the fast
+tests cannot drift from the real thing.
+"""
+
+from dataclasses import dataclass
+from typing import Protocol
+from uuid import uuid4
+
+import pytest
+from sqlalchemy.orm import Session
+
+from shotokai_connect.access.ports import TrainingAccess
+from shotokai_connect.access.training import SqlTrainingAccess
+from shotokai_connect.schema import PersonRow, RoleAssignmentRow
+from shotokai_connect.utilities.security import Caller, Identities, Role
+from shotokai_connect.utilities.sql import SqlIdentities
+from tests.fakes.stores import InMemoryPeople, InMemoryTrainingAccess
+
+
+class PeopleFactory(Protocol):
+    def add(self, name: str, *roles: Role, active: bool = True) -> Caller: ...
+
+
+@dataclass
+class SqlPeople:
+    db: Session
+
+    def add(self, name: str, *roles: Role, active: bool = True) -> Caller:
+        person = PersonRow(id=uuid4(), display_name=name, active=active)
+        self.db.add(person)
+        self.db.flush()
+        self.db.add_all(RoleAssignmentRow(person_id=person.id, role=role) for role in roles)
+        self.db.flush()
+        return Caller(person.id, name, frozenset(roles))
+
+
+@dataclass
+class Storage:
+    people: PeopleFactory
+    identities: Identities
+    training: TrainingAccess
+
+
+@pytest.fixture(params=["memory", pytest.param("postgres", marks=pytest.mark.integration)])
+def storage(request: pytest.FixtureRequest) -> Storage:
+    if request.param == "memory":
+        people = InMemoryPeople()
+        return Storage(people, people, InMemoryTrainingAccess(people))
+    session: Session = request.getfixturevalue("db")
+    return Storage(SqlPeople(session), SqlIdentities(session), SqlTrainingAccess(session))

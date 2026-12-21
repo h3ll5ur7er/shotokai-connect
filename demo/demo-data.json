@@ -1,0 +1,205 @@
+{
+  "about": "Fictitious demo data, used by the backend seed (sks seed-demo) and by the frontend demo build. Names, places and dates are invented.",
+  "people": [
+    {
+      "id": "f9de1c11-3668-5e5c-ad16-1de2c859974b",
+      "name": "Anna Keller",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "4ce2e42b-580d-54eb-907c-ec52822991c4",
+      "name": "David Wyss",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "813515f0-5367-53e1-9443-c5ff70c0d05a",
+      "name": "Eva Steiner",
+      "roles": [
+        "member",
+        "training-leader",
+        "committee",
+        "technical-commission"
+      ]
+    },
+    {
+      "id": "6f9cbbb9-eff7-5cb4-b48e-5b139fb9be61",
+      "name": "Jonas Meier",
+      "roles": [
+        "member",
+        "technical-commission"
+      ]
+    },
+    {
+      "id": "a1dd8554-ce8c-5564-a8f9-f78c81cef4f4",
+      "name": "Lena Huber",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "67490bd0-5ae8-5180-b719-c7b5f216234e",
+      "name": "Luca Brunner",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "0fc1c9fe-a6fe-5f5a-9a85-17bbaefdf9e7",
+      "name": "Marco Frei",
+      "roles": [
+        "member",
+        "training-leader",
+        "committee"
+      ]
+    },
+    {
+      "id": "c6159abd-ae05-5349-bcc0-d0eadde74c16",
+      "name": "Mia Suter",
+      "roles": [
+        "member"
+      ]
+    },
+    {
+      "id": "d85c160f-2cc1-5f30-8a8d-7c39e688d78f",
+      "name": "Peter Graf",
+      "roles": [
+        "member",
+        "training-leader",
+        "committee",
+        "administration"
+      ]
+    },
+    {
+      "id": "25417273-9862-5e4b-9f14-7f734b45e917",
+      "name": "Sara Vogel",
+      "roles": [
+        "member",
+        "training-leader"
+      ]
+    },
+    {
+      "id": "d7d403d4-6b46-5a0e-bf65-c4f05cd8df94",
+      "name": "Tim Baumann",
+      "roles": [
+        "member",
+        "assistant-leader",
+        "committee"
+      ]
+    }
+  ],
+  "planningRules": {
+    "slots": [
+      {
+        "weekday": 0,
+        "start": "19:00",
+        "end": "20:30",
+        "location": "Turnhalle A"
+      },
+      {
+        "weekday": 1,
+        "start": "19:00",
+        "end": "20:30",
+        "location": "Turnhalle A"
+      },
+      {
+        "weekday": 3,
+        "start": "19:00",
+        "end": "20:30",
+        "location": "Turnhalle B"
+      }
+    ],
+    "holidays": [
+      {
+        "day": "01-01",
+        "name": "Neujahr"
+      },
+      {
+        "day": "01-02",
+        "name": "Berchtoldstag"
+      },
+      {
+        "day": "08-01",
+        "name": "Bundesfeier"
+      },
+      {
+        "day": "12-25",
+        "name": "Weihnachten"
+      },
+      {
+        "day": "12-26",
+        "name": "Stephanstag"
+      }
+    ],
+    "breaks": [
+      {
+        "first": "02-08",
+        "last": "02-19",
+        "name": "Sportferien"
+      },
+      {
+        "first": "07-12",
+        "last": "08-13",
+        "name": "Sommerferien"
+      },
+      {
+        "first": "10-04",
+        "last": "10-15",
+        "name": "Herbstferien"
+      },
+      {
+        "first": "12-21",
+        "last": "12-31",
+        "name": "Weihnachtsferien"
+      }
+    ]
+  },
+  "sessions": {
+    "pastLeaders": [
+      [
+        "Eva Steiner"
+      ],
+      [
+        "Peter Graf"
+      ],
+      [
+        "Marco Frei"
+      ],
+      [
+        "Sara Vogel",
+        "Tim Baumann"
+      ]
+    ],
+    "upcomingLeaders": [
+      [
+        "Marco Frei"
+      ],
+      [],
+      [
+        "Marco Frei",
+        "Eva Steiner"
+      ],
+      [
+        "Peter Graf"
+      ],
+      [],
+      [
+        "Peter Graf"
+      ],
+      [
+        "Marco Frei"
+      ],
+      [
+        "Sara Vogel"
+      ]
+    ],
+    "staffedAhead": 12,
+    "cancelledUpcoming": {
+      "index": 5,
+      "reason": "Halle gesperrt"
+    }
+  }
+}
