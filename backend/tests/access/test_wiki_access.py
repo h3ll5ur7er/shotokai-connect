@@ -4,12 +4,13 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from shotokai_connect.domain.wiki import ArticleStatus, Draft, Passage
+from shotokai_connect.domain.search import Indexed, Passage
+from shotokai_connect.domain.wiki import ArticleStatus, Draft
 from shotokai_connect.engines.content import DIMENSIONS
 from shotokai_connect.utilities.security import Role
 from tests.access.conftest import Storage
 
-Indexed = tuple[Storage, list[UUID]]
+Indexed_ = tuple[Storage, list[UUID]]
 
 
 def vector(*ones: int) -> list[float]:
@@ -73,44 +74,60 @@ def test_an_unknown_article_is_none(storage: Storage) -> None:
 
 # --- search
 
+ARTICLE, NOTE = Indexed.ARTICLE, Indexed.TRAINING_NOTE
+
 
 @pytest.fixture
-def indexed(storage: Storage) -> Indexed:
-    anna = storage.people.add("Anna Keller", Role.MEMBER)
-    ids = [storage.articles.add(Draft(title, "x"), anna.person_id).id for title in "ABC"]
+def indexed(storage: Storage) -> Indexed_:
+    ids = [uuid4() for _ in "ABC"]
     storage.search.index(
-        ids[0], [Passage("a: far", vector(9)), Passage("a: whole", vector(1, 2, 3))]
+        ARTICLE, ids[0], [Passage("a: far", vector(9)), Passage("a: whole", vector(1, 2, 3))]
     )
-    storage.search.index(ids[1], [Passage("b: half", vector(1, 2, 7))])
-    storage.search.index(ids[2], [Passage("c: nothing", vector(8))])
+    storage.search.index(ARTICLE, ids[1], [Passage("b: half", vector(1, 2, 7))])
+    storage.search.index(ARTICLE, ids[2], [Passage("c: nothing", vector(8))])
     return storage, ids
 
 
-def test_finding_gives_the_best_passage_of_each_article_best_first(indexed: Indexed) -> None:
+def test_finding_gives_the_best_passage_of_each_text_best_first(indexed: Indexed_) -> None:
     storage, ids = indexed
 
-    hits = storage.search.find(query(1, 2, 3, 4), minimum=0.4, limit=10)
+    hits = storage.search.find(ARTICLE, query(1, 2, 3, 4), minimum=0.4, limit=10)
 
-    assert [(hit.article_id, hit.text) for hit in hits] == [
+    assert [(hit.subject_id, hit.text) for hit in hits] == [
         (ids[0], "a: whole"),
         (ids[1], "b: half"),
     ]
     assert [round(hit.score, 2) for hit in hits] == [0.75, 0.5]
 
 
-def test_the_minimum_and_the_limit_cut_the_list(indexed: Indexed) -> None:
+def test_the_minimum_and_the_limit_cut_the_list(indexed: Indexed_) -> None:
     storage, ids = indexed
 
-    assert [h.article_id for h in storage.search.find(query(1, 2, 3, 4), 0.6, 10)] == [ids[0]]
-    assert [h.article_id for h in storage.search.find(query(1, 2, 3, 4), 0.4, 1)] == [ids[0]]
-    assert storage.search.find(query(5), 0.1, 10) == []
+    assert [h.subject_id for h in storage.search.find(ARTICLE, query(1, 2, 3, 4), 0.6, 10)] == [
+        ids[0]
+    ]
+    assert [h.subject_id for h in storage.search.find(ARTICLE, query(1, 2, 3, 4), 0.4, 1)] == [
+        ids[0]
+    ]
+    assert storage.search.find(ARTICLE, query(5), 0.1, 10) == []
 
 
-def test_indexing_again_replaces_and_indexing_nothing_removes(indexed: Indexed) -> None:
+def test_indexing_again_replaces_and_indexing_nothing_removes(indexed: Indexed_) -> None:
     storage, ids = indexed
 
-    storage.search.index(ids[0], [Passage("a: new", vector(5))])
-    storage.search.index(ids[1], [])
+    storage.search.index(ARTICLE, ids[0], [Passage("a: new", vector(5))])
+    storage.search.index(ARTICLE, ids[1], [])
 
-    assert [hit.text for hit in storage.search.find(query(5), 0.5, 10)] == ["a: new"]
-    assert storage.search.find(query(1, 2, 3, 4), 0.4, 10) == []
+    assert [hit.text for hit in storage.search.find(ARTICLE, query(5), 0.5, 10)] == ["a: new"]
+    assert storage.search.find(ARTICLE, query(1, 2, 3, 4), 0.4, 10) == []
+
+
+def test_a_search_stays_within_its_kind_of_text(indexed: Indexed_) -> None:
+    storage, ids = indexed
+    storage.search.index(NOTE, ids[0], [Passage("note of the same id", vector(1, 2, 3, 4))])
+
+    notes = storage.search.find(NOTE, query(1, 2, 3, 4), 0.4, 10)
+    articles = storage.search.find(ARTICLE, query(1, 2, 3, 4), 0.4, 10)
+
+    assert [hit.text for hit in notes] == ["note of the same id"]
+    assert [hit.text for hit in articles] == ["a: whole", "b: half"]

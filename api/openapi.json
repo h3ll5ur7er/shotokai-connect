@@ -548,6 +548,199 @@
         }
       }
     },
+    "/api/training/sessions/{session_id}/note": {
+      "put": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Set Session Note",
+        "description": "Says what the session is about: the plan before, what was done after.",
+        "operationId": "set_session_note",
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/notes": {
+      "get": {
+        "tags": [
+          "training"
+        ],
+        "summary": "Find Notes",
+        "description": "Sessions whose note holds the search text, latest first: \"when did we last do it?\"\n\nWithout a search text: the latest notes.",
+        "operationId": "find_notes",
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NoteFinding"
+                  },
+                  "title": "Response Find Notes"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/training/plans/preview": {
       "post": {
         "tags": [
@@ -720,6 +913,283 @@
             "demoPersona": []
           }
         ]
+      }
+    },
+    "/api/training/sessions/{session_id}/attendance": {
+      "get": {
+        "tags": [
+          "attendance"
+        ],
+        "summary": "Get Attendance",
+        "description": "Who led and who took part. Until recorded: the planned leaders, and nobody else.",
+        "operationId": "get_attendance",
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Attendance"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/sessions/{session_id}/attendance/sheet": {
+      "get": {
+        "tags": [
+          "attendance"
+        ],
+        "summary": "Get Recording Sheet",
+        "description": "Everything needed to record attendance: session, roster, and the list so far.",
+        "operationId": "get_recording_sheet",
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingSheet"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/training/sessions/{session_id}/attendance/commands": {
+      "post": {
+        "tags": [
+          "attendance"
+        ],
+        "summary": "Record Attendance",
+        "description": "Applies changes to the attendance list and notes that the session was held.\n\nEvery command is safe to send again, and lists recorded by several people merge.",
+        "operationId": "record_attendance",
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceCommands"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Attendance"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/wiki/articles": {
@@ -1009,6 +1479,169 @@
         "title": "ArticleStatus",
         "description": "The states of the specification. Everything but DELETED is visible in the club."
       },
+      "Attendance": {
+        "properties": {
+          "ledBy": {
+            "items": {
+              "$ref": "#/components/schemas/PersonName"
+            },
+            "type": "array",
+            "title": "Ledby"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/PersonName"
+            },
+            "type": "array",
+            "title": "Members"
+          },
+          "guests": {
+            "items": {
+              "$ref": "#/components/schemas/Guest"
+            },
+            "type": "array",
+            "title": "Guests"
+          },
+          "recorded": {
+            "type": "boolean",
+            "title": "Recorded"
+          },
+          "recordedBy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonName"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recordedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recordedat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ledBy",
+          "members",
+          "guests",
+          "recorded",
+          "recordedBy",
+          "recordedAt"
+        ],
+        "title": "Attendance",
+        "description": "Who was at a session. Those who led are kept apart from those who took part."
+      },
+      "AttendanceCommand": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/CommandKind"
+          },
+          "personId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Personid"
+          },
+          "entryId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entryid"
+          },
+          "guestName": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guestname"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "AttendanceCommand",
+        "description": "One change to an attendance list. Sending it again changes nothing more.\n\nMembers and leaders are named by `personId`. A guest gets an `entryId` from the\nclient, so that adding the same guest twice gives one entry."
+      },
+      "AttendanceCommands": {
+        "properties": {
+          "commands": {
+            "items": {
+              "$ref": "#/components/schemas/AttendanceCommand"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Commands"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "commands"
+        ],
+        "title": "AttendanceCommands"
+      },
+      "CommandKind": {
+        "type": "string",
+        "enum": [
+          "add-member",
+          "remove-member",
+          "add-guest",
+          "remove-guest",
+          "add-leader",
+          "remove-leader"
+        ],
+        "title": "CommandKind"
+      },
+      "Guest": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Guest"
+      },
       "HalfYearIn": {
         "properties": {
           "year": {
@@ -1082,11 +1715,47 @@
         ],
         "title": "Me"
       },
+      "NoteFinding": {
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/Session"
+          },
+          "passage": {
+            "type": "string",
+            "title": "Passage"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session",
+          "passage"
+        ],
+        "title": "NoteFinding",
+        "description": "A session whose note holds the search text, with the passage that does."
+      },
+      "NoteIn": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Text",
+            "description": "Empty takes the note away."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "NoteIn"
+      },
       "Permission": {
         "type": "string",
         "enum": [
           "calendar.read",
           "session.lead",
+          "notes.write",
           "plan.generate",
           "attendance.read",
           "attendance.record",
@@ -1224,6 +1893,32 @@
         "title": "Problem",
         "description": "An error, as RFC 9457 problem details. `code` is stable; react to it."
       },
+      "RecordingSheet": {
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/Session"
+          },
+          "roster": {
+            "items": {
+              "$ref": "#/components/schemas/RosterEntry"
+            },
+            "type": "array",
+            "title": "Roster"
+          },
+          "attendance": {
+            "$ref": "#/components/schemas/Attendance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session",
+          "roster",
+          "attendance"
+        ],
+        "title": "RecordingSheet",
+        "description": "What a client needs to record attendance, also without a connection later on."
+      },
       "Role": {
         "type": "string",
         "enum": [
@@ -1235,6 +1930,31 @@
           "administration"
         ],
         "title": "Role"
+      },
+      "RosterEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "displayName": {
+            "type": "string",
+            "title": "Displayname"
+          },
+          "canLead": {
+            "type": "boolean",
+            "title": "Canlead"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "displayName",
+          "canLead"
+        ],
+        "title": "RosterEntry"
       },
       "Session": {
         "properties": {
@@ -1282,6 +2002,23 @@
               }
             ],
             "title": "Cancellationreason"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "description": "What the session is about. Plain text."
+          },
+          "present": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Present",
+            "description": "Participants; null until attendance is recorded."
           }
         },
         "additionalProperties": false,
@@ -1294,7 +2031,9 @@
           "location",
           "status",
           "leaders",
-          "cancellationReason"
+          "cancellationReason",
+          "note",
+          "present"
         ],
         "title": "Session"
       },

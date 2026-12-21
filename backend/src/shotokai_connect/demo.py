@@ -1,15 +1,15 @@
 """Fills an empty database with the fictitious demo data of demo/demo-data.json.
 
-A development tool, not a use case: besides going through the TrainingManager it
-writes rows directly where no use case exists yet (people, held and cancelled sessions).
+A development tool, not a use case. It goes through the managers where a use case
+exists (plans, notes, attendance, articles) and writes rows directly where none does
+yet (people, planned leaders, the cancelled session, the state of articles).
 The frontend demo build applies the same file by the same rules
 (frontend/src/app/demo/demo-world.ts).
 """
 
 from datetime import date
-from itertools import cycle
 from pathlib import Path
-from uuid import UUID
+from uuid import UUID, uuid5
 
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
@@ -19,8 +19,14 @@ from sqlalchemy.orm import Session
 from shotokai_connect.access.articles import SqlArticleAccess
 from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess, rules_from_document
-from shotokai_connect.domain.training import HalfYear, PlanningRules
+from shotokai_connect.domain.training import (
+    AttendanceCommand,
+    CommandKind,
+    HalfYear,
+    PlanningRules,
+)
 from shotokai_connect.domain.wiki import ArticleStatus, Draft
+from shotokai_connect.managers.attendance import AttendanceManager
 from shotokai_connect.managers.knowledge import KnowledgeManager
 from shotokai_connect.managers.training import TrainingManager
 from shotokai_connect.schema import (
@@ -29,8 +35,9 @@ from shotokai_connect.schema import (
     SessionLeaderRow,
     TrainingSessionRow,
 )
+from shotokai_connect.utilities import clock
 from shotokai_connect.utilities.security import Caller, Permission, Role
-from shotokai_connect.utilities.sql import SqlAuditLog
+from shotokai_connect.utilities.sql import SqlAuditLog, SqlIdentities
 
 
 class _Model(BaseModel):
@@ -53,15 +60,22 @@ class DemoCancellation(_Model):
 class DemoSessions(_Model):
     """How the generated sessions are brought to life.
 
-    Sessions before today are held and led by `past_leaders` in turn. Counting from
-    today, the first `staffed_ahead` sessions are led by `upcoming_leaders` in turn
-    (an empty entry leaves a session open), except the cancelled one.
+    Sessions before today are led by `past_leaders` in turn and have their attendance
+    recorded, which makes them held. Counting from today, the first `staffed_ahead`
+    sessions are led by `upcoming_leaders` in turn (an empty entry leaves a session
+    open), except the cancelled one.
     """
 
     past_leaders: list[list[str]] = Field(min_length=1)
     upcoming_leaders: list[list[str]] = Field(min_length=1)
     staffed_ahead: int
     cancelled_upcoming: DemoCancellation
+    # Notes: in turn for the sessions before today; one by one for those from today.
+    past_notes: list[str] = Field(min_length=1)
+    upcoming_notes: list[str]
+    # Who took part in the sessions before today, in turn. Whoever led is left out.
+    past_attendance: list[list[str]] = Field(min_length=1)
+    past_guests: list[list[str]] = Field(min_length=1)
 
 
 class DemoArticle(_Model):
@@ -129,18 +143,78 @@ def seed(db: Session, data: DemoData, today: date) -> bool:
         for person in data.people
         for role in person.roles
     )
+    db.flush()
 
     periods = periods_around(today)
-    training = SqlTrainingAccess(db)
-    training.save_planning_rules(data.rules_for(sorted({p.year for p in periods})))
-    manager = TrainingManager(training, SqlAuditLog(db))
+    access = SqlTrainingAccess(db)
+    access.save_planning_rules(data.rules_for(sorted({p.year for p in periods})))
+    audit = SqlAuditLog(db)
+    training = TrainingManager(access, SqlSearchAccess(db), audit)
     planner = next(p for p in data.people if Role.ADMINISTRATION in p.roles)
     for period in periods:
-        manager.generate_plan(data.caller(planner.name), period)
-    _bring_to_life(db, data, today)
+        training.generate_plan(data.caller(planner.name), period)
+
+    rows = db.scalars(
+        select(TrainingSessionRow).order_by(TrainingSessionRow.day, TrainingSessionRow.start_time)
+    ).all()
+    recording = AttendanceManager(access, SqlIdentities(db), audit, lambda: today, clock.now)
+    _hold_past(db, data, [r for r in rows if r.day < today], training, recording)
+    _plan_upcoming(db, data, [r for r in rows if r.day >= today], training)
 
     _write_articles(db, data)
     return True
+
+
+def _hold_past(
+    db: Session,
+    data: DemoData,
+    past: list[TrainingSessionRow],
+    training: TrainingManager,
+    recording: AttendanceManager,
+) -> None:
+    """Every session before today was led, noted and attended."""
+    rules = data.sessions
+    for index, row in enumerate(past):
+        leaders = _turn(rules.past_leaders, index)
+        _staff(db, row, leaders, data)
+        recorder = data.caller(leaders[0])
+        training.set_note(recorder, row.id, _turn(rules.past_notes, index))
+        commands = [
+            AttendanceCommand(CommandKind.ADD_MEMBER, person_id=data.caller(name).person_id)
+            for name in _turn(rules.past_attendance, index)
+        ] + [
+            AttendanceCommand(CommandKind.ADD_GUEST, entry_id=uuid5(row.id, name), guest_name=name)
+            for name in _turn(rules.past_guests, index)
+        ]
+        recording.record(recorder, row.id, commands)
+
+
+def _plan_upcoming(
+    db: Session, data: DemoData, upcoming: list[TrainingSessionRow], training: TrainingManager
+) -> None:
+    """From today on: some sessions staffed, some open, one cancelled, a few with a note."""
+    rules = data.sessions
+    for index, row in enumerate(upcoming[: rules.staffed_ahead]):
+        if index == rules.cancelled_upcoming.index:
+            row.cancelled = True
+            row.cancellation_reason = rules.cancelled_upcoming.reason
+            continue
+        leaders = _turn(rules.upcoming_leaders, index)
+        _staff(db, row, leaders, data)
+        if leaders and index < len(rules.upcoming_notes) and rules.upcoming_notes[index]:
+            training.set_note(data.caller(leaders[0]), row.id, rules.upcoming_notes[index])
+
+
+def _turn[T](pattern: list[T], index: int) -> T:
+    return pattern[index % len(pattern)]
+
+
+def _staff(db: Session, row: TrainingSessionRow, leaders: list[str], data: DemoData) -> None:
+    db.add_all(
+        SessionLeaderRow(session_id=row.id, person_id=data.caller(name).person_id)
+        for name in leaders
+    )
+    db.flush()
 
 
 def _write_articles(db: Session, data: DemoData) -> None:
@@ -150,30 +224,3 @@ def _write_articles(db: Session, data: DemoData) -> None:
         draft = Draft(demo.title, demo.body, tuple(demo.tags))
         article = knowledge.write(data.caller(demo.author), draft)
         articles.set_status(article.id, demo.status)
-
-
-def _bring_to_life(db: Session, data: DemoData, today: date) -> None:
-    ids = {person.name: person.id for person in data.people}
-    rows = db.scalars(
-        select(TrainingSessionRow).order_by(TrainingSessionRow.day, TrainingSessionRow.start_time)
-    ).all()
-    past = [row for row in rows if row.day < today]
-    upcoming = [row for row in rows if row.day >= today]
-
-    for row, leaders in zip(past, cycle(data.sessions.past_leaders), strict=False):
-        row.held = True
-        _staff(db, row, leaders, ids)
-
-    staffed = upcoming[: data.sessions.staffed_ahead]
-    for index, (row, leaders) in enumerate(
-        zip(staffed, cycle(data.sessions.upcoming_leaders), strict=False)
-    ):
-        if index == data.sessions.cancelled_upcoming.index:
-            row.cancelled = True
-            row.cancellation_reason = data.sessions.cancelled_upcoming.reason
-        else:
-            _staff(db, row, leaders, ids)
-
-
-def _staff(db: Session, row: TrainingSessionRow, leaders: list[str], ids: dict[str, UUID]) -> None:
-    db.add_all(SessionLeaderRow(session_id=row.id, person_id=ids[name]) for name in leaders)

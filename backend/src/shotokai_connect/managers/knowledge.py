@@ -8,7 +8,8 @@ from uuid import UUID
 
 from shotokai_connect.access.ports import ArticleAccess, SearchAccess
 from shotokai_connect.domain.errors import Invalid, NotFound
-from shotokai_connect.domain.wiki import Article, Draft, Finding, Passage
+from shotokai_connect.domain.search import Indexed, Passage
+from shotokai_connect.domain.wiki import Article, Draft, Finding
 from shotokai_connect.engines import content
 from shotokai_connect.utilities.audit import AuditLog
 from shotokai_connect.utilities.security import Caller
@@ -37,7 +38,7 @@ class KnowledgeManager:
             raise Invalid("An article needs a text")
 
         article = self._articles.add(draft, caller.person_id)
-        self._search.index(article.id, _passages_of(article))
+        self._search.index(Indexed.ARTICLE, article.id, _passages_of(article))
         self._audit.record(caller.person_id, "article.written", article.id, {"title": draft.title})
         return article
 
@@ -61,12 +62,12 @@ class KnowledgeManager:
         query = content.embed_query(text)
         if not any(query):
             return []
-        hits = self._search.find(query, content.CLOSE_ENOUGH, MAX_FINDINGS)
-        articles = {a.id: a for a in self._articles.articles({hit.article_id for hit in hits})}
+        hits = self._search.find(Indexed.ARTICLE, query, content.CLOSE_ENOUGH, MAX_FINDINGS)
+        articles = {a.id: a for a in self._articles.articles({hit.subject_id for hit in hits})}
         return [
-            Finding(articles[hit.article_id], hit.text)
+            Finding(articles[hit.subject_id], hit.text)
             for hit in hits
-            if hit.article_id in articles
+            if hit.subject_id in articles
         ]
 
 

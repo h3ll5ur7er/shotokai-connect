@@ -6,8 +6,15 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
+from shotokai_connect.domain import training as domain
 from shotokai_connect.domain.people import PersonRef
-from shotokai_connect.domain.training import Plan, SessionStatus, SkippedDate, TrainingSession
+from shotokai_connect.domain.training import (
+    CommandKind,
+    Plan,
+    SessionStatus,
+    SkippedDate,
+    TrainingSession,
+)
 from shotokai_connect.domain.wiki import Article as DomainArticle
 from shotokai_connect.domain.wiki import ArticleStatus, Finding
 from shotokai_connect.utilities.security import Caller, Permission, Role
@@ -78,6 +85,8 @@ class Session(ApiModel):
     status: SessionStatus
     leaders: list[PersonName]
     cancellation_reason: str | None
+    note: str = Field(description="What the session is about. Plain text.")
+    present: int | None = Field(description="Participants; null until attendance is recorded.")
 
     @classmethod
     def of(cls, session: TrainingSession) -> Session:
@@ -90,6 +99,8 @@ class Session(ApiModel):
             status=session.status,
             leaders=[PersonName.of(leader) for leader in session.leaders],
             cancellation_reason=session.cancellation_reason,
+            note=session.note,
+            present=session.present,
         )
 
 
@@ -172,3 +183,94 @@ class Article(ApiModel):
             author=PersonName.of(article.author),
             updated_at=article.updated_at,
         )
+
+
+class NoteIn(ApiModel):
+    text: str = Field(max_length=2000, description="Empty takes the note away.")
+
+
+class NoteFinding(ApiModel):
+    """A session whose note holds the search text, with the passage that does."""
+
+    session: Session
+    passage: str
+
+    @classmethod
+    def of(cls, finding: domain.NoteFinding) -> NoteFinding:
+        return cls(session=Session.of(finding.session), passage=finding.passage)
+
+
+class Guest(ApiModel):
+    id: UUID
+    name: str
+
+
+class Attendance(ApiModel):
+    """Who was at a session. Those who led are kept apart from those who took part."""
+
+    led_by: list[PersonName]
+    members: list[PersonName]
+    guests: list[Guest]
+    recorded: bool
+    recorded_by: PersonName | None
+    recorded_at: datetime | None
+
+    @classmethod
+    def of(cls, attendance: domain.Attendance) -> Attendance:
+        return cls(
+            led_by=[PersonName.of(person) for person in attendance.led_by],
+            members=[PersonName.of(person) for person in attendance.members],
+            guests=[Guest(id=guest.id, name=guest.name) for guest in attendance.guests],
+            recorded=attendance.recorded,
+            recorded_by=PersonName.of(attendance.recorded_by) if attendance.recorded_by else None,
+            recorded_at=attendance.recorded_at,
+        )
+
+
+class RosterEntry(ApiModel):
+    id: UUID
+    display_name: str
+    can_lead: bool
+
+
+class RecordingSheet(ApiModel):
+    """What a client needs to record attendance, also without a connection later on."""
+
+    session: Session
+    roster: list[RosterEntry]
+    attendance: Attendance
+
+    @classmethod
+    def of(cls, sheet: domain.RecordingSheet) -> RecordingSheet:
+        return cls(
+            session=Session.of(sheet.session),
+            roster=[
+                RosterEntry(
+                    id=entry.person.id,
+                    display_name=entry.person.display_name,
+                    can_lead=entry.can_lead,
+                )
+                for entry in sheet.roster
+            ],
+            attendance=Attendance.of(sheet.attendance),
+        )
+
+
+class AttendanceCommand(ApiModel):
+    """One change to an attendance list. Sending it again changes nothing more.
+
+    Members and leaders are named by `personId`. A guest gets an `entryId` from the
+    client, so that adding the same guest twice gives one entry.
+    """
+
+    kind: CommandKind
+    person_id: UUID | None = None
+    entry_id: UUID | None = None
+    guest_name: str | None = Field(default=None, max_length=80)
+
+    def to_domain(self) -> domain.AttendanceCommand:
+        return domain.AttendanceCommand(self.kind, self.person_id, self.entry_id, self.guest_name)
+
+
+class AttendanceCommands(ApiModel):
+    commands: list[AttendanceCommand] = Field(max_length=200)

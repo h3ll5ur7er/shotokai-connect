@@ -28,6 +28,8 @@ def test_the_calendar_lists_the_sessions_of_the_period_in_camel_case(api: Api) -
             "status": "staffed",
             "leaders": [{"id": str(api.leader.person_id), "displayName": "Marco Frei"}],
             "cancellationReason": None,
+            "note": "",
+            "present": None,
         }
     ]
 
@@ -105,6 +107,65 @@ def test_a_half_year_other_than_one_or_two_is_invalid(api: Api) -> None:
         "/api/training/plans/preview",
         json={"year": 2027, "half": 3},
         headers=api.as_(api.committee),
+    )
+
+    assert response.status_code == 422
+
+
+def test_a_leader_writes_what_a_session_is_about_and_a_member_reads_it(api: Api) -> None:
+    session = api.a_session()
+    path = f"/api/training/sessions/{session.id}"
+
+    written = api.client.put(
+        f"{path}/note", json={"text": "Schwerpunkt: Mae-Geri"}, headers=api.as_(api.leader)
+    )
+
+    assert written.status_code == 200
+    assert written.json()["note"] == "Schwerpunkt: Mae-Geri"
+    assert (
+        api.client.get(path, headers=api.as_(api.member)).json()["note"] == "Schwerpunkt: Mae-Geri"
+    )
+
+
+def test_a_member_cannot_write_a_note(api: Api) -> None:
+    session = api.a_session()
+
+    response = api.client.put(
+        f"/api/training/sessions/{session.id}/note",
+        json={"text": "Schwerpunkt: Mae-Geri"},
+        headers=api.as_(api.member),
+    )
+
+    assert response.status_code == 403
+    assert api.training.sessions[session.id].note == ""
+
+
+def test_notes_answer_when_something_was_last_done(api: Api) -> None:
+    older = api.a_session(day=date(2027, 1, 5))
+    newer = api.a_session(day=date(2027, 1, 12))
+    for session, text in (
+        (older, "Kihon: Mae Geri."),
+        (newer, "Kata. Danach Mae-Geri am Partner."),
+    ):
+        api.client.put(
+            f"/api/training/sessions/{session.id}/note",
+            json={"text": text},
+            headers=api.as_(api.leader),
+        )
+
+    found = api.client.get("/api/training/notes?q=maegeri", headers=api.as_(api.member)).json()
+
+    assert [(f["session"]["day"], f["passage"]) for f in found] == [
+        ("2027-01-12", "Kata. Danach Mae-Geri am Partner."),
+        ("2027-01-05", "Kihon: Mae Geri."),
+    ]
+
+
+def test_an_overlong_note_is_invalid(api: Api) -> None:
+    response = api.client.put(
+        f"/api/training/sessions/{api.a_session().id}/note",
+        json={"text": "x" * 2001},
+        headers=api.as_(api.leader),
     )
 
     assert response.status_code == 422

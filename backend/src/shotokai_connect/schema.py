@@ -5,7 +5,7 @@ from datetime import date, datetime, time
 from uuid import UUID, uuid4
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import DateTime, ForeignKey, Index, String, Text, func
+from sqlalchemy import DateTime, ForeignKey, Index, String, Text, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -57,10 +57,16 @@ class TrainingSessionRow(Base):
     cancelled: Mapped[bool] = mapped_column(default=False)
     cancellation_reason: Mapped[str | None] = mapped_column(String(200))
     origin: Mapped[str | None] = mapped_column(String(16), unique=True)
+    note: Mapped[str] = mapped_column(Text, default="", server_default="")
+    recorded_by: Mapped[UUID | None] = mapped_column(ForeignKey("person.id"))
+    recorded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     leaders: Mapped[list[SessionLeaderRow]] = relationship(
         lazy="selectin", cascade="all, delete-orphan"
     )
+    entries: Mapped[list[AttendanceEntryRow]] = relationship(lazy="selectin", viewonly=True)
+    led_by: Mapped[list[AttendanceLeaderRow]] = relationship(lazy="selectin", viewonly=True)
+    recorder: Mapped[PersonRow | None] = relationship(lazy="joined")
 
 
 class SettingRow(Base):
@@ -97,22 +103,50 @@ class ArticleRow(Base):
     author: Mapped[PersonRow] = relationship(lazy="joined")
 
 
-class ArticlePassageRow(Base):
-    """The search index: the passages of the articles as vectors."""
+class PassageRow(Base):
+    """The search index: passages of articles and training notes as vectors."""
 
-    __tablename__ = "article_passage"
+    __tablename__ = "passage"
     __table_args__ = (
         Index(
-            "article_passage_embedding",
+            "passage_embedding",
             "embedding",
             postgresql_using="hnsw",
             postgresql_ops={"embedding": "vector_ip_ops"},
         ),
     )
 
-    article_id: Mapped[UUID] = mapped_column(
-        ForeignKey("article.id", ondelete="CASCADE"), primary_key=True
-    )
+    kind: Mapped[str] = mapped_column(String(20), primary_key=True)
+    subject_id: Mapped[UUID] = mapped_column(primary_key=True)
     position: Mapped[int] = mapped_column(primary_key=True)
     text: Mapped[str] = mapped_column(Text)
     embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIMENSIONS))
+
+
+class AttendanceEntryRow(Base):
+    """A participant of a session: a person, or a guest by name. The id comes from the client."""
+
+    __tablename__ = "attendance_entry"
+    __table_args__ = (UniqueConstraint("session_id", "person_id"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    session_id: Mapped[UUID] = mapped_column(
+        ForeignKey("training_session.id", ondelete="CASCADE"), index=True
+    )
+    person_id: Mapped[UUID | None] = mapped_column(ForeignKey("person.id"))
+    guest_name: Mapped[str | None] = mapped_column(String(80))
+
+    person: Mapped[PersonRow | None] = relationship(lazy="joined")
+
+
+class AttendanceLeaderRow(Base):
+    """Who led a session in fact, as opposed to who was planned (session_leader)."""
+
+    __tablename__ = "attendance_leader"
+
+    session_id: Mapped[UUID] = mapped_column(
+        ForeignKey("training_session.id", ondelete="CASCADE"), primary_key=True
+    )
+    person_id: Mapped[UUID] = mapped_column(ForeignKey("person.id"), primary_key=True)
+
+    person: Mapped[PersonRow] = relationship(lazy="joined")

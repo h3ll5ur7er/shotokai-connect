@@ -2,12 +2,18 @@
 and in memory for tests (tests/fakes)."""
 
 from collections.abc import Collection, Sequence
-from datetime import date
+from datetime import date, datetime
 from typing import Protocol
 from uuid import UUID
 
-from shotokai_connect.domain.training import PlannedSession, PlanningRules, TrainingSession
-from shotokai_connect.domain.wiki import Article, ArticleStatus, Draft, Passage, PassageHit
+from shotokai_connect.domain.search import Indexed, Passage, PassageHit
+from shotokai_connect.domain.training import (
+    Attendance,
+    PlannedSession,
+    PlanningRules,
+    TrainingSession,
+)
+from shotokai_connect.domain.wiki import Article, ArticleStatus, Draft
 
 
 class TrainingAccess(Protocol):
@@ -35,6 +41,42 @@ class TrainingAccess(Protocol):
         """Removing someone who does not lead changes nothing."""
         ...
 
+    # --- notes
+
+    def set_note(self, session_id: UUID, note: str) -> None: ...
+
+    def sessions_by_id(self, ids: Collection[UUID]) -> list[TrainingSession]:
+        """The named sessions, latest first."""
+        ...
+
+    def sessions_with_notes(self, limit: int) -> list[TrainingSession]:
+        """Sessions that have a note, latest first."""
+        ...
+
+    # --- attendance. Every change is safe to repeat.
+
+    def attendance(self, session_id: UUID) -> Attendance:
+        """Who was there, each group by name. Empty until something is recorded."""
+        ...
+
+    def add_participant(self, session_id: UUID, person_id: UUID) -> None: ...
+
+    def remove_participant(self, session_id: UUID, person_id: UUID) -> None: ...
+
+    def add_guest(self, session_id: UUID, entry_id: UUID, name: str) -> None:
+        """A guest with an id that is already recorded is left as it is."""
+        ...
+
+    def remove_guest(self, session_id: UUID, entry_id: UUID) -> None: ...
+
+    def add_actual_leader(self, session_id: UUID, person_id: UUID) -> None: ...
+
+    def remove_actual_leader(self, session_id: UUID, person_id: UUID) -> None: ...
+
+    def mark_recorded(self, session_id: UUID, by: UUID, at: datetime) -> None:
+        """Notes who recorded when, and that the session was held."""
+        ...
+
 
 class ArticleAccess(Protocol):
     def add(self, draft: Draft, author_id: UUID) -> Article:
@@ -53,12 +95,14 @@ class ArticleAccess(Protocol):
 
 
 class SearchAccess(Protocol):
-    def index(self, article_id: UUID, passages: Sequence[Passage]) -> None:
-        """Replaces what the index holds for the article. No passages: no longer found."""
+    def index(self, kind: Indexed, subject_id: UUID, passages: Sequence[Passage]) -> None:
+        """Replaces what the index holds for the text. No passages: no longer found."""
         ...
 
-    def find(self, query: Sequence[float], minimum: float, limit: int) -> list[PassageHit]:
-        """Per article its best passage scoring at least `minimum`, best first.
+    def find(
+        self, kind: Indexed, query: Sequence[float], minimum: float, limit: int
+    ) -> list[PassageHit]:
+        """Per text of the kind its best passage scoring at least `minimum`, best first.
 
         The score of a passage is the inner product of its vector with the query.
         """

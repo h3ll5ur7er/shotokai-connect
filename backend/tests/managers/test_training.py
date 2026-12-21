@@ -15,7 +15,12 @@ from shotokai_connect.domain.training import (
 )
 from shotokai_connect.managers.training import TrainingManager
 from shotokai_connect.utilities.security import Caller, Role
-from tests.fakes.stores import InMemoryPeople, InMemoryTrainingAccess, RecordingAuditLog
+from tests.fakes.stores import (
+    InMemoryPeople,
+    InMemorySearchAccess,
+    InMemoryTrainingAccess,
+    RecordingAuditLog,
+)
 
 RULES = PlanningRules(
     slots=tuple(Slot(day, time(19, 0), time(20, 30), "Turnhalle A") for day in (0, 1, 3)),
@@ -30,7 +35,7 @@ class Stage:
         self.people = InMemoryPeople()
         self.training = InMemoryTrainingAccess(self.people, RULES)
         self.audit = RecordingAuditLog()
-        self.manager = TrainingManager(self.training, self.audit)
+        self.manager = TrainingManager(self.training, InMemorySearchAccess(), self.audit)
         self.marco = self.people.add("Marco Frei", Role.MEMBER, Role.TRAINING_LEADER)
         self.eva = self.people.add("Eva Steiner", Role.MEMBER, Role.COMMITTEE)
 
@@ -189,3 +194,80 @@ def test_a_cancelled_or_held_session_cannot_be_staffed(
 def test_staffing_an_unknown_session_is_not_found(stage: Stage) -> None:
     with pytest.raises(NotFound):
         stage.manager.take_over(Caller(uuid4(), "Niemand", frozenset()), uuid4())
+
+
+# --- notes
+
+
+def test_a_note_says_what_a_session_is_about_and_is_recorded(stage: Stage) -> None:
+    session = stage.a_session()
+
+    noted = stage.manager.set_note(
+        stage.marco, session.id, "  Schwerpunkt: Mae-Geri, Kata Heian Shodan "
+    )
+
+    assert noted.note == "Schwerpunkt: Mae-Geri, Kata Heian Shodan"
+    assert stage.manager.session(session.id).note == noted.note
+    assert stage.audit.actions == ["session.note-changed"]
+
+
+def test_a_note_can_be_changed_and_taken_away_again(stage: Stage) -> None:
+    session = stage.a_session()
+    stage.manager.set_note(stage.marco, session.id, "Mae-Geri")
+
+    stage.manager.set_note(stage.marco, session.id, "Kumite")
+    assert stage.manager.find_notes("Mae-Geri") == []
+    assert [f.session.id for f in stage.manager.find_notes("Kumite")] == [session.id]
+
+    stage.manager.set_note(stage.marco, session.id, " ")
+    assert stage.manager.find_notes("Kumite") == []
+    assert stage.manager.find_notes("") == []
+
+
+def test_a_note_has_a_sensible_length(stage: Stage) -> None:
+    with pytest.raises(Invalid):
+        stage.manager.set_note(stage.marco, stage.a_session().id, "x" * 2001)
+
+
+def test_a_note_on_an_unknown_session_is_not_found(stage: Stage) -> None:
+    with pytest.raises(NotFound):
+        stage.manager.set_note(stage.marco, uuid4(), "Mae-Geri")
+
+
+def test_when_did_we_last_do_it_the_latest_session_comes_first(stage: Stage) -> None:
+    older = stage.a_session(day=date(2027, 1, 5))
+    newer = stage.a_session(day=date(2027, 1, 12))
+    other = stage.a_session(day=date(2027, 1, 14))
+    stage.manager.set_note(stage.marco, older.id, "Kihon: Mae Geri, zehnmal pro Seite.")
+    stage.manager.set_note(
+        stage.marco, newer.id, "Kata Heian Shodan.\n\nZum Schluss Mae-Geri am Partner."
+    )
+    stage.manager.set_note(stage.marco, other.id, "Kumite: Distanz finden.")
+
+    found = stage.manager.find_notes("maegeri")
+
+    assert [f.session.day for f in found] == [date(2027, 1, 12), date(2027, 1, 5)]
+    assert found[0].passage == "Zum Schluss Mae-Geri am Partner."
+
+
+def test_without_a_search_text_the_latest_notes_come_with_their_beginning(stage: Stage) -> None:
+    stage.a_session(day=date(2027, 1, 7))
+    older = stage.a_session(day=date(2027, 1, 5))
+    newer = stage.a_session(day=date(2027, 1, 12))
+    stage.manager.set_note(stage.marco, older.id, "Kihon.")
+    stage.manager.set_note(stage.marco, newer.id, "Kata Heian Shodan. Danach Kumite.")
+
+    found = stage.manager.find_notes("")
+
+    assert [(f.session.day.day, f.passage) for f in found] == [
+        (12, "Kata Heian Shodan. Danach Kumite."),
+        (5, "Kihon."),
+    ]
+
+
+def test_note_search_refuses_an_overlong_text_and_finds_nothing_for_two_letters(
+    stage: Stage,
+) -> None:
+    with pytest.raises(Invalid):
+        stage.manager.find_notes("x" * 101)
+    assert stage.manager.find_notes("ab") == []

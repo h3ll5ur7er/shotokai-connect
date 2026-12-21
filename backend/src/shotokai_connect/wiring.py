@@ -14,10 +14,12 @@ from sqlalchemy.orm import Session
 from shotokai_connect.access.articles import SqlArticleAccess
 from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
+from shotokai_connect.managers.attendance import AttendanceManager
 from shotokai_connect.managers.knowledge import KnowledgeManager
 from shotokai_connect.managers.membership import MembershipManager
 from shotokai_connect.managers.training import TrainingManager
 from shotokai_connect.settings import Settings
+from shotokai_connect.utilities import clock
 from shotokai_connect.utilities.security import Identities
 from shotokai_connect.utilities.sql import SqlAuditLog, SqlIdentities
 
@@ -46,7 +48,13 @@ def membership_manager(known: Annotated[Identities, Depends(identities)]) -> Mem
 
 
 def training_manager(db: UnitOfWork) -> TrainingManager:
-    return TrainingManager(SqlTrainingAccess(db), SqlAuditLog(db))
+    return TrainingManager(SqlTrainingAccess(db), SqlSearchAccess(db), SqlAuditLog(db))
+
+
+def attendance_manager(db: UnitOfWork) -> AttendanceManager:
+    return AttendanceManager(
+        SqlTrainingAccess(db), SqlIdentities(db), SqlAuditLog(db), clock.today, clock.now
+    )
 
 
 def knowledge_manager(db: UnitOfWork) -> KnowledgeManager:

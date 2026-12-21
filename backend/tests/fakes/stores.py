@@ -4,14 +4,21 @@ The contract tests in tests/access run against these and against PostgreSQL,
 so a fake cannot drift from the real thing unnoticed.
 """
 
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from uuid import UUID, uuid4
 
-from shotokai_connect.domain.people import Person
-from shotokai_connect.domain.training import PlannedSession, PlanningRules, TrainingSession
-from shotokai_connect.domain.wiki import Article, ArticleStatus, Draft, Passage, PassageHit
+from shotokai_connect.domain.people import Person, PersonRef
+from shotokai_connect.domain.search import Indexed, Passage, PassageHit
+from shotokai_connect.domain.training import (
+    Attendance,
+    Guest,
+    PlannedSession,
+    PlanningRules,
+    TrainingSession,
+)
+from shotokai_connect.domain.wiki import Article, ArticleStatus, Draft
 from shotokai_connect.utilities.security import Caller, Role
 
 
@@ -40,10 +47,20 @@ class InMemoryPeople:
 
 
 @dataclass
+class _AttendanceRecord:
+    members: set[UUID] = field(default_factory=set)
+    guests: dict[UUID, str] = field(default_factory=dict)
+    led_by: set[UUID] = field(default_factory=set)
+    recorded_by: UUID | None = None
+    recorded_at: datetime | None = None
+
+
+@dataclass
 class InMemoryTrainingAccess:
     people: InMemoryPeople
     rules: PlanningRules = field(default_factory=PlanningRules)
     sessions: dict[UUID, TrainingSession] = field(default_factory=dict)
+    records: dict[UUID, _AttendanceRecord] = field(default_factory=dict)
 
     def planning_rules(self) -> PlanningRules:
         return self.rules
@@ -53,10 +70,11 @@ class InMemoryTrainingAccess:
 
     def sessions_between(self, first_day: date, last_day: date) -> list[TrainingSession]:
         found = [s for s in self.sessions.values() if first_day <= s.day <= last_day]
-        return sorted(found, key=lambda s: (s.day, s.start_time))
+        return [self._answer(s) for s in sorted(found, key=lambda s: (s.day, s.start_time))]
 
     def session(self, session_id: UUID) -> TrainingSession | None:
-        return self.sessions.get(session_id)
+        session = self.sessions.get(session_id)
+        return self._answer(session) if session else None
 
     def origins_between(self, first_day: date, last_day: date) -> frozenset[str]:
         return frozenset(
@@ -86,10 +104,76 @@ class InMemoryTrainingAccess:
         leaders = tuple(leader for leader in session.leaders if leader.id != person_id)
         self.sessions[session_id] = replace(session, leaders=leaders)
 
+    # --- notes
+
+    def set_note(self, session_id: UUID, note: str) -> None:
+        self.sessions[session_id] = replace(self.sessions[session_id], note=note)
+
+    def sessions_by_id(self, ids: Collection[UUID]) -> list[TrainingSession]:
+        return self._latest_first(s for s in self.sessions.values() if s.id in ids)
+
+    def sessions_with_notes(self, limit: int) -> list[TrainingSession]:
+        return self._latest_first(s for s in self.sessions.values() if s.note)[:limit]
+
+    # --- attendance
+
+    def attendance(self, session_id: UUID) -> Attendance:
+        record = self.records.get(session_id, _AttendanceRecord())
+        return Attendance(
+            session_id=session_id,
+            led_by=self._by_name(record.led_by),
+            members=self._by_name(record.members),
+            guests=tuple(
+                sorted((Guest(i, n) for i, n in record.guests.items()), key=lambda g: g.name)
+            ),
+            recorded_by=self.people.people[record.recorded_by].ref if record.recorded_by else None,
+            recorded_at=record.recorded_at,
+        )
+
+    def add_participant(self, session_id: UUID, person_id: UUID) -> None:
+        self._record(session_id).members.add(person_id)
+
+    def remove_participant(self, session_id: UUID, person_id: UUID) -> None:
+        self._record(session_id).members.discard(person_id)
+
+    def add_guest(self, session_id: UUID, entry_id: UUID, name: str) -> None:
+        self._record(session_id).guests.setdefault(entry_id, name)
+
+    def remove_guest(self, session_id: UUID, entry_id: UUID) -> None:
+        self._record(session_id).guests.pop(entry_id, None)
+
+    def add_actual_leader(self, session_id: UUID, person_id: UUID) -> None:
+        self._record(session_id).led_by.add(person_id)
+
+    def remove_actual_leader(self, session_id: UUID, person_id: UUID) -> None:
+        self._record(session_id).led_by.discard(person_id)
+
+    def mark_recorded(self, session_id: UUID, by: UUID, at: datetime) -> None:
+        record = self._record(session_id)
+        record.recorded_by, record.recorded_at = by, at
+        self.sessions[session_id] = replace(self.sessions[session_id], held=True)
+
+    # --- helpers
+
     def put(self, session: TrainingSession) -> TrainingSession:
         """Test helper: places a session as it is."""
         self.sessions[session.id] = session
         return session
+
+    def _record(self, session_id: UUID) -> _AttendanceRecord:
+        return self.records.setdefault(session_id, _AttendanceRecord())
+
+    def _by_name(self, ids: set[UUID]) -> tuple[PersonRef, ...]:
+        people = (self.people.people[person_id].ref for person_id in ids)
+        return tuple(sorted(people, key=lambda person: person.display_name))
+
+    def _answer(self, session: TrainingSession) -> TrainingSession:
+        attendance = self.attendance(session.id)
+        return replace(session, present=attendance.present if attendance.recorded else None)
+
+    def _latest_first(self, sessions: Iterable[TrainingSession]) -> list[TrainingSession]:
+        latest = sorted(sessions, key=lambda s: (s.day, s.start_time), reverse=True)
+        return [self._answer(s) for s in latest]
 
 
 @dataclass(frozen=True)
@@ -154,20 +238,26 @@ class InMemoryArticleAccess:
 
 @dataclass
 class InMemorySearchAccess:
-    indexed: dict[UUID, list[Passage]] = field(default_factory=dict)
+    indexed: dict[tuple[Indexed, UUID], list[Passage]] = field(default_factory=dict)
 
-    def index(self, article_id: UUID, passages: Sequence[Passage]) -> None:
-        self.indexed[article_id] = list(passages)
+    def index(self, kind: Indexed, subject_id: UUID, passages: Sequence[Passage]) -> None:
+        self.indexed[kind, subject_id] = list(passages)
 
-    def find(self, query: Sequence[float], minimum: float, limit: int) -> list[PassageHit]:
+    def find(
+        self, kind: Indexed, query: Sequence[float], minimum: float, limit: int
+    ) -> list[PassageHit]:
         best: list[PassageHit] = []
-        for article_id, passages in self.indexed.items():
-            hits = [
-                PassageHit(
-                    article_id, p.text, sum(q * v for q, v in zip(query, p.vector, strict=True))
-                )
-                for p in passages
-            ]
-            if hits and (top := max(hits, key=lambda hit: hit.score)).score >= minimum:
+        for (indexed_kind, subject_id), passages in self.indexed.items():
+            if indexed_kind is not kind or not passages:
+                continue
+            top = max(
+                (PassageHit(subject_id, p.text, _inner_product(query, p.vector)) for p in passages),
+                key=lambda hit: hit.score,
+            )
+            if top.score >= minimum:
                 best.append(top)
         return sorted(best, key=lambda hit: -hit.score)[:limit]
+
+
+def _inner_product(a: Sequence[float], b: Sequence[float]) -> float:
+    return sum(x * y for x, y in zip(a, b, strict=True))

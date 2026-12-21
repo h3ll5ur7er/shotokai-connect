@@ -13,7 +13,8 @@ from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
 from shotokai_connect.domain.training import HalfYear, SessionStatus
 from shotokai_connect.managers.knowledge import KnowledgeManager
-from shotokai_connect.schema import AuditEntryRow, PersonRow
+from shotokai_connect.managers.training import TrainingManager
+from shotokai_connect.schema import PersonRow
 from shotokai_connect.utilities.security import permissions_of
 from shotokai_connect.utilities.sql import SqlAuditLog
 
@@ -74,8 +75,35 @@ def test_seeding_gives_people_and_a_calendar_in_every_state(db: Session) -> None
     }
     assert upcoming[0].day == TODAY
     assert [leader.display_name for leader in upcoming[0].leaders] == ["Marco Frei"]
+    assert upcoming[0].note.startswith("Schwerpunkt: Mae-Geri")
     assert upcoming[5].cancellation_reason == "Halle gesperrt"
-    assert db.scalar(select(func.count()).select_from(AuditEntryRow)) == 2 + len(DATA.articles)
+
+
+@pytest.mark.integration
+def test_seeded_past_sessions_have_attendance_and_notes(db: Session) -> None:
+    demo.seed(db, DATA, TODAY)
+    access = SqlTrainingAccess(db)
+    first, second = access.sessions_between(date(2027, 1, 1), date(2027, 1, 5))
+
+    attendance = access.attendance(first.id)
+    assert [p.display_name for p in attendance.led_by] == ["Eva Steiner"]
+    assert [p.display_name for p in attendance.members] == DATA.sessions.past_attendance[0]
+    assert attendance.recorded_by is not None
+    assert first.present == 6
+    assert first.note.startswith("Kihon: Mae-Geri")
+    assert [g.name for g in access.attendance(second.id).guests] == ["Noah (Schnuppern)"]
+
+
+@pytest.mark.integration
+def test_seeded_notes_answer_when_something_was_last_done(db: Session) -> None:
+    demo.seed(db, DATA, date(2027, 2, 1))
+    training = TrainingManager(SqlTrainingAccess(db), SqlSearchAccess(db), SqlAuditLog(db))
+
+    found = training.find_notes("heian shodan")
+
+    assert len(found) >= 2
+    assert [f.session.day for f in found] == sorted((f.session.day for f in found), reverse=True)
+    assert all("Heian Shodan" in f.passage for f in found)
 
 
 @pytest.mark.integration

@@ -1,7 +1,7 @@
 """Plain data types of the training domain. They hold no behaviour beyond derived values."""
 
 from dataclasses import dataclass
-from datetime import date, time
+from datetime import date, datetime, time
 from enum import StrEnum
 from uuid import UUID
 
@@ -112,6 +112,9 @@ class TrainingSession:
     cancelled: bool = False
     cancellation_reason: str | None = None
     origin: str | None = None
+    note: str = ""
+    # How many people attended; None until attendance is recorded.
+    present: int | None = None
 
     @property
     def status(self) -> SessionStatus:
@@ -120,3 +123,74 @@ class TrainingSession:
         if self.held:
             return SessionStatus.HELD
         return SessionStatus.STAFFED if self.leaders else SessionStatus.OPEN
+
+
+@dataclass(frozen=True)
+class Guest:
+    """Someone who trained without an account. The id is given by the recording client."""
+
+    id: UUID
+    name: str
+
+
+@dataclass(frozen=True)
+class Attendance:
+    """Who was at a session. Those who led are kept apart from those who took part."""
+
+    session_id: UUID
+    led_by: tuple[PersonRef, ...] = ()
+    members: tuple[PersonRef, ...] = ()
+    guests: tuple[Guest, ...] = ()
+    recorded_by: PersonRef | None = None
+    recorded_at: datetime | None = None
+
+    @property
+    def recorded(self) -> bool:
+        return self.recorded_at is not None
+
+    @property
+    def present(self) -> int:
+        """Participants. Leading is not counted as taking part (TR-03)."""
+        return len(self.members) + len(self.guests)
+
+
+class CommandKind(StrEnum):
+    ADD_MEMBER = "add-member"
+    REMOVE_MEMBER = "remove-member"
+    ADD_GUEST = "add-guest"
+    REMOVE_GUEST = "remove-guest"
+    ADD_LEADER = "add-leader"
+    REMOVE_LEADER = "remove-leader"
+
+
+@dataclass(frozen=True)
+class AttendanceCommand:
+    """One change to an attendance list. Applying it again changes nothing more."""
+
+    kind: CommandKind
+    person_id: UUID | None = None
+    entry_id: UUID | None = None
+    guest_name: str | None = None
+
+
+@dataclass(frozen=True)
+class RosterEntry:
+    person: PersonRef
+    can_lead: bool
+
+
+@dataclass(frozen=True)
+class RecordingSheet:
+    """What a recording client needs: the session, who can be ticked, and the list so far."""
+
+    session: TrainingSession
+    roster: tuple[RosterEntry, ...]
+    attendance: Attendance
+
+
+@dataclass(frozen=True)
+class NoteFinding:
+    """A session whose note holds the search text, with the passage that does."""
+
+    session: TrainingSession
+    passage: str

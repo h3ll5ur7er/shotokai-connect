@@ -1,6 +1,5 @@
 """Plain data types of the wiki."""
 
-from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
@@ -37,21 +36,6 @@ class Article:
     status: ArticleStatus
     author: PersonRef
     updated_at: datetime
-
-
-@dataclass(frozen=True)
-class Passage:
-    """A piece of an article as the search index keeps it."""
-
-    text: str
-    vector: Sequence[float]
-
-
-@dataclass(frozen=True)
-class PassageHit:
-    article_id: UUID
-    text: str
-    score: float
 
 
 @dataclass(frozen=True)

@@ -26,6 +26,7 @@ class Role(StrEnum):
 class Permission(StrEnum):
     CALENDAR_READ = "calendar.read"
     SESSION_LEAD = "session.lead"
+    NOTES_WRITE = "notes.write"
     PLAN_GENERATE = "plan.generate"
     ATTENDANCE_READ = "attendance.read"
     ATTENDANCE_RECORD = "attendance.record"
@@ -39,6 +40,8 @@ POLICY: Mapping[Permission, frozenset[Role]] = {
     Permission.CALENDAR_READ: _EVERYONE,
     # Working assumption (SKS-2): leaders and assistants may enter themselves.
     Permission.SESSION_LEAD: _LEADERS | {Role.COMMITTEE},
+    # Working assumption: whoever may lead may write what a training is about.
+    Permission.NOTES_WRITE: _LEADERS,
     # Working assumption (SKS-3): the committee generates a half-year.
     Permission.PLAN_GENERATE: frozenset({Role.COMMITTEE, Role.ADMINISTRATION}),
     Permission.ATTENDANCE_READ: _EVERYONE,

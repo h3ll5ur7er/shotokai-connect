@@ -1,16 +1,18 @@
 """TrainingAccess on PostgreSQL."""
 
-from collections.abc import Sequence
-from datetime import date, time
+from collections.abc import Collection, Iterable, Sequence
+from datetime import date, datetime, time
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
-from sqlalchemy import delete, select
+from sqlalchemy import ColumnElement, delete, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from shotokai_connect.domain.people import PersonRef
 from shotokai_connect.domain.training import (
+    Attendance,
+    Guest,
     Holiday,
     PlannedSession,
     PlanningRules,
@@ -18,7 +20,14 @@ from shotokai_connect.domain.training import (
     TrainingBreak,
     TrainingSession,
 )
-from shotokai_connect.schema import SessionLeaderRow, SettingRow, TrainingSessionRow
+from shotokai_connect.schema import (
+    AttendanceEntryRow,
+    AttendanceLeaderRow,
+    PersonRow,
+    SessionLeaderRow,
+    SettingRow,
+    TrainingSessionRow,
+)
 
 _RULES_KEY = "training.planning-rules"
 
@@ -82,23 +91,127 @@ class SqlTrainingAccess:
             )
         )
 
+    # --- notes
+
+    def set_note(self, session_id: UUID, note: str) -> None:
+        self._db.execute(
+            update(TrainingSessionRow).where(TrainingSessionRow.id == session_id).values(note=note)
+        )
+
+    def sessions_by_id(self, ids: Collection[UUID]) -> list[TrainingSession]:
+        return self._latest_first(TrainingSessionRow.id.in_(ids))
+
+    def sessions_with_notes(self, limit: int) -> list[TrainingSession]:
+        return self._latest_first(TrainingSessionRow.note != "", limit=limit)
+
+    def _latest_first(
+        self, condition: ColumnElement[bool], limit: int | None = None
+    ) -> list[TrainingSession]:
+        rows = self._db.scalars(
+            select(TrainingSessionRow)
+            .where(condition)
+            .order_by(TrainingSessionRow.day.desc(), TrainingSessionRow.start_time.desc())
+            .limit(limit)
+            .execution_options(populate_existing=True)
+        )
+        return [_session_from_row(row) for row in rows]
+
+    # --- attendance
+
+    def attendance(self, session_id: UUID) -> Attendance:
+        row = self._db.get(TrainingSessionRow, session_id, populate_existing=True)
+        if row is None:
+            return Attendance(session_id)
+        return Attendance(
+            session_id=session_id,
+            led_by=_by_name(leader.person for leader in row.led_by),
+            members=_by_name(entry.person for entry in row.entries if entry.person),
+            guests=tuple(
+                sorted(
+                    (Guest(e.id, e.guest_name) for e in row.entries if e.guest_name is not None),
+                    key=lambda guest: guest.name,
+                )
+            ),
+            recorded_by=_ref(row.recorder) if row.recorder else None,
+            recorded_at=row.recorded_at,
+        )
+
+    def add_participant(self, session_id: UUID, person_id: UUID) -> None:
+        self._db.execute(
+            insert(AttendanceEntryRow)
+            .values(id=uuid4(), session_id=session_id, person_id=person_id)
+            .on_conflict_do_nothing()
+        )
+
+    def remove_participant(self, session_id: UUID, person_id: UUID) -> None:
+        self._db.execute(
+            delete(AttendanceEntryRow).where(
+                AttendanceEntryRow.session_id == session_id,
+                AttendanceEntryRow.person_id == person_id,
+            )
+        )
+
+    def add_guest(self, session_id: UUID, entry_id: UUID, name: str) -> None:
+        self._db.execute(
+            insert(AttendanceEntryRow)
+            .values(id=entry_id, session_id=session_id, guest_name=name)
+            .on_conflict_do_nothing()
+        )
+
+    def remove_guest(self, session_id: UUID, entry_id: UUID) -> None:
+        self._db.execute(
+            delete(AttendanceEntryRow).where(
+                AttendanceEntryRow.session_id == session_id,
+                AttendanceEntryRow.id == entry_id,
+                AttendanceEntryRow.person_id.is_(None),
+            )
+        )
+
+    def add_actual_leader(self, session_id: UUID, person_id: UUID) -> None:
+        self._db.execute(
+            insert(AttendanceLeaderRow)
+            .values(session_id=session_id, person_id=person_id)
+            .on_conflict_do_nothing()
+        )
+
+    def remove_actual_leader(self, session_id: UUID, person_id: UUID) -> None:
+        self._db.execute(
+            delete(AttendanceLeaderRow).where(
+                AttendanceLeaderRow.session_id == session_id,
+                AttendanceLeaderRow.person_id == person_id,
+            )
+        )
+
+    def mark_recorded(self, session_id: UUID, by: UUID, at: datetime) -> None:
+        self._db.execute(
+            update(TrainingSessionRow)
+            .where(TrainingSessionRow.id == session_id)
+            .values(held=True, recorded_by=by, recorded_at=at)
+        )
+
+
+def _ref(person: PersonRow) -> PersonRef:
+    return PersonRef(person.id, person.display_name)
+
+
+def _by_name(people: Iterable[PersonRow]) -> tuple[PersonRef, ...]:
+    return tuple(sorted((_ref(person) for person in people), key=lambda p: p.display_name))
+
 
 def _session_from_row(row: TrainingSessionRow) -> TrainingSession:
-    leaders = sorted(
-        (PersonRef(leader.person.id, leader.person.display_name) for leader in row.leaders),
-        key=lambda leader: leader.display_name,
-    )
     return TrainingSession(
         id=row.id,
         day=row.day,
         start_time=row.start_time,
         end_time=row.end_time,
         location=row.location,
-        leaders=tuple(leaders),
+        leaders=_by_name(leader.person for leader in row.leaders),
         held=row.held,
         cancelled=row.cancelled,
         cancellation_reason=row.cancellation_reason,
         origin=row.origin,
+        note=row.note,
+        present=len(row.entries) if row.recorded_at else None,
     )
 
 

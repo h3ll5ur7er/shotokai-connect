@@ -11,6 +11,7 @@ def test_personas_lists_everyone_by_name_with_roles(api: Api) -> None:
         ("Anna Keller", ["member"]),
         ("Eva Steiner", ["committee", "member"]),
         ("Marco Frei", ["member", "training-leader"]),
+        ("Tim Baumann", ["assistant-leader", "member"]),
     ]
 
 
