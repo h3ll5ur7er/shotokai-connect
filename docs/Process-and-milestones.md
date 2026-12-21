@@ -43,6 +43,9 @@ flowchart TD
 
 ## Coding milestones
 
+> [!NOTE]
+> On 21 December 2026 the project owner decided not to wait for the club over the holidays: a skeleton of the whole stack was built ahead of M0, with two use cases cut through all layers and a demo for the club ([[Development]]). It takes work from M1 (scaffold, first screens with demo data) and M2 (backend, contract, hosting) and answers part of the spikes. The milestones stay as they are; the skeleton is either the start of M1 and M2 or thrown away ([[SKS-63]]).
+
 | Milestone | Purpose | Contains | Done when |
 | --- | --- | --- | --- |
 | **M0 Spiking and derisking** | Remove the technical unknowns before committing to a design | The spikes that the Cynefin assessment calls for: [[SKS-52]] to [[SKS-58]], plus the checks [[SKS-8]] and [[SKS-9]] | Every spike has a written finding and the decisions it informs are made |

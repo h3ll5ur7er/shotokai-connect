@@ -1,8 +1,9 @@
 """The web application: the API under /api."""
 
+from collections.abc import Awaitable, Callable
 from importlib.metadata import version
 
-from fastapi import APIRouter, FastAPI
+from fastapi import APIRouter, FastAPI, Request, Response
 from fastapi.routing import APIRoute
 
 from shotokai_connect.api import errors, health, identity, training, wiki
@@ -25,6 +26,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.database = Database(settings.database_url)
     errors.install(app)
+    app.middleware("http")(_never_stored)
 
     api = APIRouter(prefix="/api")
     for part in (health, identity, training, wiki):
@@ -36,3 +38,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 def _operation_id(route: APIRoute) -> str:
     """Operation ids are the function names, so generated clients read naturally."""
     return route.name
+
+
+async def _never_stored(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Answers hold personal data: no browser and no proxy may keep them (threat TH-50)."""
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store"
+    return response

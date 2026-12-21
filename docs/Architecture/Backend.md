@@ -1,7 +1,7 @@
 # Backend
 
-> [!IMPORTANT]
-> Proposal until [[SKS-1]] is closed. Scaffolding is tracked in [[SKS-13]].
+> [!NOTE]
+> The stack is decided ([[SKS-1]]) and a skeleton is built ([[SKS-13]]). What exists and how to work on it: [[Development]]. This page keeps the reasons and the conventions; where it describes more than is built, it says so.
 
 [TOC]
 
@@ -18,18 +18,18 @@ Both candidates generate the OpenAPI description from the endpoint code, which i
 | Ecosystem for this app | Mature for migrations, e-mail, HTML sanitizing, calendar files, Excel export | Available, with fewer ready-made pieces |
 | Who can maintain it | Easier to hand over to another volunteer or developer | Needs Rust experience |
 
-**Recommendation: FastAPI.** The application is CRUD, rules and reports for a few hundred users. Performance and memory are not the constraint; the constraint is how quickly the features can be built and how easily someone else can take over. Rust is a sound choice if the maintainer prefers it. Nothing else on this page depends on the choice except the library names.
+**Decision (project owner, 21 December 2026): FastAPI.** The application is CRUD, rules and reports for a few hundred users. Performance and memory are not the constraint; the constraint is how quickly the features can be built and how easily someone else can take over. Rust is a sound choice if the maintainer prefers it. Nothing else on this page depends on the choice except the library names.
 
-## Proposed stack
+## Stack
 
 | Concern | Choice |
 | --- | --- |
-| Language and framework | Python, FastAPI, Pydantic |
-| Database access | SQLAlchemy with Alembic migrations |
-| Database | PostgreSQL |
-| Packaging and tooling | uv, ruff, a type checker, pytest |
-| API description | `/api/openapi.json`, interactive docs in non-production environments |
-| Background work | A small in-process scheduler as the timer client, and delivery of stored events. Both from M2; no separate worker container. |
+| Language and framework | Python 3.14, FastAPI, Pydantic |
+| Database access | SQLAlchemy (synchronous, with psycopg) and Alembic migrations |
+| Database | PostgreSQL 17 with pgvector |
+| Packaging and tooling | uv, ruff, mypy in strict mode, pytest, testcontainers for the tests on PostgreSQL |
+| API description | `sks export-openapi` writes `api/openapi.json` without a server; the running service offers `/api/openapi.json` and interactive docs under `/api/docs` |
+| Background work | Not built. Planned: a small in-process scheduler as the timer client, and delivery of stored events; no separate worker container. |
 
 ## API conventions
 
@@ -47,14 +47,17 @@ Both candidates generate the OpenAPI description from the endpoint code, which i
 The packages follow the layers of [[Architecture/Services]], not the two modules of the specification.
 
 ```text
-backend/app/
+backend/src/shotokai_connect/
   api/         HTTP endpoints: one manager call each; the OpenAPI description comes from here
-  jobs/        timer and import clients
-  managers/    membership, training, attendance, knowledge, notification
-  engines/     scheduling, counting, content, retention
-  access/      member, training, article, media, search, message, directory
-  utilities/   security, audit, events, configuration, diagnostics
+  managers/    membership, training, knowledge        (planned: attendance, notification)
+  engines/     scheduling, content                    (planned: counting, retention)
+  access/      training, articles, search             (planned: member, media, message, directory)
+  utilities/   security, audit, database              (planned: events, configuration, diagnostics)
+  domain/      plain data types and errors, shared by all layers
+  schema.py, wiring.py, demo.py, cli.py, migrations/
 ```
+
+Only what a use case needs is built; the planned parts follow with theirs.
 
 A test reads the imports and fails when a layer rule is broken: an endpoint that calls an access service, a manager that imports another manager, an engine that imports anything but plain data types. A manager operation opens the unit of work; access services, Audit and Events join it. The wiki stays separately deliverable because KnowledgeManager, ContentEngine, ArticleAccess, MediaAccess and SearchAccess depend on nothing in the training services.
 

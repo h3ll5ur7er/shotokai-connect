@@ -149,3 +149,4 @@ Not started. Inputs so far:
 2. What the clickable mock shows in the hands of leaders, authors and reviewers ([[SKS-61]]).
 3. The findings of the spikes ([[SKS-52]] to [[SKS-58]]).
 4. A fresh set of stressors from the club, and the first measurement of the current architecture against them.
+5. What building the skeleton showed: where the two permission questions are asked, three modules that belong to no layer, passages as the unit of search ([[Development]]).

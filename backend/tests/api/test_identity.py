@@ -26,3 +26,15 @@ def test_me_tells_roles_and_what_they_allow(api: Api) -> None:
 
 def test_health_answers_without_signing_in(api: Api) -> None:
     assert api.client.get("/api/health").json() == {"status": "ok"}
+
+
+def test_answers_are_marked_as_not_to_be_stored(api: Api) -> None:
+    """They hold personal data; a shared computer must not show them to the next person."""
+    answers = [
+        api.client.get("/api/me", headers=api.as_(api.member)),
+        api.client.get("/api/personas"),
+        api.client.get("/api/me"),
+    ]
+
+    assert [a.status_code for a in answers] == [200, 200, 401]
+    assert {a.headers["cache-control"] for a in answers} == {"no-store"}

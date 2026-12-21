@@ -2,7 +2,7 @@
 id: SKS-26
 title: Change history for leader assignments and attendance
 type: feature
-status: todo
+status: in-progress
 priority: medium
 labels: [training, mvp, backend, frontend, m2]
 ---
@@ -12,7 +12,7 @@ TR-04: store traceably who changed a leader assignment or an attendance entry, a
 Done when every change to a leader assignment or an attendance entry can be looked up with person, time and old and new value, and the "is logged" part of acceptance scenario AC-2 passes ([[Acceptance scenarios]]).
 
 - [ ] Audit table: who, when, object, action, old and new value
-- [ ] Written in the same transaction as the change
+- [x] Written in the same transaction as the change
 - [ ] Hooked into leader assignment ([[SKS-22]]), session changes ([[SKS-23]]) and attendance ([[SKS-24]])
 - [ ] History view on the session detail, for authorized roles
 - [ ] History entries cannot be edited through the API
@@ -29,3 +29,5 @@ Countermeasures from the threat analysis ([[Threat register]]):
 - [ ] TH-33: The entry is written in the same unit of work as the change. A test per changing operation.
 - [ ] TH-34: Append-only in the API and by database rights. Part of the backup.
 - [ ] TH-35: Reading the audit needs its own permission. Retention follows the rules of the club.
+
+Progress, 21 December 2026: an audit table exists and leader changes, generated plans and written articles are recorded in the unit of work of the change. Entries hold who, when, action, subject and a detail, not yet old and new value. No history view and no separate database rights yet.

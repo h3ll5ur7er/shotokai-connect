@@ -29,15 +29,16 @@ Two modules, one club, one workflow:
 | [[Call chains]] | Each core use case traced through the services, hop by hop |
 | [[Threat analysis]] | STRIDE for every hop, with the register of threats and their answers |
 | [[Mockups]] | GUI mockups of the core use cases, and the blind spots they exposed |
+| [[Development]] | What is built, how the code is organised, how to run and change it |
 | [[Glossary]] | German club terms and the English names used in code and docs |
 
 ## Status
 
 - The requirements are a **draft for alignment** (Fachkonzept version 1.0, 12 December 2026). Open decisions are marked as such and tracked as tasks in the `Decisions` epic.
-- The project is in **phase 1: design before code** ([[Process and milestones]]). Brainstorm, user stories, the architecture (iteration 3), the complexity assessment, the call chains and the threat analysis are written. A first set of GUI mockups is drawn. All of it waits for review; after that coding starts with M0.
+- The project is in **phase 1: design before code** ([[Process and milestones]]). Brainstorm, user stories, the architecture (iteration 3), the complexity assessment, the call chains and the threat analysis are written. A first set of GUI mockups is drawn. All of it waits for review by the club.
 - A report for the club on where the project stands is in `report/`.
-- No code exists yet. Work is planned as tasks in the epics `Phase 1 Architecture`, `Decisions`, `M0 Spikes`, `M1 Clickable mock`, `M2 Integrated with data` and `M3 Optional features`.
-- The technical stack on [[Architecture]] is a proposal until [[SKS-1]] is closed.
+- **A skeleton is built** while the club's answers are out: backend, frontend, contract, proxy and database, with the training calendar and the wiki search cut through all layers, and a backend-free demo for the club to try ([[Development]]). Whether the project builds on it or starts again is decided when the answers are in ([[SKS-63]]).
+- Work is planned as tasks in the epics `Phase 1 Architecture`, `Decisions`, `M0 Spikes`, `M1 Clickable mock`, `M2 Integrated with data` and `M3 Optional features`.
 
 ## Source
 

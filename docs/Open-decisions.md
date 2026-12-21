@@ -57,10 +57,13 @@ The specification lists decisions that must be made before the effort can be est
 
 | Topic | To decide | Task |
 | --- | --- | --- |
-| Backend stack | Python with FastAPI (proposed) or Rust with axum and utoipa. | [[SKS-1]] |
+| Skeleton | When the club's answers are in: build on the skeleton, or start again? | [[SKS-63]] |
+| Meaning in search | Should the wiki search understand meaning (a language model), or is spelling enough? | [[SKS-57]] |
 
 ## Decided
 
 | Date | Decision | Recorded on |
 | --- | --- | --- |
 | 13 December 2026 | Architecture iteration 2 is good enough to trace call chains on. | [[Architecture/Iterations]] |
+| 21 December 2026 | Stack: FastAPI with uv, PostgreSQL with pgvector, Angular with nvm and npm, Traefik, Docker Compose. A skeleton is built without waiting for the club. | [[Architecture]], [[Development]] |
+| 21 December 2026 | The look follows shotokai.ch; the application speaks Swiss High German. | [[Architecture/Frontend]] |

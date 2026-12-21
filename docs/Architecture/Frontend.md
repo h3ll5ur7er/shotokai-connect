@@ -1,7 +1,7 @@
 # Frontend
 
-> [!IMPORTANT]
-> Proposal. Scaffolding is tracked in [[SKS-14]].
+> [!NOTE]
+> A skeleton is built ([[SKS-14]]). What exists and how to work on it: [[Development]]. This page keeps the reasons and the rules.
 
 [TOC]
 
@@ -9,15 +9,15 @@
 
 | Concern | Choice |
 | --- | --- |
-| Framework | Angular, current stable version |
+| Framework | Angular 22; Node from nvm (`frontend/.nvmrc`), packages from npm |
 | Style | Standalone components, signals, zoneless change detection, built-in control flow |
-| Components | Angular Material and the CDK |
-| API access | TypeScript client generated from the backend's OpenAPI description |
+| Components | Plain HTML and CSS with the club's look as custom properties. No component library until a screen needs one. |
+| API access | Angular client generated from `api/openapi.json` with ng-openapi-gen, behind gateways that the demo build replaces |
 | Forms | Typed reactive forms |
-| Tests | Unit tests with the Angular default runner, end-to-end tests with Playwright |
-| Language | German UI (Swiss formats), texts kept in translation files so that another language can follow |
+| Tests | Component tests with Vitest against an in-memory backend; ESLint and Prettier. End-to-end tests with Playwright are planned. |
+| Language | Swiss High German (`ss`, no `ß`; dates as `de-CH`). Texts stand in the templates; translation files follow if a second language is wanted. |
 
-Angular Material is proposed because it is maintained with Angular, is accessible by default and fits the design goal: calm, clear, usable on a phone.
+The look comes from shotokai.ch: the club logo, red `#BD1C2E` as the one accent, ink `#2E2E2E` on `#FCFCFC`, Viga for headings and Roboto for text. Angular Material was proposed earlier; it is left out until a screen needs a component that is costly to build well, because the first screens are lists, cards and buttons that plain HTML does accessibly.
 
 ## Structure
 

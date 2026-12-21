@@ -2,7 +2,7 @@
 id: SKS-60
 title: "Clickable mock: wiki flows with mock data"
 type: feature
-status: todo
+status: in-progress
 priority: medium
 labels: [m1, frontend, wiki]
 ---
@@ -11,7 +11,7 @@ M1 of [[Process and milestones]]: the wiki screens as a working Angular applicat
 
 Done when an author can write and submit an article and a reviewer can approve it or return it, all with mock data.
 
-- [ ] Article view with status and the unreviewed marker (US-34)
+- [x] Article view with status and the unreviewed marker (US-34)
 - [ ] Editor with the candidate from [[SKS-56]] (US-30)
 - [ ] Tags with suggestions (US-32)
 - [ ] Search with results and filters (US-33)
@@ -20,3 +20,5 @@ Done when an author can write and submit an article and a reviewer can approve i
 - [ ] Version list (US-39)
 
 Depends on [[SKS-14]], [[SKS-56]] and the mockups [[SKS-10]]. The screens are reused by the M2 tasks [[SKS-28]] to [[SKS-33]].
+
+Progress, 21 December 2026: the demo build shows the wiki search and the article page. Open: everything about writing and reviewing.

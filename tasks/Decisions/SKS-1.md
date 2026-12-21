@@ -2,7 +2,7 @@
 id: SKS-1
 title: Confirm the backend stack and technical baseline
 type: chore
-status: todo
+status: done
 priority: high
 labels: [decision, backend]
 ---
@@ -16,8 +16,10 @@ The comparison and the reasons are on [[Architecture/Backend]]. The spike [[SKS-
 
 Done when the choice is recorded in the decision table on [[Architecture]] and the "proposal" notes on the architecture pages are updated.
 
-- [ ] Choose FastAPI or Rust
-- [ ] Confirm PostgreSQL as database and as search engine for the wiki
+- [x] Choose FastAPI or Rust
+- [x] Confirm PostgreSQL as database and as search engine for the wiki
 - [ ] Confirm Angular Material as component library ([[Architecture/Frontend]])
-- [ ] Confirm the repository layout (`frontend/`, `backend/`, `deploy/`)
-- [ ] Update [[Architecture]] and its subpages
+- [x] Confirm the repository layout (`frontend/`, `backend/`, `deploy/`)
+- [x] Update [[Architecture]] and its subpages
+
+Decided by the project owner on 21 December 2026: FastAPI managed with uv, PostgreSQL with pgvector, Angular with nvm and npm, Traefik, Docker Compose. Angular Material is not used for now: the first screens are plain HTML and CSS in the look of shotokai.ch, and a component library is added when a screen needs one ([[Architecture]]).

@@ -1,7 +1,7 @@
 # Deployment
 
-> [!IMPORTANT]
-> Proposal. The hosting location, backup target and support model are open: [[SKS-7]]. The setup is built in [[SKS-15]] and [[SKS-18]].
+> [!NOTE]
+> The Compose setup with Traefik is built and runs with one command ([[SKS-15]]): [[Development]]. Not built: the backup job, the media volume, and HTTPS tried on a real domain. The hosting location, backup target and support model are open: [[SKS-7]].
 
 [TOC]
 
@@ -13,20 +13,21 @@ Anyone with a host that runs Docker can operate Shotokai Connect: copy the Compo
 
 | Service | Purpose | Persistent data |
 | --- | --- | --- |
-| `proxy` | Terminates TLS with automatically renewed certificates, serves the built frontend, forwards `/api` to the backend | Certificates |
+| `proxy` | Traefik. Forwards `/api` to the backend and everything else to the frontend, limits request rates, sets the security headers. With `compose.tls.yaml`: HTTPS with automatically renewed certificates | Certificates |
+| `web` | nginx with the built frontend as static files | None |
 | `api` | Backend; applies database migrations on start, after a database dump | Media volume, separate from the database volume and with a quota |
 | `db` | PostgreSQL | Database volume |
-| `backup` | Scheduled database dump and media copy, encrypted and sent off-site | None |
+| `backup` | Planned ([[SKS-18]]): scheduled database dump and media copy, encrypted and sent off-site | None |
 
 Only the proxy is reachable from outside. The database is not published on the host.
 
 The proxy also carries part of the answers of the [[Threat analysis]]: HTTPS only with strict transport security, a limit on requests per address and on body size, a content security policy that forbids inline script, and delivery of uploaded files under headers, or an address of their own, that keep a browser from running them.
 
-The frontend is built in a multi-stage image and served as static files by the proxy; it needs no runtime container of its own. Caddy is proposed as the proxy because it obtains and renews certificates without extra setup.
+Traefik is the proxy (decision of the project owner, 21 December 2026). Its routes are in `deploy/traefik/dynamic.yml`, read by the file provider, so the proxy needs no access to the Docker socket. The frontend has a small container of its own, because Traefik routes and does not serve files.
 
 ## Configuration
 
-- All settings come from environment variables, documented in `deploy/.env.example`: domain, database password, session secret, SMTP access, upload limits, backup target.
+- All settings come from environment variables, documented in `.env.example`: domain, database password, session secret, SMTP access, upload limits, backup target.
 - Secrets are never committed. The environment file stays on the host. The pipeline checks for secrets.
 - Images are pinned and containers do not run as root.
 - A second Compose file for development starts the database and the backend with reload, and the frontend with the Angular development server.
