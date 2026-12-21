@@ -135,4 +135,65 @@ describe('DemoWorld', () => {
       expect(world.session(open.id).leaders).toEqual([]);
     });
   });
+
+  describe('the wiki', () => {
+    const titles = (search: string) => world.findArticles(search).map((finding) => finding.title);
+
+    it('lists all articles by title, each with how it begins', () => {
+      const all = world.findArticles('');
+
+      expect(all.map((finding) => finding.title)).toEqual([
+        'Aufwärmen vor Beintechniken',
+        'Kihon für Erwachsene',
+        'Kumite: Distanz finden',
+        'Mae-Geri: Hüfte und Standbein',
+      ]);
+      expect(all[3].passage).toBe('Der Mae-Geri ist ein gerader Fusstritt nach vorne.');
+      expect(all[3].author.displayName).toBe('Anna Keller');
+    });
+
+    it.each(['Mae-Geri', 'mae geri', 'MAEGERI'])(
+      'finds the same for the spelling %s',
+      (spelling) => {
+        expect(titles(spelling)).toEqual([
+          'Kihon für Erwachsene',
+          'Kumite: Distanz finden',
+          'Mae-Geri: Hüfte und Standbein',
+        ]);
+      },
+    );
+
+    it('shows the passage that holds the term', () => {
+      const kihon = world.findArticles('Mae-Geri').find((f) => f.title.startsWith('Kihon'))!;
+
+      expect(kihon.passage).toContain('zehnmal Mae Geri pro Seite');
+    });
+
+    it('finds an article by a tag that stands nowhere in its text', () => {
+      expect(titles('Beinarbeit')).toEqual([
+        'Aufwärmen vor Beintechniken',
+        'Mae-Geri: Hüfte und Standbein',
+      ]);
+    });
+
+    it('finds nothing for what nobody wrote about, or for a text too short to compare', () => {
+      expect(titles('Zebra')).toEqual([]);
+      expect(titles('ab')).toEqual([]);
+    });
+
+    it('carries the state of each article', () => {
+      const states = Object.fromEntries(world.findArticles('').map((f) => [f.title, f.status]));
+
+      expect(states['Mae-Geri: Hüfte und Standbein']).toBe('published');
+      expect(states['Kumite: Distanz finden']).toBe('new');
+      expect(states['Aufwärmen vor Beintechniken']).toBe('in-review');
+    });
+
+    it('hands out an article whole, and does not know others', () => {
+      const [first] = world.findArticles('Kumite');
+
+      expect(world.article(first.id).body).toContain('Distanz ist im Kumite das Erste');
+      expect(() => world.article('missing')).toThrow(new ProblemError('not-found'));
+    });
+  });
 });

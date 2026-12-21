@@ -1,0 +1,37 @@
+"""The club wiki: finding and reading articles."""
+
+from typing import Annotated
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, Query
+
+from shotokai_connect import wiring
+from shotokai_connect.api.auth import require
+from shotokai_connect.api.errors import PROBLEM_RESPONSES
+from shotokai_connect.api.schemas import Article, ArticleFinding
+from shotokai_connect.managers.knowledge import MAX_SEARCH_TEXT, KnowledgeManager
+from shotokai_connect.utilities.security import Caller, Permission
+
+router = APIRouter(prefix="/wiki", tags=["wiki"], responses=PROBLEM_RESPONSES)
+
+Knowledge = Annotated[KnowledgeManager, Depends(wiring.knowledge_manager)]
+Reader = Annotated[Caller, Depends(require(Permission.WIKI_READ))]
+
+
+@router.get("/articles")
+def find_articles(
+    knowledge: Knowledge,
+    _: Reader,
+    search: Annotated[str, Query(alias="q", max_length=MAX_SEARCH_TEXT)] = "",
+) -> list[ArticleFinding]:
+    """Articles whose title, tags or text hold the search text, best first.
+
+    Spelling variants such as "Mae-Geri", "Mae Geri" and "maegeri" find the same.
+    Without a search text: all articles by title.
+    """
+    return [ArticleFinding.of(finding) for finding in knowledge.search(search)]
+
+
+@router.get("/articles/{article_id}")
+def get_article(knowledge: Knowledge, _: Reader, article_id: UUID) -> Article:
+    return Article.of(knowledge.article(article_id))

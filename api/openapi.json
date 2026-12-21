@@ -721,10 +721,294 @@
           }
         ]
       }
+    },
+    "/api/wiki/articles": {
+      "get": {
+        "tags": [
+          "wiki"
+        ],
+        "summary": "Find Articles",
+        "description": "Articles whose title, tags or text hold the search text, best first.\n\nSpelling variants such as \"Mae-Geri\", \"Mae Geri\" and \"maegeri\" find the same.\nWithout a search text: all articles by title.",
+        "operationId": "find_articles",
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArticleFinding"
+                  },
+                  "title": "Response Find Articles"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wiki/articles/{article_id}": {
+      "get": {
+        "tags": [
+          "wiki"
+        ],
+        "summary": "Get Article",
+        "operationId": "get_article",
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "article_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Article Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "Article": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body",
+            "description": "Plain text. Blank lines separate paragraphs."
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ArticleStatus"
+          },
+          "author": {
+            "$ref": "#/components/schemas/PersonName"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "body",
+          "tags",
+          "status",
+          "author",
+          "updatedAt"
+        ],
+        "title": "Article"
+      },
+      "ArticleFinding": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ArticleStatus"
+          },
+          "author": {
+            "$ref": "#/components/schemas/PersonName"
+          },
+          "passage": {
+            "type": "string",
+            "title": "Passage"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "tags",
+          "status",
+          "author",
+          "passage"
+        ],
+        "title": "ArticleFinding",
+        "description": "An article in a list: enough to choose it, and the passage that was found."
+      },
+      "ArticleStatus": {
+        "type": "string",
+        "enum": [
+          "new",
+          "in-review",
+          "published",
+          "in-revision",
+          "deleted"
+        ],
+        "title": "ArticleStatus",
+        "description": "The states of the specification. Everything but DELETED is visible in the club."
+      },
       "HalfYearIn": {
         "properties": {
           "year": {
@@ -761,26 +1045,6 @@
           "status"
         ],
         "title": "Health"
-      },
-      "Leader": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "displayName": {
-            "type": "string",
-            "title": "Displayname"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "id",
-          "displayName"
-        ],
-        "title": "Leader"
       },
       "Me": {
         "properties": {
@@ -829,6 +1093,27 @@
           "wiki.read"
         ],
         "title": "Permission"
+      },
+      "PersonName": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "displayName": {
+            "type": "string",
+            "title": "Displayname"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "displayName"
+        ],
+        "title": "PersonName",
+        "description": "A person as others see them: who, and under which name."
       },
       "Persona": {
         "properties": {
@@ -982,7 +1267,7 @@
           },
           "leaders": {
             "items": {
-              "$ref": "#/components/schemas/Leader"
+              "$ref": "#/components/schemas/PersonName"
             },
             "type": "array",
             "title": "Leaders"

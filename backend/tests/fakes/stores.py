@@ -4,13 +4,14 @@ The contract tests in tests/access run against these and against PostgreSQL,
 so a fake cannot drift from the real thing unnoticed.
 """
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, field, replace
-from datetime import date
+from datetime import UTC, date, datetime
 from uuid import UUID, uuid4
 
 from shotokai_connect.domain.people import Person
 from shotokai_connect.domain.training import PlannedSession, PlanningRules, TrainingSession
+from shotokai_connect.domain.wiki import Article, ArticleStatus, Draft, Passage, PassageHit
 from shotokai_connect.utilities.security import Caller, Role
 
 
@@ -115,3 +116,58 @@ class RecordingAuditLog:
     @property
     def actions(self) -> list[str]:
         return [entry.action for entry in self.entries]
+
+
+@dataclass
+class InMemoryArticleAccess:
+    people: InMemoryPeople
+    stored: dict[UUID, Article] = field(default_factory=dict)
+
+    def add(self, draft: Draft, author_id: UUID) -> Article:
+        article = Article(
+            id=uuid4(),
+            title=draft.title,
+            body=draft.body,
+            tags=draft.tags,
+            status=ArticleStatus.NEW,
+            author=self.people.people[author_id].ref,
+            updated_at=datetime.now(UTC),
+        )
+        self.stored[article.id] = article
+        return article
+
+    def set_status(self, article_id: UUID, status: ArticleStatus) -> None:
+        self.stored[article_id] = replace(self.stored[article_id], status=status)
+
+    def article(self, article_id: UUID) -> Article | None:
+        article = self.stored.get(article_id)
+        return article if article and article.status is not ArticleStatus.DELETED else None
+
+    def articles(self, ids: Collection[UUID] | None = None) -> list[Article]:
+        found = [
+            article
+            for article in self.stored.values()
+            if article.status is not ArticleStatus.DELETED and (ids is None or article.id in ids)
+        ]
+        return sorted(found, key=lambda article: article.title)
+
+
+@dataclass
+class InMemorySearchAccess:
+    indexed: dict[UUID, list[Passage]] = field(default_factory=dict)
+
+    def index(self, article_id: UUID, passages: Sequence[Passage]) -> None:
+        self.indexed[article_id] = list(passages)
+
+    def find(self, query: Sequence[float], minimum: float, limit: int) -> list[PassageHit]:
+        best: list[PassageHit] = []
+        for article_id, passages in self.indexed.items():
+            hits = [
+                PassageHit(
+                    article_id, p.text, sum(q * v for q, v in zip(query, p.vector, strict=True))
+                )
+                for p in passages
+            ]
+            if hits and (top := max(hits, key=lambda hit: hit.score)).score >= minimum:
+                best.append(top)
+        return sorted(best, key=lambda hit: -hit.score)[:limit]

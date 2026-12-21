@@ -1,13 +1,15 @@
 import { Injectable, inject } from '@angular/core';
 
-import { Api, Me, Persona, Session } from '../api/generated';
+import { Api, Article, ArticleFinding, Me, Persona, Session } from '../api/generated';
 import { getMe } from '../api/generated/fn/identity/get-me';
 import { listPersonas } from '../api/generated/fn/identity/list-personas';
 import { getSession } from '../api/generated/fn/training/get-session';
 import { listSessions } from '../api/generated/fn/training/list-sessions';
 import { takeOverSession } from '../api/generated/fn/training/take-over-session';
 import { withdrawFromSession } from '../api/generated/fn/training/withdraw-from-session';
-import { IdentityGateway, TrainingGateway } from './gateways';
+import { findArticles } from '../api/generated/fn/wiki/find-articles';
+import { getArticle } from '../api/generated/fn/wiki/get-article';
+import { IdentityGateway, TrainingGateway, WikiGateway } from './gateways';
 
 /** The gateways on the real API, through the generated client. */
 
@@ -42,5 +44,18 @@ export class HttpTrainingGateway extends TrainingGateway {
 
   withdraw(id: string): Promise<Session> {
     return this.api.invoke(withdrawFromSession, { session_id: id });
+  }
+}
+
+@Injectable()
+export class HttpWikiGateway extends WikiGateway {
+  private readonly api = inject(Api);
+
+  find(search: string): Promise<ArticleFinding[]> {
+    return this.api.invoke(findArticles, { q: search });
+  }
+
+  article(id: string): Promise<Article> {
+    return this.api.invoke(getArticle, { article_id: id });
   }
 }

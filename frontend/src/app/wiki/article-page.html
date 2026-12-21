@@ -1,0 +1,25 @@
+<a class="back" routerLink="/wiki">‹ Wiki</a>
+
+<p class="notice failure" role="alert">{{ loadFailure() }}</p>
+
+@if (article(); as article) {
+  <article>
+    <h1>{{ article.title }}</h1>
+    <p class="meta">
+      <app-article-status-badge [status]="article.status" />
+      <span class="muted">{{ article.author.displayName }} · {{ changed() }}</span>
+    </p>
+
+    @for (paragraph of paragraphs(); track $index) {
+      <p class="text">{{ paragraph }}</p>
+    }
+
+    @if (article.tags.length > 0) {
+      <ul class="tags" aria-label="Schlagwörter">
+        @for (tag of article.tags; track tag) {
+          <li>{{ tag }}</li>
+        }
+      </ul>
+    }
+  </article>
+}

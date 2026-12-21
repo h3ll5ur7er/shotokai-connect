@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 
-import { Me, Persona, Session } from '../api/generated';
-import { IdentityGateway, TrainingGateway } from '../core/gateways';
+import { Article, ArticleFinding, Me, Persona, Session } from '../api/generated';
+import { IdentityGateway, TrainingGateway, WikiGateway } from '../core/gateways';
 import { PersonaChoice } from '../core/persona-choice';
 import { DemoWorld } from './demo-world';
 
@@ -44,5 +44,18 @@ export class DemoTrainingGateway extends TrainingGateway {
 
   withdraw(id: string): Promise<Session> {
     return answer(() => this.world.withdraw(id, this.choice.id()));
+  }
+}
+
+@Injectable()
+export class DemoWikiGateway extends WikiGateway {
+  private readonly world = inject(DemoWorld);
+
+  find(search: string): Promise<ArticleFinding[]> {
+    return answer(() => this.world.findArticles(search));
+  }
+
+  article(id: string): Promise<Article> {
+    return answer(() => this.world.article(id));
   }
 }

@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 import pytest
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -17,6 +18,8 @@ pytestmark = pytest.mark.integration
 
 def test_the_migrations_build_exactly_the_schema_the_code_expects(database: Database) -> None:
     with database.engine.connect() as connection:
+        # Tells the comparison what the column type "vector" is.
+        connection.dialect.ischema_names["vector"] = Vector  # type: ignore[attr-defined]
         differences = compare_metadata(MigrationContext.configure(connection), Base.metadata)
 
     assert differences == []

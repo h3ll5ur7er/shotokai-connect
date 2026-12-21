@@ -270,5 +270,48 @@
       "index": 5,
       "reason": "Halle gesperrt"
     }
-  }
+  },
+  "articles": [
+    {
+      "title": "Mae-Geri: Hüfte und Standbein",
+      "author": "Anna Keller",
+      "status": "published",
+      "tags": [
+        "Mae-Geri",
+        "Kihon",
+        "Beinarbeit"
+      ],
+      "body": "Der Mae-Geri ist ein gerader Fusstritt nach vorne. In diesem Beitrag beschreibe ich, worauf ich beim Standbein und bei der Hüfte achte, und welche Fehler ich bei mir selbst oft beobachte.\n\nDas Knie des Standbeins bleibt leicht gebeugt, die Ferse bleibt am Boden. Wer das Standbein streckt, verliert das Gleichgewicht, sobald das andere Bein zurückkommt.\n\nDie Hüfte schiebt nach vorne, bevor das Bein streckt. Ich stelle mir dabei vor, eine Tür mit dem Fuss aufzustossen."
+    },
+    {
+      "title": "Kihon für Erwachsene",
+      "author": "Eva Steiner",
+      "status": "published",
+      "tags": [
+        "Kihon",
+        "Trainingsaufbau"
+      ],
+      "body": "Wer als Erwachsene oder Erwachsener beginnt, braucht Zeit für die Grundschule. Ich baue jedes Training gleich auf: zuerst Stand und Haltung, dann einzelne Techniken, am Schluss kurze Kombinationen.\n\nNach dem Aufwärmen üben wir zehnmal Mae Geri pro Seite, langsam und mit Kontrolle. Erst wenn die Bewegung ruhig bleibt, erhöhen wir das Tempo.\n\nZum Abschluss wiederholen wir die Technik aus der Bewegung, drei Schritte vor und drei zurück."
+    },
+    {
+      "title": "Kumite: Distanz finden",
+      "author": "Jonas Meier",
+      "status": "new",
+      "tags": [
+        "Kumite",
+        "Distanz"
+      ],
+      "body": "Distanz ist im Kumite das Erste, was verloren geht, wenn man nervös wird. Wir üben deshalb zu zweit, ohne Technik: Eine Person geht vor, die andere hält den Abstand.\n\nErst danach kommen Techniken dazu. Wer zu nahe steht, kann mit Mae-Geri oder Gyaku-Zuki kontern, bevor der Angriff ankommt."
+    },
+    {
+      "title": "Aufwärmen vor Beintechniken",
+      "author": "Mia Suter",
+      "status": "in-review",
+      "tags": [
+        "Aufwärmen",
+        "Beinarbeit"
+      ],
+      "body": "Bevor wir Beintechniken üben, wärmen wir Hüfte und Oberschenkel auf. Fünf Minuten lockeres Laufen genügen, danach kreisen wir die Hüfte in beide Richtungen.\n\nKaltes Dehnen lasse ich weg. Besser sind ruhige Beinschwünge nach vorne und zur Seite, jede Seite zehnmal."
+    }
+  ]
 }

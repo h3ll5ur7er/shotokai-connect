@@ -11,7 +11,10 @@ from typing import Annotated
 from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
+from shotokai_connect.access.articles import SqlArticleAccess
+from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
+from shotokai_connect.managers.knowledge import KnowledgeManager
 from shotokai_connect.managers.membership import MembershipManager
 from shotokai_connect.managers.training import TrainingManager
 from shotokai_connect.settings import Settings
@@ -44,3 +47,7 @@ def membership_manager(known: Annotated[Identities, Depends(identities)]) -> Mem
 
 def training_manager(db: UnitOfWork) -> TrainingManager:
     return TrainingManager(SqlTrainingAccess(db), SqlAuditLog(db))
+
+
+def knowledge_manager(db: UnitOfWork) -> KnowledgeManager:
+    return KnowledgeManager(SqlArticleAccess(db), SqlSearchAccess(db), SqlAuditLog(db))

@@ -2,8 +2,8 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
-import { IdentityGateway, TrainingGateway } from './gateways';
-import { HttpIdentityGateway, HttpTrainingGateway } from './http-gateways';
+import { IdentityGateway, TrainingGateway, WikiGateway } from './gateways';
+import { HttpIdentityGateway, HttpTrainingGateway, HttpWikiGateway } from './http-gateways';
 import { PersonaChoice } from './persona-choice';
 import { PERSONA_HEADER, personaInterceptor } from './persona.interceptor';
 
@@ -18,6 +18,7 @@ describe('the gateways on the API', () => {
         provideHttpClientTesting(),
         { provide: IdentityGateway, useClass: HttpIdentityGateway },
         { provide: TrainingGateway, useClass: HttpTrainingGateway },
+        { provide: WikiGateway, useClass: HttpWikiGateway },
       ],
     });
     http = TestBed.inject(HttpTestingController);
@@ -60,6 +61,16 @@ describe('the gateways on the API', () => {
     void TestBed.inject(IdentityGateway).personas();
 
     expect(http.expectOne('/api/personas').request.headers.has(PERSONA_HEADER)).toBe(false);
+  });
+
+  it('searches the wiki with the text as q, and reads an article by its id', () => {
+    const wiki = TestBed.inject(WikiGateway);
+
+    void wiki.find('Mae Geri');
+    void wiki.article('a1');
+
+    expect(http.expectOne('/api/wiki/articles?q=Mae%20Geri').request.method).toBe('GET');
+    expect(http.expectOne('/api/wiki/articles/a1').request.method).toBe('GET');
   });
 
   it('hands failures on with their code', async () => {

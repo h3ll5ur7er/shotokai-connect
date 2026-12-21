@@ -30,7 +30,7 @@ describe('App', () => {
   it('shows navigation and name once signed in', async () => {
     const [, page] = await show('Eva Steiner');
 
-    expect([...page.querySelectorAll('nav a')].map(textOf)).toEqual(['Start', 'Kalender']);
+    expect([...page.querySelectorAll('nav a')].map(textOf)).toEqual(['Start', 'Kalender', 'Wiki']);
     expect(textOf(page.querySelector('.who .name'))).toBe('Eva Steiner');
   });
 

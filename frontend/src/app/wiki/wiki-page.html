@@ -1,0 +1,48 @@
+<h1>Wiki</h1>
+
+<form role="search" (submit)="search($event, field.value)">
+  <label for="suche">Suche in Titeln, Schlagwörtern und Texten</label>
+  <div class="row">
+    <input
+      #field
+      id="suche"
+      type="search"
+      maxlength="100"
+      autocomplete="off"
+      placeholder="zum Beispiel Mae-Geri"
+    />
+    <button type="submit" class="button primary">Suchen</button>
+  </div>
+</form>
+
+<p class="notice failure" role="alert">{{ loadFailure() }}</p>
+
+@if (!loading() && !loadFailure()) {
+  <p class="count muted" aria-live="polite">
+    @if (searched()) {
+      {{ findings().length }} Artikel zu «{{ searched() }}»
+    } @else {
+      {{ findings().length }} Artikel
+    }
+  </p>
+}
+
+<ul>
+  @for (finding of findings(); track finding.id) {
+    <li>
+      <a [routerLink]="['/wiki', finding.id]">
+        <span class="top">
+          <strong>{{ finding.title }}</strong>
+          <app-article-status-badge [status]="finding.status" />
+        </span>
+        <span class="passage">{{ finding.passage }}</span>
+        <span class="meta muted">
+          {{ finding.author.displayName }}
+          @if (finding.tags.length > 0) {
+            · {{ finding.tags.join(', ') }}
+          }
+        </span>
+      </a>
+    </li>
+  }
+</ul>

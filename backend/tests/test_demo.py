@@ -8,10 +8,14 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from shotokai_connect import demo
+from shotokai_connect.access.articles import SqlArticleAccess
+from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
 from shotokai_connect.domain.training import HalfYear, SessionStatus
+from shotokai_connect.managers.knowledge import KnowledgeManager
 from shotokai_connect.schema import AuditEntryRow, PersonRow
 from shotokai_connect.utilities.security import permissions_of
+from shotokai_connect.utilities.sql import SqlAuditLog
 
 DATA = demo.DemoData.load(Path(__file__).resolve().parents[2] / "demo" / "demo-data.json")
 TODAY = date(2027, 1, 14)
@@ -71,7 +75,31 @@ def test_seeding_gives_people_and_a_calendar_in_every_state(db: Session) -> None
     assert upcoming[0].day == TODAY
     assert [leader.display_name for leader in upcoming[0].leaders] == ["Marco Frei"]
     assert upcoming[5].cancellation_reason == "Halle gesperrt"
-    assert db.scalar(select(func.count()).select_from(AuditEntryRow)) == 2
+    assert db.scalar(select(func.count()).select_from(AuditEntryRow)) == 2 + len(DATA.articles)
+
+
+@pytest.mark.integration
+def test_seeded_articles_are_found_in_every_spelling_and_carry_their_status(db: Session) -> None:
+    """Acceptance scenario AC-5, on PostgreSQL with pgvector."""
+    demo.seed(db, DATA, TODAY)
+    knowledge = KnowledgeManager(SqlArticleAccess(db), SqlSearchAccess(db), SqlAuditLog(db))
+
+    found = {
+        spelling: knowledge.search(spelling) for spelling in ("Mae-Geri", "mae geri", "MAEGERI")
+    }
+
+    titles = [sorted(f.article.title for f in findings) for findings in found.values()]
+    assert titles[0] == titles[1] == titles[2]
+    assert titles[0] == [
+        "Kihon für Erwachsene",
+        "Kumite: Distanz finden",
+        "Mae-Geri: Hüfte und Standbein",
+    ]
+    passages = {f.article.title: f.passage for f in found["Mae-Geri"]}
+    assert "Mae Geri pro Seite" in passages["Kihon für Erwachsene"]
+    statuses = {f.article.title: f.article.status for f in knowledge.search("")}
+    assert statuses["Mae-Geri: Hüfte und Standbein"] == "published"
+    assert statuses["Kumite: Distanz finden"] == "new"
 
 
 @pytest.mark.integration

@@ -4,9 +4,13 @@ migrations use it."""
 from datetime import date, datetime, time
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, String, func
-from sqlalchemy.dialects.postgresql import JSONB
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import DateTime, ForeignKey, Index, String, Text, func
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+# Size of the vectors of the search index: engines/content.py, DIMENSIONS.
+EMBEDDING_DIMENSIONS = 1024
 
 
 class Base(DeclarativeBase):
@@ -77,3 +81,38 @@ class AuditEntryRow(Base):
     action: Mapped[str] = mapped_column(String(60))
     subject: Mapped[UUID] = mapped_column(index=True)
     detail: Mapped[dict[str, object]] = mapped_column(JSONB)
+
+
+class ArticleRow(Base):
+    __tablename__ = "article"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    title: Mapped[str] = mapped_column(String(200))
+    body: Mapped[str] = mapped_column(Text)
+    tags: Mapped[list[str]] = mapped_column(ARRAY(String(60)))
+    status: Mapped[str] = mapped_column(String(20))
+    author_id: Mapped[UUID] = mapped_column(ForeignKey("person.id"))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    author: Mapped[PersonRow] = relationship(lazy="joined")
+
+
+class ArticlePassageRow(Base):
+    """The search index: the passages of the articles as vectors."""
+
+    __tablename__ = "article_passage"
+    __table_args__ = (
+        Index(
+            "article_passage_embedding",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_ops={"embedding": "vector_ip_ops"},
+        ),
+    )
+
+    article_id: Mapped[UUID] = mapped_column(
+        ForeignKey("article.id", ondelete="CASCADE"), primary_key=True
+    )
+    position: Mapped[int] = mapped_column(primary_key=True)
+    text: Mapped[str] = mapped_column(Text)
+    embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIMENSIONS))

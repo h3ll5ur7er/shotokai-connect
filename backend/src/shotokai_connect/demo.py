@@ -16,8 +16,12 @@ from pydantic.alias_generators import to_camel
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from shotokai_connect.access.articles import SqlArticleAccess
+from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess, rules_from_document
 from shotokai_connect.domain.training import HalfYear, PlanningRules
+from shotokai_connect.domain.wiki import ArticleStatus, Draft
+from shotokai_connect.managers.knowledge import KnowledgeManager
 from shotokai_connect.managers.training import TrainingManager
 from shotokai_connect.schema import (
     PersonRow,
@@ -60,11 +64,24 @@ class DemoSessions(_Model):
     cancelled_upcoming: DemoCancellation
 
 
+class DemoArticle(_Model):
+    title: str
+    author: str
+    status: ArticleStatus
+    tags: list[str]
+    body: str
+
+
 class DemoData(_Model):
     about: str
     people: list[DemoPerson]
     planning_rules: dict[str, list[dict[str, object]]]
     sessions: DemoSessions
+    articles: list[DemoArticle]
+
+    def caller(self, name: str) -> Caller:
+        person = next(p for p in self.people if p.name == name)
+        return Caller(person.id, person.name, frozenset(person.roles))
 
     @classmethod
     def load(cls, path: Path) -> DemoData:
@@ -119,10 +136,20 @@ def seed(db: Session, data: DemoData, today: date) -> bool:
     manager = TrainingManager(training, SqlAuditLog(db))
     planner = next(p for p in data.people if Role.ADMINISTRATION in p.roles)
     for period in periods:
-        manager.generate_plan(Caller(planner.id, planner.name, frozenset(planner.roles)), period)
-
+        manager.generate_plan(data.caller(planner.name), period)
     _bring_to_life(db, data, today)
+
+    _write_articles(db, data)
     return True
+
+
+def _write_articles(db: Session, data: DemoData) -> None:
+    articles = SqlArticleAccess(db)
+    knowledge = KnowledgeManager(articles, SqlSearchAccess(db), SqlAuditLog(db))
+    for demo in data.articles:
+        draft = Draft(demo.title, demo.body, tuple(demo.tags))
+        article = knowledge.write(data.caller(demo.author), draft)
+        articles.set_status(article.id, demo.status)
 
 
 def _bring_to_life(db: Session, data: DemoData, today: date) -> None:

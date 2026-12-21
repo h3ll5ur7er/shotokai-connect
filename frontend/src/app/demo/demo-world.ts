@@ -1,4 +1,14 @@
-import { Me, Permission, Persona, Role, Session, SessionStatus } from '../api/generated';
+import {
+  Article,
+  ArticleFinding,
+  ArticleStatus,
+  Me,
+  Permission,
+  Persona,
+  Role,
+  Session,
+  SessionStatus,
+} from '../api/generated';
 import { IsoDay, addDays, weekday } from '../core/dates';
 import { ProblemError } from '../core/problem';
 
@@ -23,6 +33,7 @@ export interface DemoData {
     staffedAhead: number;
     cancelledUpcoming: { index: number; reason: string };
   };
+  articles: { title: string; author: string; status: string; tags: string[]; body: string }[];
 }
 
 interface SessionRecord extends Omit<Session, 'status'> {
@@ -48,9 +59,18 @@ function periodAround(today: IsoDay): [IsoDay, IsoDay] {
     : [`${year}-07-01`, `${year + 1}-06-30`];
 }
 
+/** Lower case, without accents and without anything but letters and digits: "Mae-Geri" is "maegeri". */
+export function normalize(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^a-z0-9]/g, '');
+}
+
 export class DemoWorld {
   private readonly people: Me[];
   private readonly records: SessionRecord[];
+  private readonly articles: Article[];
 
   constructor(data: DemoData, today: IsoDay) {
     this.people = data.people
@@ -63,6 +83,17 @@ export class DemoWorld {
       .sort((a, b) => a.displayName.localeCompare(b.displayName));
     this.records = this.plan(data, today);
     this.bringToLife(data, today);
+    this.articles = data.articles
+      .map((article, index) => ({
+        id: `demo-article-${index + 1}`,
+        title: article.title,
+        body: article.body,
+        tags: [...article.tags],
+        status: article.status as ArticleStatus,
+        author: this.named(article.author),
+        updatedAt: `${today}T12:00:00Z`,
+      }))
+      .sort((a, b) => a.title.localeCompare(b.title));
   }
 
   // --- people
@@ -111,7 +142,51 @@ export class DemoWorld {
     return this.answer(record);
   }
 
+  // --- wiki
+
+  /**
+   * Articles whose title, tags or text hold every word of the search text, in any
+   * spelling. Simpler than the backend, which also ranks; the findings are the same.
+   */
+  findArticles(search: string): ArticleFinding[] {
+    const listing = search.trim() === '';
+    const words = search
+      .split(/\s+/)
+      .map(normalize)
+      .filter((word) => word.length >= 3);
+    if (!listing && words.length === 0) {
+      return [];
+    }
+    return this.articles.flatMap((article) => {
+      const passages = passagesOf(article.body);
+      const heading = `${article.title} ${article.tags.join(' ')}`;
+      // Found by title or tags, an article shows how it begins.
+      const passage =
+        listing || holdsAll(heading, words)
+          ? passages[0]
+          : passages.find((candidate) => holdsAll(candidate, words));
+      if (passage === undefined) {
+        return [];
+      }
+      const { id, title, tags, status, author } = article;
+      return [structuredClone({ id, title, tags, status, author, passage })];
+    });
+  }
+
+  article(id: string): Article {
+    const article = this.articles.find((candidate) => candidate.id === id);
+    if (!article) {
+      throw new ProblemError('not-found');
+    }
+    return structuredClone(article);
+  }
+
   // --- inner workings
+
+  private named(name: string): { id: string; displayName: string } {
+    const { id, displayName } = this.people.find((person) => person.displayName === name)!;
+    return { id, displayName };
+  }
 
   private record(id: string): SessionRecord {
     const record = this.records.find((candidate) => candidate.id === id);
@@ -204,4 +279,17 @@ export class DemoWorld {
       }
     });
   }
+}
+
+/** The sentences of a text, each a passage a finding can show. */
+function passagesOf(body: string): string[] {
+  return body
+    .split(/\n\s*\n|(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+}
+
+function holdsAll(passage: string, words: string[]): boolean {
+  const normalized = normalize(passage);
+  return words.every((word) => normalized.includes(word));
 }

@@ -1,4 +1,4 @@
-import { Me, Persona, Session } from '../api/generated';
+import { Article, ArticleFinding, Me, Persona, Session } from '../api/generated';
 
 /**
  * What the screens need from the backend. Two implementations exist: one calls the
@@ -22,4 +22,10 @@ export abstract class TrainingGateway {
   abstract takeOver(id: string): Promise<Session>;
   /** The signed-in person removes themselves as a leader. */
   abstract withdraw(id: string): Promise<Session>;
+}
+
+export abstract class WikiGateway {
+  /** Articles that hold the search text, best first. Without a text: all, by title. */
+  abstract find(search: string): Promise<ArticleFinding[]>;
+  abstract article(id: string): Promise<Article>;
 }

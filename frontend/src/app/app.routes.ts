@@ -28,6 +28,16 @@ export const routes: Routes = [
         title: 'Training · Shotokai Connect',
         loadComponent: () => import('./training/session-page').then((m) => m.SessionPage),
       },
+      {
+        path: 'wiki',
+        title: 'Wiki · Shotokai Connect',
+        loadComponent: () => import('./wiki/wiki-page').then((m) => m.WikiPage),
+      },
+      {
+        path: 'wiki/:id',
+        title: 'Artikel · Shotokai Connect',
+        loadComponent: () => import('./wiki/article-page').then((m) => m.ArticlePage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

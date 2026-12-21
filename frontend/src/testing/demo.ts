@@ -4,9 +4,13 @@ import { provideRouter } from '@angular/router';
 import demoData from '../../../demo/demo-data.json';
 import { routes } from '../app/app.routes';
 import { TODAY } from '../app/core/clock';
-import { IdentityGateway, TrainingGateway } from '../app/core/gateways';
+import { IdentityGateway, TrainingGateway, WikiGateway } from '../app/core/gateways';
 import { PersonaChoice } from '../app/core/persona-choice';
-import { DemoIdentityGateway, DemoTrainingGateway } from '../app/demo/demo-gateways';
+import {
+  DemoIdentityGateway,
+  DemoTrainingGateway,
+  DemoWikiGateway,
+} from '../app/demo/demo-gateways';
 import { DemoData, DemoWorld } from '../app/demo/demo-world';
 
 /** A Thursday with a training that Marco Frei leads. */
@@ -34,6 +38,7 @@ export function provideDemo(
     { provide: DemoWorld, useFactory: () => new DemoWorld(demoData as DemoData, today) },
     { provide: IdentityGateway, useClass: DemoIdentityGateway },
     { provide: TrainingGateway, useClass: DemoTrainingGateway },
+    { provide: WikiGateway, useClass: DemoWikiGateway },
     PersonaChoice,
   ];
 }

@@ -1,6 +1,6 @@
 """What the API sends and accepts. Field names are camelCase on the wire."""
 
-from datetime import date, time
+from datetime import date, datetime, time
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -8,6 +8,8 @@ from pydantic.alias_generators import to_camel
 
 from shotokai_connect.domain.people import PersonRef
 from shotokai_connect.domain.training import Plan, SessionStatus, SkippedDate, TrainingSession
+from shotokai_connect.domain.wiki import Article as DomainArticle
+from shotokai_connect.domain.wiki import ArticleStatus, Finding
 from shotokai_connect.utilities.security import Caller, Permission, Role
 
 
@@ -56,12 +58,14 @@ class Me(Persona):
         )
 
 
-class Leader(ApiModel):
+class PersonName(ApiModel):
+    """A person as others see them: who, and under which name."""
+
     id: UUID
     display_name: str
 
     @classmethod
-    def of(cls, person: PersonRef) -> Leader:
+    def of(cls, person: PersonRef) -> PersonName:
         return cls(id=person.id, display_name=person.display_name)
 
 
@@ -72,7 +76,7 @@ class Session(ApiModel):
     end_time: time
     location: str
     status: SessionStatus
-    leaders: list[Leader]
+    leaders: list[PersonName]
     cancellation_reason: str | None
 
     @classmethod
@@ -84,7 +88,7 @@ class Session(ApiModel):
             end_time=session.end_time,
             location=session.location,
             status=session.status,
-            leaders=[Leader.of(leader) for leader in session.leaders],
+            leaders=[PersonName.of(leader) for leader in session.leaders],
             cancellation_reason=session.cancellation_reason,
         )
 
@@ -122,4 +126,49 @@ class PlanSummary(ApiModel):
             already_planned=plan.already_planned,
             holidays=[Skipped.of(s) for s in plan.holidays],
             optional=[Skipped.of(s) for s in plan.optional],
+        )
+
+
+class ArticleFinding(ApiModel):
+    """An article in a list: enough to choose it, and the passage that was found."""
+
+    id: UUID
+    title: str
+    tags: list[str]
+    status: ArticleStatus
+    author: PersonName
+    passage: str
+
+    @classmethod
+    def of(cls, finding: Finding) -> ArticleFinding:
+        article = finding.article
+        return cls(
+            id=article.id,
+            title=article.title,
+            tags=list(article.tags),
+            status=article.status,
+            author=PersonName.of(article.author),
+            passage=finding.passage,
+        )
+
+
+class Article(ApiModel):
+    id: UUID
+    title: str
+    body: str = Field(description="Plain text. Blank lines separate paragraphs.")
+    tags: list[str]
+    status: ArticleStatus
+    author: PersonName
+    updated_at: datetime
+
+    @classmethod
+    def of(cls, article: DomainArticle) -> Article:
+        return cls(
+            id=article.id,
+            title=article.title,
+            body=article.body,
+            tags=list(article.tags),
+            status=article.status,
+            author=PersonName.of(article.author),
+            updated_at=article.updated_at,
         )

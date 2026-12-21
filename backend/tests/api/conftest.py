@@ -12,11 +12,18 @@ from shotokai_connect import wiring
 from shotokai_connect.api.auth import PERSONA_HEADER
 from shotokai_connect.app import create_app
 from shotokai_connect.domain.training import PlanningRules, Slot, TrainingSession
+from shotokai_connect.managers.knowledge import KnowledgeManager
 from shotokai_connect.managers.membership import MembershipManager
 from shotokai_connect.managers.training import TrainingManager
 from shotokai_connect.settings import Settings
 from shotokai_connect.utilities.security import Caller, Role
-from tests.fakes.stores import InMemoryPeople, InMemoryTrainingAccess, RecordingAuditLog
+from tests.fakes.stores import (
+    InMemoryArticleAccess,
+    InMemoryPeople,
+    InMemorySearchAccess,
+    InMemoryTrainingAccess,
+    RecordingAuditLog,
+)
 
 RULES = PlanningRules(
     slots=tuple(Slot(day, time(19, 0), time(20, 30), "Turnhalle A") for day in (0, 1, 3))
@@ -29,6 +36,7 @@ class Api:
 
     client: TestClient
     training: InMemoryTrainingAccess
+    knowledge: KnowledgeManager
     audit: RecordingAuditLog
     member: Caller
     leader: Caller
@@ -57,13 +65,16 @@ def make_api() -> ApiFactory:
         people = InMemoryPeople()
         training = InMemoryTrainingAccess(people, RULES)
         audit = RecordingAuditLog()
+        knowledge = KnowledgeManager(InMemoryArticleAccess(people), InMemorySearchAccess(), audit)
         app = create_app(Settings(demo_sign_in=demo_sign_in))
         app.dependency_overrides[wiring.identities] = lambda: people
         app.dependency_overrides[wiring.membership_manager] = lambda: MembershipManager(people)
         app.dependency_overrides[wiring.training_manager] = lambda: TrainingManager(training, audit)
+        app.dependency_overrides[wiring.knowledge_manager] = lambda: knowledge
         return Api(
             client=TestClient(app),
             training=training,
+            knowledge=knowledge,
             audit=audit,
             member=people.add("Anna Keller", Role.MEMBER),
             leader=people.add("Marco Frei", Role.MEMBER, Role.TRAINING_LEADER),

@@ -5,7 +5,7 @@ from importlib.metadata import version
 from fastapi import APIRouter, FastAPI
 from fastapi.routing import APIRoute
 
-from shotokai_connect.api import errors, health, identity, training
+from shotokai_connect.api import errors, health, identity, training, wiki
 from shotokai_connect.settings import Settings, get_settings
 from shotokai_connect.utilities.database import Database
 
@@ -27,7 +27,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     errors.install(app)
 
     api = APIRouter(prefix="/api")
-    for part in (health, identity, training):
+    for part in (health, identity, training, wiki):
         api.include_router(part.router)
     app.include_router(api)
     return app

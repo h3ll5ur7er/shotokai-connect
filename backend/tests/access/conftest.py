@@ -11,12 +11,19 @@ from uuid import uuid4
 import pytest
 from sqlalchemy.orm import Session
 
-from shotokai_connect.access.ports import TrainingAccess
+from shotokai_connect.access.articles import SqlArticleAccess
+from shotokai_connect.access.ports import ArticleAccess, SearchAccess, TrainingAccess
+from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
 from shotokai_connect.schema import PersonRow, RoleAssignmentRow
 from shotokai_connect.utilities.security import Caller, Identities, Role
 from shotokai_connect.utilities.sql import SqlIdentities
-from tests.fakes.stores import InMemoryPeople, InMemoryTrainingAccess
+from tests.fakes.stores import (
+    InMemoryArticleAccess,
+    InMemoryPeople,
+    InMemorySearchAccess,
+    InMemoryTrainingAccess,
+)
 
 
 class PeopleFactory(Protocol):
@@ -41,12 +48,26 @@ class Storage:
     people: PeopleFactory
     identities: Identities
     training: TrainingAccess
+    articles: ArticleAccess
+    search: SearchAccess
 
 
 @pytest.fixture(params=["memory", pytest.param("postgres", marks=pytest.mark.integration)])
 def storage(request: pytest.FixtureRequest) -> Storage:
     if request.param == "memory":
         people = InMemoryPeople()
-        return Storage(people, people, InMemoryTrainingAccess(people))
+        return Storage(
+            people,
+            people,
+            InMemoryTrainingAccess(people),
+            InMemoryArticleAccess(people),
+            InMemorySearchAccess(),
+        )
     session: Session = request.getfixturevalue("db")
-    return Storage(SqlPeople(session), SqlIdentities(session), SqlTrainingAccess(session))
+    return Storage(
+        SqlPeople(session),
+        SqlIdentities(session),
+        SqlTrainingAccess(session),
+        SqlArticleAccess(session),
+        SqlSearchAccess(session),
+    )

@@ -71,11 +71,19 @@ def test_managers_do_not_import_each_other(manager: Path) -> None:
     assert others == []
 
 
-def test_engines_are_pure_they_import_nothing_that_stores_or_sends() -> None:
-    for engine in (SOURCE / "engines").glob("*.py"):
-        imported = {
-            node.module.split(".")[0]
-            for node in ast.walk(ast.parse(engine.read_text(encoding="utf-8")))
-            if isinstance(node, ast.ImportFrom) and node.module
-        }
-        assert imported <= {PACKAGE, "collections", "datetime", "dataclasses", "re", "math"}
+# Standard library modules that compute and neither store nor send.
+PURE = {"collections", "dataclasses", "datetime", "itertools", "math", "re", "unicodedata", "zlib"}
+
+
+@pytest.mark.parametrize(
+    "engine", sorted((SOURCE / "engines").glob("[!_]*.py")), ids=lambda p: p.stem
+)
+def test_engines_are_pure_they_import_nothing_that_stores_or_sends(engine: Path) -> None:
+    imported: set[str] = set()
+    for node in ast.walk(ast.parse(engine.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.ImportFrom) and node.module:
+            imported.add(node.module.split(".")[0])
+        elif isinstance(node, ast.Import):
+            imported.update(alias.name.split(".")[0] for alias in node.names)
+
+    assert imported <= PURE | {PACKAGE}

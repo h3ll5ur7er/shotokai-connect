@@ -1,0 +1,38 @@
+.back {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.text {
+  max-width: 38rem;
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.tags li {
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--sks-band);
+  font-size: 0.85rem;
+}
