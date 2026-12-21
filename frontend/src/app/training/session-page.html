@@ -3,38 +3,123 @@
 <p class="notice failure" role="alert">{{ failure() || loadFailure() }}</p>
 
 @if (session(); as session) {
-  <section class="card summary">
-    <h1>Training Erwachsene</h1>
-    <p>{{ fullDay(session.day) }}</p>
-    <p>{{ timeRange(session.startTime, session.endTime) }} · {{ session.location }}</p>
-    <app-status-badge [status]="session.status" />
-    @if (session.cancellationReason) {
-      <p class="muted">Grund: {{ session.cancellationReason }}</p>
-    }
-  </section>
-
-  <h2>Leitung</h2>
-  <section class="card">
-    @if (session.leaders.length > 0) {
-      <ul class="leaders">
-        @for (leader of session.leaders; track leader.id) {
-          <li>{{ leader.displayName }}</li>
+  <div class="columns">
+    <div>
+      <section class="card summary">
+        <h1>Training Erwachsene</h1>
+        <p>{{ fullDay(session.day) }}</p>
+        <p>{{ timeRange(session.startTime, session.endTime) }} · {{ session.location }}</p>
+        <app-status-badge [status]="session.status" />
+        @if (session.cancellationReason) {
+          <p class="muted">Grund: {{ session.cancellationReason }}</p>
         }
-      </ul>
-    } @else {
-      <p class="muted">Noch keine Leitung eingetragen.</p>
-    }
+      </section>
 
-    @if (canStaff()) {
-      @if (leading()) {
-        <button type="button" class="button" [disabled]="busy()" (click)="withdraw()">
-          Ich trage mich aus
-        </button>
-      } @else {
-        <button type="button" class="button primary" [disabled]="busy()" (click)="takeOver()">
-          Ich übernehme
-        </button>
+      <h2 id="notiz">Notiz</h2>
+      <section class="card note" aria-labelledby="notiz">
+        @if (canWriteNote()) {
+          <label for="notiz-text" class="muted">
+            Vor dem Training: der Schwerpunkt. Danach: was wir gemacht haben.
+          </label>
+          <textarea
+            #noteField
+            id="notiz-text"
+            class="field"
+            rows="4"
+            maxlength="2000"
+            [value]="session.note"
+          ></textarea>
+          <div class="actions">
+            <button
+              type="button"
+              class="button"
+              [disabled]="busy()"
+              (click)="saveNote(noteField.value)"
+            >
+              Notiz speichern
+            </button>
+            <span class="saved" aria-live="polite">{{ noteSaved() ? 'Gespeichert.' : '' }}</span>
+          </div>
+        } @else if (session.note) {
+          <p class="note-text">{{ session.note }}</p>
+        } @else {
+          <p class="muted">Keine Notiz.</p>
+        }
+      </section>
+    </div>
+
+    <div>
+      <h2 id="leitung" class="first">Leitung</h2>
+      <section class="card" aria-labelledby="leitung">
+        @if (session.leaders.length > 0) {
+          <ul class="leaders">
+            @for (leader of session.leaders; track leader.id) {
+              <li>{{ leader.displayName }}</li>
+            }
+          </ul>
+        } @else {
+          <p class="muted">Noch keine Leitung eingetragen.</p>
+        }
+
+        @if (canStaff()) {
+          @if (leading()) {
+            <button type="button" class="button wide" [disabled]="busy()" (click)="withdraw()">
+              Ich trage mich aus
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="button primary wide"
+              [disabled]="busy()"
+              (click)="takeOver()"
+            >
+              Ich übernehme
+            </button>
+          }
+        }
+      </section>
+
+      @if (session.status !== 'cancelled') {
+        <h2 id="anwesenheit">Anwesenheit</h2>
+        <section class="card attendance" aria-labelledby="anwesenheit">
+          @if (attendance(); as attendance) {
+            @if (attendance.recorded) {
+              <p class="count">
+                <strong>{{ attendance.members.length + attendance.guests.length }}</strong>
+                haben teilgenommen
+              </p>
+              <dl>
+                <dt>Geleitet von</dt>
+                <dd>{{ names(attendance.ledBy) || 'niemand eingetragen' }}</dd>
+                <dt>Mitglieder</dt>
+                <dd>{{ names(attendance.members) || 'keine' }}</dd>
+                @if (attendance.guests.length > 0) {
+                  <dt>Gäste</dt>
+                  <dd>
+                    @for (guest of attendance.guests; track guest.id; let last = $last) {
+                      {{ guest.name }}{{ last ? '' : ', ' }}
+                    }
+                  </dd>
+                }
+              </dl>
+              <p class="muted recorded">
+                Erfasst von {{ attendance.recordedBy?.displayName }}, {{ recordedOn() }}
+              </p>
+            } @else {
+              <p class="muted">Noch nicht erfasst.</p>
+            }
+            @if (canRecord()) {
+              <a
+                class="button wide"
+                [class.primary]="!attendance.recorded"
+                [routerLink]="['/kalender', session.id, 'anwesenheit']"
+              >
+                {{ attendance.recorded ? 'Anwesenheit korrigieren' : 'Anwesenheit erfassen' }}
+              </a>
+            }
+          }
+        </section>
       }
-    }
-  </section>
+    </div>
+  </div>
 }

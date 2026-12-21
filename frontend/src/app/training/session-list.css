@@ -1,3 +1,8 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
 ul {
   list-style: none;
   margin: 0;
@@ -56,8 +61,16 @@ a:hover strong {
 }
 
 .where,
-.who {
+.who,
+.note {
   font-size: 0.92rem;
+}
+
+.note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-style: italic;
 }
 
 li.cancelled .where {
@@ -72,11 +85,19 @@ li.cancelled .where {
   gap: 0.4rem;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+/* With room, a row reads like a table line: when, where, who, what. */
+@container (min-width: 50rem) {
+  a {
+    grid-template-columns: 10.5rem 13rem minmax(15rem, 1fr) minmax(0, 1.3fr);
+    align-items: baseline;
+    gap: 1.25rem;
+  }
+
+  .state {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    min-width: 15rem;
+  }
 }

@@ -4,30 +4,45 @@
 <p class="notice failure" role="alert">{{ failure() || loadFailure() }}</p>
 
 @if (canLead()) {
-  @if (next(); as next) {
-    <section class="card next">
-      <p class="label">
-        {{ next.day === today ? 'Heute · du leitest' : 'Dein nächstes Training' }}
-      </p>
-      <h2>Training Erwachsene</h2>
-      <p>{{ fullDay(next.day) }}</p>
-      <p class="muted">{{ timeRange(next.startTime, next.endTime) }} · {{ next.location }}</p>
-      <a class="button primary" [routerLink]="['/kalender', next.id]">Zum Training</a>
-    </section>
-  }
+  <div class="columns">
+    <div>
+      @if (next(); as next) {
+        <section class="card next">
+          <p class="label">
+            {{ next.day === today ? 'Heute · du leitest' : 'Dein nächstes Training' }}
+          </p>
+          <h2>Training Erwachsene</h2>
+          <p>{{ fullDay(next.day) }}</p>
+          <p class="muted">{{ timeRange(next.startTime, next.endTime) }} · {{ next.location }}</p>
+          @if (next.note) {
+            <p class="note">{{ next.note }}</p>
+          }
+          @if (next.day === today && canRecord()) {
+            <a class="button primary" [routerLink]="['/kalender', next.id, 'anwesenheit']">
+              Anwesenheit erfassen
+            </a>
+          } @else {
+            <a class="button primary" [routerLink]="['/kalender', next.id]">Zum Training</a>
+          }
+        </section>
+      }
 
-  @if (laterMine().length > 0) {
-    <h2>Meine nächsten Trainings</h2>
-    <app-session-list [sessions]="laterMine()" [today]="today" />
-  }
+      @if (laterMine().length > 0) {
+        <h2>Meine nächsten Trainings</h2>
+        <app-session-list [sessions]="laterMine()" [today]="today" />
+      }
+    </div>
 
-  <h2>Noch ohne Leitung</h2>
-  <app-session-list
-    [sessions]="open()"
-    [today]="today"
-    [canLead]="true"
-    (takeOver)="takeOver($event)"
-  />
+    <div>
+      <h2 class="first">Noch ohne Leitung</h2>
+      <app-session-list
+        [sessions]="open()"
+        [today]="today"
+        [canLead]="true"
+        (takeOver)="takeOver($event)"
+      />
+    </div>
+  </div>
 } @else {
   <h2>Nächste Trainings</h2>
   <app-session-list [sessions]="coming()" [today]="today" />

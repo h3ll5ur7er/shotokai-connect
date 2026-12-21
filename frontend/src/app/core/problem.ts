@@ -14,6 +14,7 @@ const MESSAGES: Record<string, string> = {
   invalid: 'Die Eingabe ist ungültig.',
   'session-cancelled': 'Dieses Training ist abgesagt.',
   'session-held': 'Dieses Training hat bereits stattgefunden.',
+  'session-not-started': 'Die Anwesenheit lässt sich erst am Trainingstag erfassen.',
 };
 
 const UNEXPECTED = 'Das hat nicht geklappt. Bitte versuche es später noch einmal.';

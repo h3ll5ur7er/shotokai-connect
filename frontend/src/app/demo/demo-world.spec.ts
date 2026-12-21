@@ -148,7 +148,9 @@ describe('DemoWorld', () => {
         'Kumite: Distanz finden',
         'Mae-Geri: Hüfte und Standbein',
       ]);
-      expect(all[3].passage).toBe('Der Mae-Geri ist ein gerader Fusstritt nach vorne.');
+      expect(all[3].passage).toMatch(
+        /^Der Mae-Geri ist ein gerader Fusstritt nach vorne\. In diesem/,
+      );
       expect(all[3].author.displayName).toBe('Anna Keller');
     });
 
@@ -194,6 +196,153 @@ describe('DemoWorld', () => {
 
       expect(world.article(first.id).body).toContain('Distanz ist im Kumite das Erste');
       expect(() => world.article('missing')).toThrow(new ProblemError('not-found'));
+    });
+  });
+
+  describe('attendance', () => {
+    const today = () => world.sessions(TODAY, TODAY)[0];
+    const firstPast = () => world.sessions('2027-01-01', '2027-01-13')[0];
+    const names = (people: { displayName: string }[]) => people.map((p) => p.displayName);
+
+    it('is recorded for every session before today, without counting who led', () => {
+      const session = firstPast();
+      const attendance = world.attendance(session.id);
+
+      expect(names(attendance.ledBy)).toEqual(['Eva Steiner']);
+      expect(names(attendance.members)).toEqual(DATA.sessions.pastAttendance[0]);
+      expect(attendance.recorded).toBe(true);
+      expect(attendance.recordedBy?.displayName).toBe('Eva Steiner');
+      expect(session.present).toBe(6);
+    });
+
+    it('shows the planned leaders until a session is recorded', () => {
+      const attendance = world.attendance(today().id);
+
+      expect(names(attendance.ledBy)).toEqual(['Marco Frei']);
+      expect([attendance.recorded, attendance.members, today().present]).toEqual([false, [], null]);
+    });
+
+    it('hands a leader the sheet: everyone by name, and who can lead', () => {
+      const sheet = world.sheet(today().id, idOf('Marco Frei'));
+
+      expect(sheet.roster).toHaveLength(DATA.people.length);
+      expect(sheet.roster.find((e) => e.displayName === 'Tim Baumann')?.canLead).toBe(true);
+      expect(sheet.roster.find((e) => e.displayName === 'Anna Keller')?.canLead).toBe(false);
+      expect(() => world.sheet(today().id, idOf('Anna Keller'))).toThrow(
+        new ProblemError('forbidden'),
+      );
+    });
+
+    it('records three members and a guest, and the session is held', () => {
+      const session = today();
+
+      const attendance = world.recordAttendance(
+        session.id,
+        [
+          { kind: 'add-member', personId: idOf('Anna Keller') },
+          { kind: 'add-member', personId: idOf('David Wyss') },
+          { kind: 'add-member', personId: idOf('Mia Suter') },
+          { kind: 'add-guest', entryId: 'g1', guestName: ' Noah ' },
+        ],
+        idOf('Marco Frei'),
+      );
+
+      expect(names(attendance.members)).toEqual(['Anna Keller', 'David Wyss', 'Mia Suter']);
+      expect(attendance.guests).toEqual([{ id: 'g1', name: 'Noah' }]);
+      expect(names(attendance.ledBy)).toEqual(['Marco Frei']);
+      expect(world.session(session.id)).toMatchObject({ status: 'held', present: 4 });
+    });
+
+    it('changes nothing when the same commands arrive again', () => {
+      const commands = [
+        { kind: 'add-member' as const, personId: idOf('Anna Keller') },
+        { kind: 'add-guest' as const, entryId: 'g1', guestName: 'Noah' },
+      ];
+
+      world.recordAttendance(today().id, commands, idOf('Marco Frei'));
+      const again = world.recordAttendance(today().id, commands, idOf('Tim Baumann'));
+
+      expect([again.members.length, again.guests.length]).toEqual([1, 1]);
+      expect(again.recordedBy?.displayName).toBe('Tim Baumann');
+    });
+
+    it('keeps whoever led off the participants', () => {
+      const attendance = world.recordAttendance(
+        today().id,
+        [
+          { kind: 'add-member', personId: idOf('Tim Baumann') },
+          { kind: 'add-leader', personId: idOf('Tim Baumann') },
+          { kind: 'add-member', personId: idOf('Marco Frei') },
+        ],
+        idOf('Marco Frei'),
+      );
+
+      expect(names(attendance.ledBy)).toEqual(['Marco Frei', 'Tim Baumann']);
+      expect(attendance.members).toEqual([]);
+    });
+
+    it('refuses what the backend refuses, with the same codes', () => {
+      const marco = idOf('Marco Frei');
+      const upcoming = world.sessions(TODAY, '2027-12-31');
+      const record = (id: string, command: object, as = marco) =>
+        world.recordAttendance(id, [command as never], as);
+
+      expect(() => record(upcoming[1].id, {})).toThrow(new ProblemError('session-not-started'));
+      expect(() => record(upcoming[5].id, {})).toThrow(new ProblemError('session-cancelled'));
+      expect(() => record(upcoming[0].id, {}, idOf('Anna Keller'))).toThrow(
+        new ProblemError('forbidden'),
+      );
+      expect(() => record(upcoming[0].id, { kind: 'add-member', personId: 'nobody' })).toThrow(
+        new ProblemError('invalid'),
+      );
+      expect(() =>
+        record(upcoming[0].id, { kind: 'add-guest', entryId: 'g', guestName: ' ' }),
+      ).toThrow(new ProblemError('invalid'));
+      expect(world.attendance(upcoming[0].id).recorded).toBe(false);
+    });
+  });
+
+  describe('training notes', () => {
+    it('come with the seeded sessions: what was done, and what is planned', () => {
+      const past = world.sessions('2027-01-01', '2027-01-13');
+
+      expect(past[0].note).toMatch(/^Kihon: Mae-Geri und Gyaku-Zuki/);
+      expect(world.sessions(TODAY, TODAY)[0].note).toMatch(/^Schwerpunkt: Mae-Geri/);
+    });
+
+    it('lets a leader write and take away a note, and nobody else', () => {
+      const session = world.sessions(TODAY, '2027-12-31')[1];
+
+      expect(world.setNote(session.id, '  Kumite am Partner ', idOf('Sara Vogel')).note).toBe(
+        'Kumite am Partner',
+      );
+      expect(world.setNote(session.id, ' ', idOf('Sara Vogel')).note).toBe('');
+      expect(() => world.setNote(session.id, 'x', idOf('Anna Keller'))).toThrow(
+        new ProblemError('forbidden'),
+      );
+      expect(() => world.setNote(session.id, 'x'.repeat(2001), idOf('Sara Vogel'))).toThrow(
+        new ProblemError('invalid'),
+      );
+    });
+
+    it('answer when something was last done: latest first, in any spelling', () => {
+      const found = world.findNotes('heian shodan');
+      const days = found.map((finding) => finding.session.day);
+
+      expect(found.length).toBeGreaterThan(1);
+      expect(days).toEqual([...days].sort().reverse());
+      expect(found.every((finding) => finding.passage.includes('Heian Shodan'))).toBe(true);
+      expect(world.findNotes('HEIAN-SHODAN').map((f) => f.session.id)).toEqual(
+        found.map((f) => f.session.id),
+      );
+    });
+
+    it('list the latest notes when nothing is searched, and nothing for what was never done', () => {
+      const latest = world.findNotes('');
+
+      expect(latest[0].session.day >= latest.at(-1)!.session.day).toBe(true);
+      expect(latest.length).toBeGreaterThan(2);
+      expect(world.findNotes('Zebra')).toEqual([]);
     });
   });
 });

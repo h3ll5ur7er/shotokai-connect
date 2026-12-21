@@ -13,7 +13,7 @@ Done when every change to a leader assignment or an attendance entry can be look
 
 - [ ] Audit table: who, when, object, action, old and new value
 - [x] Written in the same transaction as the change
-- [ ] Hooked into leader assignment ([[SKS-22]]), session changes ([[SKS-23]]) and attendance ([[SKS-24]])
+- [x] Hooked into leader assignment ([[SKS-22]]), session changes ([[SKS-23]]) and attendance ([[SKS-24]])
 - [ ] History view on the session detail, for authorized roles
 - [ ] History entries cannot be edited through the API
 - [ ] Retention as defined in [[SKS-11]]
@@ -31,3 +31,5 @@ Countermeasures from the threat analysis ([[Threat register]]):
 - [ ] TH-35: Reading the audit needs its own permission. Retention follows the rules of the club.
 
 Progress, 21 December 2026: an audit table exists and leader changes, generated plans and written articles are recorded in the unit of work of the change. Entries hold who, when, action, subject and a detail, not yet old and new value. No history view and no separate database rights yet.
+
+21 December 2026: attendance commands and note changes are recorded too, one entry per command.

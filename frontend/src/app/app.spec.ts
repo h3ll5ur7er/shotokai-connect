@@ -30,8 +30,22 @@ describe('App', () => {
   it('shows navigation and name once signed in', async () => {
     const [, page] = await show('Eva Steiner');
 
-    expect([...page.querySelectorAll('nav a')].map(textOf)).toEqual(['Start', 'Kalender', 'Wiki']);
+    expect([...page.querySelectorAll('nav a')].map(textOf)).toEqual([
+      'Start',
+      'Kalender',
+      'Notizen',
+      'Wiki',
+    ]);
     expect(textOf(page.querySelector('.who .name'))).toBe('Eva Steiner');
+  });
+
+  it('marks itself as signed in, which is what the desktop layout hangs on', async () => {
+    const [, signedOut] = await show();
+    expect(signedOut.classList).not.toContain('signed-in');
+
+    TestBed.resetTestingModule();
+    const [, signedIn] = await show('Eva Steiner');
+    expect(signedIn.classList).toContain('signed-in');
   });
 
   it('forgets the person on "Wechseln"', async () => {

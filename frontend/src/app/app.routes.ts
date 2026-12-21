@@ -29,6 +29,16 @@ export const routes: Routes = [
         loadComponent: () => import('./training/session-page').then((m) => m.SessionPage),
       },
       {
+        path: 'kalender/:id/anwesenheit',
+        title: 'Anwesenheit · Shotokai Connect',
+        loadComponent: () => import('./attendance/attendance-page').then((m) => m.AttendancePage),
+      },
+      {
+        path: 'notizen',
+        title: 'Trainingsnotizen · Shotokai Connect',
+        loadComponent: () => import('./notes/notes-page').then((m) => m.NotesPage),
+      },
+      {
         path: 'wiki',
         title: 'Wiki · Shotokai Connect',
         loadComponent: () => import('./wiki/wiki-page').then((m) => m.WikiPage),

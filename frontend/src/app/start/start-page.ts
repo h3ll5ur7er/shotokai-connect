@@ -45,6 +45,7 @@ export class StartPage {
   protected readonly failure = signal('');
 
   protected readonly canLead = computed(() => this.user.may('session.lead'));
+  protected readonly canRecord = computed(() => this.user.may('attendance.record'));
   private readonly mine = computed(() =>
     this.sessions().filter((s) => s.status !== 'cancelled' && ledBy(s, this.user.me()?.id)),
   );

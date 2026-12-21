@@ -2,8 +2,13 @@ import { Provider, inject } from '@angular/core';
 
 import demoData from '../../../../demo/demo-data.json';
 import { TODAY } from '../core/clock';
-import { IdentityGateway, TrainingGateway, WikiGateway } from '../core/gateways';
-import { DemoIdentityGateway, DemoTrainingGateway, DemoWikiGateway } from './demo-gateways';
+import { AttendanceGateway, IdentityGateway, TrainingGateway, WikiGateway } from '../core/gateways';
+import {
+  DemoAttendanceGateway,
+  DemoIdentityGateway,
+  DemoTrainingGateway,
+  DemoWikiGateway,
+} from './demo-gateways';
 import { DemoData, DemoWorld } from './demo-world';
 
 /**
@@ -14,6 +19,7 @@ export const gatewayProviders: Provider[] = [
   { provide: DemoWorld, useFactory: () => new DemoWorld(demoData as DemoData, inject(TODAY)()) },
   { provide: IdentityGateway, useClass: DemoIdentityGateway },
   { provide: TrainingGateway, useClass: DemoTrainingGateway },
+  { provide: AttendanceGateway, useClass: DemoAttendanceGateway },
   { provide: WikiGateway, useClass: DemoWikiGateway },
 ];
 

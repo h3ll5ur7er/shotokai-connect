@@ -57,6 +57,8 @@ The specification lists decisions that must be made before the effort can be est
 
 | Topic | To decide | Task |
 | --- | --- | --- |
+| Training notes | Who may write the note of a session: every leader and assistant (assumed), or only who leads it? One text for plan and review (assumed), or two? | [[SKS-3]] |
+| Recording attendance | Assumed in the skeleton: every leader and assistant may record any session, from the day of the training on; recording is what makes a session held. | [[SKS-2]], [[SKS-3]] |
 | Skeleton | When the club's answers are in: build on the skeleton, or start again? | [[SKS-63]] |
 | Meaning in search | Should the wiki search understand meaning (a language model), or is spelling enough? | [[SKS-57]] |
 

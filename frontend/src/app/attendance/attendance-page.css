@@ -1,0 +1,116 @@
+.back {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.notice {
+  margin-top: 1rem;
+}
+
+.roster {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.4rem;
+}
+
+.roster label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--sks-line);
+  border-radius: 8px;
+  background: var(--sks-surface);
+  cursor: pointer;
+}
+
+.roster label:has(input:checked) {
+  border-color: var(--sks-ink);
+  font-weight: 500;
+}
+
+.roster label.leads {
+  background: var(--sks-band);
+  cursor: default;
+}
+
+.roster input {
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--sks-red);
+}
+
+.roster .muted {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+
+.none {
+  padding: 0.75rem 0;
+}
+
+.guests {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 32rem;
+}
+
+.guests li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+  border: 1px solid var(--sks-line);
+  border-radius: 8px;
+  background: var(--sks-surface);
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 32rem;
+}
+
+/* The save bar stays in reach while the list scrolls. */
+.save {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin: 1.5rem -1rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--sks-surface);
+  border-top: 1px solid var(--sks-line);
+}
+
+.save .notice,
+.save .kept {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.save .kept {
+  font-size: 0.9rem;
+}
+
+.summary {
+  font-weight: 500;
+}
+
+@media (max-width: 40rem) {
+  .save {
+    bottom: 3.4rem;
+  }
+}

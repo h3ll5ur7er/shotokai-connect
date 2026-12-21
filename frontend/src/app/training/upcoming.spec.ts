@@ -11,6 +11,8 @@ function session(day: string, ...leaders: string[]): Session {
     status: leaders.length ? 'staffed' : 'open',
     leaders: leaders.map((id) => ({ id, displayName: id })),
     cancellationReason: null,
+    note: '',
+    present: null,
   };
 }
 

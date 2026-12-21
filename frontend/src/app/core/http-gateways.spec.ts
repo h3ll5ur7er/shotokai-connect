@@ -2,8 +2,13 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
-import { IdentityGateway, TrainingGateway, WikiGateway } from './gateways';
-import { HttpIdentityGateway, HttpTrainingGateway, HttpWikiGateway } from './http-gateways';
+import { AttendanceGateway, IdentityGateway, TrainingGateway, WikiGateway } from './gateways';
+import {
+  HttpAttendanceGateway,
+  HttpIdentityGateway,
+  HttpTrainingGateway,
+  HttpWikiGateway,
+} from './http-gateways';
 import { PersonaChoice } from './persona-choice';
 import { PERSONA_HEADER, personaInterceptor } from './persona.interceptor';
 
@@ -19,6 +24,7 @@ describe('the gateways on the API', () => {
         { provide: IdentityGateway, useClass: HttpIdentityGateway },
         { provide: TrainingGateway, useClass: HttpTrainingGateway },
         { provide: WikiGateway, useClass: HttpWikiGateway },
+        { provide: AttendanceGateway, useClass: HttpAttendanceGateway },
       ],
     });
     http = TestBed.inject(HttpTestingController);
@@ -71,6 +77,31 @@ describe('the gateways on the API', () => {
 
     expect(http.expectOne('/api/wiki/articles?q=Mae%20Geri').request.method).toBe('GET');
     expect(http.expectOne('/api/wiki/articles/a1').request.method).toBe('GET');
+  });
+
+  it('sends attendance as commands in one request', () => {
+    const attendance = TestBed.inject(AttendanceGateway);
+
+    void attendance.sheet('s1');
+    void attendance.attendance('s1');
+    void attendance.record('s1', [{ kind: 'add-member', personId: 'p1' }]);
+
+    expect(http.expectOne('/api/training/sessions/s1/attendance/sheet').request.method).toBe('GET');
+    expect(http.expectOne('/api/training/sessions/s1/attendance').request.method).toBe('GET');
+    const recording = http.expectOne('/api/training/sessions/s1/attendance/commands').request;
+    expect(recording.method).toBe('POST');
+    expect(recording.body).toEqual({ commands: [{ kind: 'add-member', personId: 'p1' }] });
+  });
+
+  it('writes a note with PUT and searches notes with the text as q', () => {
+    const training = TestBed.inject(TrainingGateway);
+
+    void training.setNote('s1', 'Mae-Geri');
+    void training.findNotes('heian shodan');
+
+    const note = http.expectOne('/api/training/sessions/s1/note').request;
+    expect([note.method, note.body]).toEqual(['PUT', { text: 'Mae-Geri' }]);
+    expect(http.expectOne('/api/training/notes?q=heian%20shodan').request.method).toBe('GET');
   });
 
   it('hands failures on with their code', async () => {

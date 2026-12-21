@@ -24,10 +24,13 @@ export class SessionList {
   protected readonly shortDay = shortDay;
   protected readonly timeRange = timeRange;
 
-  protected leadersOf(session: Session): string {
+  /** Who leads, or why not; and for a held session how many took part. */
+  protected whoOf(session: Session): string {
     if (session.status === 'cancelled') {
       return session.cancellationReason ?? '';
     }
-    return session.leaders.map((leader) => leader.displayName).join(', ') || 'Noch keine Leitung';
+    const leaders = session.leaders.map((leader) => leader.displayName).join(', ');
+    const present = session.present === null ? '' : `${session.present} anwesend`;
+    return [leaders, present].filter(Boolean).join(' · ') || 'Noch keine Leitung';
   }
 }

@@ -1,4 +1,14 @@
-import { Article, ArticleFinding, Me, Persona, Session } from '../api/generated';
+import {
+  Article,
+  ArticleFinding,
+  Attendance,
+  AttendanceCommand,
+  Me,
+  NoteFinding,
+  Persona,
+  RecordingSheet,
+  Session,
+} from '../api/generated';
 
 /**
  * What the screens need from the backend. Two implementations exist: one calls the
@@ -22,6 +32,19 @@ export abstract class TrainingGateway {
   abstract takeOver(id: string): Promise<Session>;
   /** The signed-in person removes themselves as a leader. */
   abstract withdraw(id: string): Promise<Session>;
+  /** Says what a session is about. An empty text takes the note away. */
+  abstract setNote(id: string, text: string): Promise<Session>;
+  /** Sessions whose note holds the search text, latest first. Without a text: the latest notes. */
+  abstract findNotes(search: string): Promise<NoteFinding[]>;
+}
+
+export abstract class AttendanceGateway {
+  /** Who led and who took part. */
+  abstract attendance(sessionId: string): Promise<Attendance>;
+  /** What is needed to record: the session, the roster, and the list so far. */
+  abstract sheet(sessionId: string): Promise<RecordingSheet>;
+  /** Applies changes to the list. Safe to send again. */
+  abstract record(sessionId: string, commands: AttendanceCommand[]): Promise<Attendance>;
 }
 
 export abstract class WikiGateway {

@@ -1,7 +1,17 @@
 import { Injectable, inject } from '@angular/core';
 
-import { Article, ArticleFinding, Me, Persona, Session } from '../api/generated';
-import { IdentityGateway, TrainingGateway, WikiGateway } from '../core/gateways';
+import {
+  Article,
+  ArticleFinding,
+  Attendance,
+  AttendanceCommand,
+  Me,
+  NoteFinding,
+  Persona,
+  RecordingSheet,
+  Session,
+} from '../api/generated';
+import { AttendanceGateway, IdentityGateway, TrainingGateway, WikiGateway } from '../core/gateways';
 import { PersonaChoice } from '../core/persona-choice';
 import { DemoWorld } from './demo-world';
 
@@ -44,6 +54,31 @@ export class DemoTrainingGateway extends TrainingGateway {
 
   withdraw(id: string): Promise<Session> {
     return answer(() => this.world.withdraw(id, this.choice.id()));
+  }
+  setNote(id: string, text: string): Promise<Session> {
+    return answer(() => this.world.setNote(id, text, this.choice.id()));
+  }
+
+  findNotes(search: string): Promise<NoteFinding[]> {
+    return answer(() => this.world.findNotes(search));
+  }
+}
+
+@Injectable()
+export class DemoAttendanceGateway extends AttendanceGateway {
+  private readonly world = inject(DemoWorld);
+  private readonly choice = inject(PersonaChoice);
+
+  attendance(sessionId: string): Promise<Attendance> {
+    return answer(() => this.world.attendance(sessionId));
+  }
+
+  sheet(sessionId: string): Promise<RecordingSheet> {
+    return answer(() => this.world.sheet(sessionId, this.choice.id()));
+  }
+
+  record(sessionId: string, commands: AttendanceCommand[]): Promise<Attendance> {
+    return answer(() => this.world.recordAttendance(sessionId, commands, this.choice.id()));
   }
 }
 

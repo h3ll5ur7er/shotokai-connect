@@ -21,7 +21,67 @@
   font-weight: 500;
 }
 
-.card .button {
+.wide {
   margin-top: 1rem;
   width: 100%;
+}
+
+.note {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.note label {
+  font-size: 0.9rem;
+}
+
+.note textarea {
+  resize: vertical;
+}
+
+.note-text {
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.saved {
+  color: var(--sks-held);
+  font-weight: 500;
+}
+
+.count strong {
+  font: 1.6rem var(--sks-heading);
+  margin-right: 0.25rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0.75rem 0;
+}
+
+dt {
+  color: var(--sks-muted);
+  font-size: 0.9rem;
+}
+
+dd {
+  margin: 0;
+}
+
+.recorded {
+  font-size: 0.85rem;
+}
+
+/* Side by side, the second column starts level with the first card. */
+@media (min-width: 64rem) {
+  h2.first {
+    margin-top: 0;
+  }
 }

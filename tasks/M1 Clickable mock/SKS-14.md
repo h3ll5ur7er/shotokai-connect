@@ -13,7 +13,7 @@ First task of M1 ([[Process and milestones]]). Done when the application builds,
 
 - [x] New Angular project: standalone components, signals, zoneless change detection
 - [x] Component library and theme following the design guideline: calm, clear, usable on a phone
-- [ ] Responsive shell with navigation for training, wiki and administration
+- [x] Responsive shell with navigation for training, wiki and administration
 - [ ] Lazy routes for `training`, `wiki`, `admin`
 - [x] Data access behind one interface per manager; mock implementation for M1
 - [x] API client generated from the backend's OpenAPI file, with a script and a CI check (M2, pipeline from [[SKS-52]])
@@ -30,3 +30,5 @@ Countermeasures from the threat analysis ([[Threat register]]):
 - [ ] TH-47: The API contract is versioned. The application updates itself and the backend refuses what it does not understand with a clear message.
 
 Progress, 21 December 2026: Angular 22 application in the look of shotokai.ch, with gateways as the interface to the backend, the generated client behind them and a demo build that swaps in an in-memory backend ([[Development]]). Deviations: no component library for now (plain HTML and CSS); texts stand in the templates, not in translation files, until a second language is wanted. Open: administration area, web app manifest, end-to-end tests, a measured contrast check.
+
+21 December 2026: the frame now has three sizes: navigation at the thumb on a phone, in the header on a tablet, as a column on the left on a desktop, where pages use two columns and lists read as table rows. The administration area still does not exist.

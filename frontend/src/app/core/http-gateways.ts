@@ -1,6 +1,22 @@
 import { Injectable, inject } from '@angular/core';
 
-import { Api, Article, ArticleFinding, Me, Persona, Session } from '../api/generated';
+import {
+  Api,
+  Article,
+  ArticleFinding,
+  Attendance,
+  AttendanceCommand,
+  Me,
+  NoteFinding,
+  Persona,
+  RecordingSheet,
+  Session,
+} from '../api/generated';
+import { getAttendance } from '../api/generated/fn/attendance/get-attendance';
+import { getRecordingSheet } from '../api/generated/fn/attendance/get-recording-sheet';
+import { recordAttendance } from '../api/generated/fn/attendance/record-attendance';
+import { findNotes } from '../api/generated/fn/training/find-notes';
+import { setSessionNote } from '../api/generated/fn/training/set-session-note';
 import { getMe } from '../api/generated/fn/identity/get-me';
 import { listPersonas } from '../api/generated/fn/identity/list-personas';
 import { getSession } from '../api/generated/fn/training/get-session';
@@ -9,7 +25,7 @@ import { takeOverSession } from '../api/generated/fn/training/take-over-session'
 import { withdrawFromSession } from '../api/generated/fn/training/withdraw-from-session';
 import { findArticles } from '../api/generated/fn/wiki/find-articles';
 import { getArticle } from '../api/generated/fn/wiki/get-article';
-import { IdentityGateway, TrainingGateway, WikiGateway } from './gateways';
+import { AttendanceGateway, IdentityGateway, TrainingGateway, WikiGateway } from './gateways';
 
 /** The gateways on the real API, through the generated client. */
 
@@ -44,6 +60,30 @@ export class HttpTrainingGateway extends TrainingGateway {
 
   withdraw(id: string): Promise<Session> {
     return this.api.invoke(withdrawFromSession, { session_id: id });
+  }
+  setNote(id: string, text: string): Promise<Session> {
+    return this.api.invoke(setSessionNote, { session_id: id, body: { text } });
+  }
+
+  findNotes(search: string): Promise<NoteFinding[]> {
+    return this.api.invoke(findNotes, { q: search });
+  }
+}
+
+@Injectable()
+export class HttpAttendanceGateway extends AttendanceGateway {
+  private readonly api = inject(Api);
+
+  attendance(sessionId: string): Promise<Attendance> {
+    return this.api.invoke(getAttendance, { session_id: sessionId });
+  }
+
+  sheet(sessionId: string): Promise<RecordingSheet> {
+    return this.api.invoke(getRecordingSheet, { session_id: sessionId });
+  }
+
+  record(sessionId: string, commands: AttendanceCommand[]): Promise<Attendance> {
+    return this.api.invoke(recordAttendance, { session_id: sessionId, body: { commands } });
   }
 }
 

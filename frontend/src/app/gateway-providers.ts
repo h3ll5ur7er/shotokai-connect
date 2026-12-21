@@ -1,8 +1,13 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { Provider, EnvironmentProviders } from '@angular/core';
 
-import { IdentityGateway, TrainingGateway, WikiGateway } from './core/gateways';
-import { HttpIdentityGateway, HttpTrainingGateway, HttpWikiGateway } from './core/http-gateways';
+import { AttendanceGateway, IdentityGateway, TrainingGateway, WikiGateway } from './core/gateways';
+import {
+  HttpAttendanceGateway,
+  HttpIdentityGateway,
+  HttpTrainingGateway,
+  HttpWikiGateway,
+} from './core/http-gateways';
 import { personaInterceptor } from './core/persona.interceptor';
 
 /**
@@ -13,6 +18,7 @@ export const gatewayProviders: (Provider | EnvironmentProviders)[] = [
   provideHttpClient(withInterceptors([personaInterceptor])),
   { provide: IdentityGateway, useClass: HttpIdentityGateway },
   { provide: TrainingGateway, useClass: HttpTrainingGateway },
+  { provide: AttendanceGateway, useClass: HttpAttendanceGateway },
   { provide: WikiGateway, useClass: HttpWikiGateway },
 ];
 

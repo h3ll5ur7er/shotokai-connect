@@ -10,6 +10,7 @@ import { DATA_SOURCE_NOTE } from './gateway-providers';
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  host: { '[class.signed-in]': '!!user.me()' },
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -18,6 +19,12 @@ export class App {
   private readonly router = inject(Router);
   protected readonly user = inject(CurrentUser);
   protected readonly note = DATA_SOURCE_NOTE;
+  protected readonly navigation = [
+    { path: '/start', label: 'Start' },
+    { path: '/kalender', label: 'Kalender' },
+    { path: '/notizen', label: 'Notizen' },
+    { path: '/wiki', label: 'Wiki' },
+  ];
 
   protected signOut(): Promise<boolean> {
     this.choice.clear();

@@ -11,7 +11,10 @@
         <span class="where"
           >{{ timeRange(session.startTime, session.endTime) }} · {{ session.location }}</span
         >
-        <span class="who muted">{{ leadersOf(session) }}</span>
+        <span class="who muted">{{ whoOf(session) }}</span>
+        @if (session.note) {
+          <span class="note muted">{{ session.note }}</span>
+        }
       </a>
       <span class="state">
         <app-status-badge [status]="session.status" />

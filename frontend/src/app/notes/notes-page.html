@@ -1,0 +1,45 @@
+<h1>Trainingsnotizen</h1>
+
+<form role="search" (submit)="search($event, field.value)">
+  <label for="notiz-suche">Wann haben wir das zuletzt trainiert?</label>
+  <div class="row">
+    <input
+      #field
+      id="notiz-suche"
+      class="field"
+      type="search"
+      maxlength="100"
+      autocomplete="off"
+      placeholder="zum Beispiel Heian Shodan"
+    />
+    <button type="submit" class="button primary">Suchen</button>
+  </div>
+</form>
+
+<p class="notice failure" role="alert">{{ loadFailure() }}</p>
+
+@if (!loading() && !loadFailure()) {
+  <p class="count muted" aria-live="polite">
+    @if (!searched()) {
+      Die neuesten Notizen
+    } @else if (findings().length === 0) {
+      Keine Notiz zu «{{ searched() }}»
+    } @else {
+      {{ findings().length }} Trainings zu «{{ searched() }}», das neueste zuerst
+    }
+  </p>
+}
+
+<ul>
+  @for (finding of findings(); track finding.session.id; let first = $first) {
+    <li [class.latest]="first && searched()">
+      <a [routerLink]="['/kalender', finding.session.id]">
+        <strong>{{ fullDay(finding.session.day) }}</strong>
+        <span class="passage">{{ finding.passage }}</span>
+        <span class="meta muted">
+          {{ leadersOf(finding.session) || 'Ohne Leitung' }} · {{ finding.session.location }}
+        </span>
+      </a>
+    </li>
+  }
+</ul>

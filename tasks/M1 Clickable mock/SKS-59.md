@@ -17,7 +17,7 @@ Done when a leader can click through recording attendance on their own phone, an
 - [ ] Calendar as list and month, with the four status markers (US-12)
 - [ ] Generate a half-year with preview (US-10)
 - [ ] Staff, take, cancel and move a session (US-13 to US-17)
-- [ ] Record and correct attendance on a phone (US-18, US-19)
+- [x] Record and correct attendance on a phone (US-18, US-19)
 - [ ] Report with period filters and drill-down (US-21, US-22)
 - [x] Switch role in the mock to see what each role sees
 - [x] Mock data service with realistic names and a full half-year
@@ -28,3 +28,5 @@ Done when a leader can click through recording attendance on their own phone, an
 Depends on [[SKS-14]] and the mockups [[SKS-10]]. The screens are reused by the M2 tasks [[SKS-20]] to [[SKS-25]].
 
 Progress, 21 December 2026: the demo build (`make demo`) shows sign-in as any demo person, the start page, the calendar as a list and the session page with take over and withdraw. Open: month view, planning screen, cancel and move, attendance, report.
+
+21 December 2026: attendance recording and training notes are in the demo build.

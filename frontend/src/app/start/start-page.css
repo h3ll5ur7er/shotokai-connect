@@ -25,3 +25,19 @@
 .more {
   margin-top: 1.5rem;
 }
+
+.next .note {
+  margin-top: 0.4rem;
+  font-style: italic;
+}
+
+/* Side by side, the second column starts level with the first card. */
+@media (min-width: 64rem) {
+  .next {
+    margin-top: 1.25rem;
+  }
+
+  h2.first {
+    margin-top: 1.25rem;
+  }
+}

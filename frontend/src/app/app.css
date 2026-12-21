@@ -1,3 +1,10 @@
+/*
+ * The frame in three sizes:
+ *   phone    header on top, navigation at the thumb
+ *   tablet   header on top with the navigation in it
+ *   desktop  navigation as a column on the left, content uses the width
+ */
+
 :host {
   display: flex;
   flex-direction: column;
@@ -12,23 +19,18 @@
 .skip:focus {
   left: 0.5rem;
   top: 0.5rem;
-  z-index: 2;
+  z-index: 3;
   padding: 0.5rem 0.75rem;
   background: var(--sks-surface);
 }
 
 header {
-  background: var(--sks-surface);
-  border-bottom: 1px solid var(--sks-line);
-}
-
-.bar {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  max-width: var(--sks-content);
-  margin: 0 auto;
   padding: 0.5rem 1rem;
+  background: var(--sks-surface);
+  border-bottom: 1px solid var(--sks-line);
 }
 
 .brand {
@@ -44,7 +46,6 @@ header {
 nav {
   display: flex;
   gap: 0.25rem;
-  flex: 1;
 }
 
 nav a {
@@ -77,7 +78,7 @@ nav a.current {
 main {
   flex: 1;
   width: 100%;
-  max-width: var(--sks-content);
+  max-width: 64rem;
   margin: 0 auto;
   padding: 1.25rem 1rem 2.5rem;
 }
@@ -99,7 +100,7 @@ footer p {
   font-weight: 500;
 }
 
-/* On a phone the navigation moves to the thumb, and the name gives way. */
+/* Phone: the navigation moves to the thumb, and the name gives way. */
 @media (max-width: 40rem) {
   .name {
     display: none;
@@ -108,7 +109,7 @@ footer p {
   nav {
     position: fixed;
     inset: auto 0 0 0;
-    z-index: 1;
+    z-index: 2;
     justify-content: space-around;
     background: var(--sks-surface);
     border-top: 1px solid var(--sks-line);
@@ -117,9 +118,10 @@ footer p {
 
   nav a {
     flex: 1;
-    padding: 0.9rem 0.5rem;
+    padding: 0.9rem 0.25rem;
     border-bottom: 0;
     border-top: 3px solid transparent;
+    font-size: 0.85rem;
     text-align: center;
   }
 
@@ -129,5 +131,65 @@ footer p {
 
   footer {
     padding-bottom: 3.5rem;
+  }
+}
+
+/* Desktop, signed in: the navigation becomes a column, the content gets the width. */
+@media (min-width: 64rem) {
+  :host(.signed-in) {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  :host(.signed-in) header {
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+    padding: 1.5rem 1rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--sks-line);
+  }
+
+  :host(.signed-in) .brand {
+    padding: 0 0.5rem;
+  }
+
+  :host(.signed-in) nav {
+    flex-direction: column;
+  }
+
+  :host(.signed-in) nav a {
+    padding: 0.7rem 0.75rem;
+    border-bottom: 0;
+    border-left: 3px solid transparent;
+    border-radius: 0 8px 8px 0;
+  }
+
+  :host(.signed-in) nav a.current {
+    border-left-color: var(--sks-red);
+    background: var(--sks-red-soft);
+  }
+
+  :host(.signed-in) .who {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: auto 0 0;
+    padding: 1rem 0.5rem 0;
+    border-top: 1px solid var(--sks-line);
+  }
+
+  :host(.signed-in) .name {
+    font-weight: 500;
+  }
+
+  :host(.signed-in) main {
+    max-width: 84rem;
+    margin: 0;
+    padding: 2rem 3rem 3rem;
   }
 }

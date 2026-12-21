@@ -1,0 +1,105 @@
+<a class="back" [routerLink]="['/kalender', id()]">‹ Training</a>
+
+<p class="notice failure" role="alert">{{ loadFailure() }}</p>
+
+@if (sheet(); as sheet) {
+  <h1>Anwesenheit</h1>
+  <p class="muted">
+    {{ fullDay(sheet.session.day) }} ·
+    {{ timeRange(sheet.session.startTime, sheet.session.endTime) }} · {{ sheet.session.location }}
+  </p>
+
+  @if (restored()) {
+    <p class="notice">
+      Auf diesem Gerät waren noch Einträge, die nicht gespeichert wurden. Sie sind wieder da.
+    </p>
+  }
+
+  <section aria-labelledby="geleitet">
+    <h2 id="geleitet">Geleitet von</h2>
+    <div class="chips">
+      @for (entry of canLead(); track entry.id) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="leads(entry)"
+          (click)="toggleLeader(entry)"
+        >
+          {{ entry.displayName }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="teilgenommen">
+    <h2 id="teilgenommen">Teilgenommen</h2>
+    <label class="visually-hidden" for="name-suchen">Name suchen</label>
+    <input
+      id="name-suchen"
+      class="field"
+      type="search"
+      autocomplete="off"
+      placeholder="Name suchen"
+      (input)="filter.set($any($event.target).value)"
+    />
+    <ul class="roster">
+      @for (entry of shown(); track entry.id) {
+        <li>
+          <label [class.leads]="leads(entry)">
+            <input
+              type="checkbox"
+              [checked]="present(entry)"
+              [disabled]="leads(entry)"
+              (change)="toggleMember(entry)"
+            />
+            <span>{{ entry.displayName }}</span>
+            @if (leads(entry)) {
+              <span class="muted">leitet</span>
+            }
+          </label>
+        </li>
+      } @empty {
+        <li class="none muted">Niemand mit diesem Namen.</li>
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="gaeste">
+    <h2 id="gaeste">Gäste und Schnuppernde</h2>
+    @if (draft().guests.length > 0) {
+      <ul class="guests">
+        @for (guest of draft().guests; track guest.id) {
+          <li>
+            <span>{{ guest.name }}</span>
+            <button type="button" class="button small" (click)="removeGuest(guest.id)">
+              Entfernen<span class="visually-hidden">: {{ guest.name }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+    <form class="row" (submit)="addGuest($event, guestName)">
+      <label class="visually-hidden" for="gast-name">Name des Gastes</label>
+      <input
+        #guestName
+        id="gast-name"
+        class="field"
+        maxlength="80"
+        autocomplete="off"
+        placeholder="Name des Gastes"
+      />
+      <button type="submit" class="button">Hinzufügen</button>
+    </form>
+  </section>
+
+  <div class="save">
+    <p class="notice failure" role="alert">{{ failure() }}</p>
+    @if (failure()) {
+      <p class="muted kept">Deine Einträge bleiben auf diesem Gerät, bis sie gespeichert sind.</p>
+    }
+    <p class="summary" aria-live="polite">{{ summary() }}</p>
+    <button type="button" class="button primary" [disabled]="busy()" (click)="save()">
+      Speichern
+    </button>
+  </div>
+}

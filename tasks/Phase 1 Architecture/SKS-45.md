@@ -18,3 +18,5 @@ Done when the club has seen the list and each idea is marked as picked, parked o
 - [ ] Review with the club; mark each idea as picked, parked or dropped
 - [ ] Create or update tasks for the picked ideas
 - [ ] Ask the club about the two ideas drawn in mockup 07: planned trainings per leader (F-07) and absence of leaders (F-06)
+
+21 December 2026: F-04 (training log) was asked for informally by the club and is built as training notes ([[SKS-64]]).

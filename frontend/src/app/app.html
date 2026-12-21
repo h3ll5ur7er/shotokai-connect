@@ -1,25 +1,23 @@
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <header>
-  <div class="bar">
-    <a class="brand" routerLink="/">
-      <img src="logo.png" alt="" width="44" height="44" />
-      <span>Shotokai Connect</span>
-    </a>
-    @if (user.me(); as me) {
-      <nav aria-label="Hauptnavigation">
-        <a routerLink="/start" routerLinkActive="current" ariaCurrentWhenActive="page">Start</a>
-        <a routerLink="/kalender" routerLinkActive="current" ariaCurrentWhenActive="page"
-          >Kalender</a
-        >
-        <a routerLink="/wiki" routerLinkActive="current" ariaCurrentWhenActive="page">Wiki</a>
-      </nav>
-      <div class="who">
-        <span class="name">{{ me.displayName }}</span>
-        <button type="button" class="button small" (click)="signOut()">Wechseln</button>
-      </div>
-    }
-  </div>
+  <a class="brand" routerLink="/">
+    <img src="logo.png" alt="" width="44" height="44" />
+    <span>Shotokai Connect</span>
+  </a>
+  @if (user.me(); as me) {
+    <nav aria-label="Hauptnavigation">
+      @for (entry of navigation; track entry.path) {
+        <a [routerLink]="entry.path" routerLinkActive="current" ariaCurrentWhenActive="page">
+          {{ entry.label }}
+        </a>
+      }
+    </nav>
+    <div class="who">
+      <span class="name">{{ me.displayName }}</span>
+      <button type="button" class="button small" (click)="signOut()">Wechseln</button>
+    </div>
+  }
 </header>
 
 <main id="inhalt">

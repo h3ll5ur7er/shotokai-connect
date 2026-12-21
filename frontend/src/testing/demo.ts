@@ -4,9 +4,15 @@ import { provideRouter } from '@angular/router';
 import demoData from '../../../demo/demo-data.json';
 import { routes } from '../app/app.routes';
 import { TODAY } from '../app/core/clock';
-import { IdentityGateway, TrainingGateway, WikiGateway } from '../app/core/gateways';
+import {
+  AttendanceGateway,
+  IdentityGateway,
+  TrainingGateway,
+  WikiGateway,
+} from '../app/core/gateways';
 import { PersonaChoice } from '../app/core/persona-choice';
 import {
+  DemoAttendanceGateway,
   DemoIdentityGateway,
   DemoTrainingGateway,
   DemoWikiGateway,
@@ -38,6 +44,7 @@ export function provideDemo(
     { provide: DemoWorld, useFactory: () => new DemoWorld(demoData as DemoData, today) },
     { provide: IdentityGateway, useClass: DemoIdentityGateway },
     { provide: TrainingGateway, useClass: DemoTrainingGateway },
+    { provide: AttendanceGateway, useClass: DemoAttendanceGateway },
     { provide: WikiGateway, useClass: DemoWikiGateway },
     PersonaChoice,
   ];

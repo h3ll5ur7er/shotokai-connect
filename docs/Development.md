@@ -10,7 +10,9 @@ A skeleton with two use cases cut through every layer, started while the club's 
 
 | Area | Built | Not yet |
 | --- | --- | --- |
-| Training | Calendar as a list, session with its leaders, take over and withdraw as leader, half-year planning in the backend (preview and generate) | Month view, assigning others, cancelling and moving, planning screen, attendance, reports |
+| Training | Calendar as a list, session with its leaders, take over and withdraw as leader, half-year planning in the backend (preview and generate) | Month view, assigning others, cancelling and moving, planning screen |
+| Attendance | Recording and correcting on phone or desktop: members ticked from the roster, guests by name, who led kept apart; reading the list on the session | Reports, a queue that sends by itself when reception returns, moving a list to another session |
+| Training notes | A leader writes what a session is about, before or after; a search answers "when did we last do it?", latest first | Links from a note to wiki articles |
 | Wiki | Finding articles by title, tags and text in any spelling, reading an article with its state | Writing, media, review, versions |
 | Sign-in | A stand-in: choose the person to act as | Personal sign-in ([[SKS-16]]) |
 | Hosting | One command with Docker Compose and Traefik | HTTPS tried on a real domain, backup, published images |
@@ -93,6 +95,7 @@ frontend/src/app/
 - **Screens talk to gateways**, abstract classes in `core/gateways.ts`. One implementation calls the API through the generated client, one answers from memory. `gateway-providers.ts` chooses; the demo build replaces that one file.
 - **No business rules in the frontend.** It hides what a person may not do; the backend decides.
 - **Language.** Swiss High German: `ss` in place of `ß`, dates through `Intl` with `de-CH`. Texts stand in the templates; words for codes of the API are in `core/labels.ts`, error messages in `core/problem.ts`.
+- **Three sizes.** Phone: navigation at the thumb. Tablet: navigation in the header. Desktop, from 64rem: navigation as a column on the left, pages in two columns, lists as table rows.
 - **Look.** Taken from shotokai.ch: the club logo, red `#BD1C2E` as the one accent, ink `#2E2E2E` on `#FCFCFC`, Viga for headings and Roboto for text. The values are custom properties in `src/styles.css`. Fonts are bundled; nothing is loaded from other hosts.
 - **Tests.** Component tests run against the in-memory world on a fixed day (`src/testing/demo.ts`), so they show real screens with real data and need no mocks per test.
 
@@ -104,7 +107,7 @@ For GitHub Pages: switch Pages to "GitHub Actions" in the repository settings; `
 
 ## Search
 
-Articles are cut into passages; each passage is stored as a vector in PostgreSQL with pgvector, and a search returns per article its best passage. Today the vectors describe spelling, not meaning: a text is its letter triples, which is what makes "Mae-Geri", "Mae Geri" and "maegeri" the same (AC-5). "Fusstritt" does not find "Mae-Geri". A language model would replace the two `embed_` functions in `engines/content.py` and nothing else; choosing one is part of [[SKS-57]].
+One index serves the wiki and the training notes. Texts are cut into passages; each passage is stored as a vector in PostgreSQL with pgvector, and a search returns per text its best passage. Articles come best match first, training notes latest training first. Today the vectors describe spelling, not meaning: a text is its letter triples, which is what makes "Mae-Geri", "Mae Geri" and "maegeri" the same (AC-5). "Fusstritt" does not find "Mae-Geri". A language model would replace the two `embed_` functions in `engines/content.py` and nothing else; choosing one is part of [[SKS-57]].
 
 ## Running it
 
@@ -113,7 +116,7 @@ Articles are cut into passages; each passage is stored as a vector in PostgreSQL
 | Everything, as it would be hosted | `docker compose up --build -d`, then <http://localhost:8080> |
 | Develop | `make dev-db`, then `make dev-api` and `make dev-web` in two terminals |
 | Only the demo | `make demo-serve` |
-| Start over with fresh demo data | `docker compose down -v`, then up again |
+| Start over with fresh demo data | `docker compose down -v`, then up again. Needed after an update that adds demo data: the seed only fills an empty database, so an older volume keeps its older data. |
 
 Settings are environment variables starting with `SKS_`; `.env.example` lists them.
 
@@ -126,4 +129,6 @@ Input for the next iteration of the architecture ([[Architecture/Iterations]]):
 - **Planning rules are a setting**, one document, read and written by TrainingAccess. Screens for them are [[SKS-19]].
 - **Passages, not articles, are what a search compares.** That also gives the passage to show in the result.
 - **The demo is the test double.** One in-memory backend serves the component tests and the demo for the club, so it is exercised constantly.
+- **Attendance as commands paid off at once.** The recording screen only says what changed; sending twice or from two phones does no harm, and a draft kept on the device costs a few lines.
+- **A second kind of text needed no second search.** Notes went into the same index as articles, told apart by a kind.
 - **Not built because nothing needs them yet:** Events, NotificationManager, RetentionEngine, CountingEngine, MediaAccess.

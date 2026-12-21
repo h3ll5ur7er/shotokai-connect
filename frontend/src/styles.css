@@ -25,7 +25,6 @@
   --sks-heading: 'Viga', 'Roboto', Arial, sans-serif;
   --sks-text: 'Roboto', Arial, sans-serif;
   --sks-radius: 10px;
-  --sks-content: 46rem;
 }
 
 *,
@@ -170,4 +169,46 @@ a {
 
 .notice:empty {
   display: none;
+}
+
+/* Two columns where the screen is wide enough for them, one below the other elsewhere. */
+.columns {
+  display: grid;
+  gap: 0 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--sks-line);
+  border-radius: 8px;
+  background: var(--sks-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.field:focus-visible {
+  border-color: var(--sks-ink);
+}
+
+.notice.done {
+  background: var(--sks-held-soft);
+  color: var(--sks-held);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

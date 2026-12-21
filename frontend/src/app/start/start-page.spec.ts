@@ -27,8 +27,18 @@ describe('StartPage', () => {
     const [, page] = await show('Marco Frei');
 
     expect(textOf(page.querySelector('.next'))).toBe(
-      'Heute · du leitest Training Erwachsene Donnerstag, 14. Januar 2027 19:00–20:30 · Turnhalle B Zum Training',
+      'Heute · du leitest Training Erwachsene Donnerstag, 14. Januar 2027 19:00–20:30 · Turnhalle B ' +
+        'Schwerpunkt: Mae-Geri aus der Bewegung. Aufwärmen mit Hüftkreisen. Anwesenheit erfassen',
     );
+  });
+
+  it('leads straight to recording attendance on the day', async () => {
+    const [, page] = await show('Marco Frei');
+
+    const button = page.querySelector<HTMLAnchorElement>('.next a')!;
+
+    expect(textOf(button)).toBe('Anwesenheit erfassen');
+    expect(button.getAttribute('href')).toMatch(/^\/kalender\/demo-2027-01-14T19:00\/anwesenheit$/);
   });
 
   it('calls it the next training when it is not today', async () => {

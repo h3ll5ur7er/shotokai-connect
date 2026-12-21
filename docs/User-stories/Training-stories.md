@@ -164,3 +164,29 @@ As a **committee member**, I want to see who changed a leader assignment or an a
 - History cannot be edited or deleted in the application.
 
 Source: TR-04 · Scenario: AC-2 · Milestone: M2
+
+## Notes
+
+Not in the specification; asked for informally by the club and picked from the [[Feature ideas]] (F-04).
+
+### US-25 Note what a training is about
+
+As a **training leader**, I want to write down the focus of a session beforehand and adjust it afterwards, so that I can prepare and others know what was trained.
+
+- On a session I write a short note; I can change it or take it away.
+- Before the training it says what is planned, afterwards what was done. It is one text.
+- Everyone who sees the calendar can read the note.
+- The change is recorded with who made it.
+
+Source: informal request, F-04 · Milestone: built in the skeleton ([[SKS-64]]) · **Open:** who may write notes, and whether plan and review should be two texts ([[SKS-3]])
+
+### US-26 Find when something was last trained
+
+As a **training leader**, I want to search the notes for a technique or kata, so that I know when we last did it.
+
+- I type a term; the trainings whose note holds it are listed, the latest first.
+- Spelling variants find the same: "Heian Shodan", "heian-shodan".
+- Each finding shows the day, who led, and the passage of the note.
+- Without a search text I see the latest notes.
+
+Source: informal request · Milestone: built in the skeleton ([[SKS-64]]) · **Open:** whether the search should understand meaning ([[SKS-57]])
