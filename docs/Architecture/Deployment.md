@@ -16,7 +16,8 @@ Anyone with a host that runs Docker can operate Shotokai Connect: copy the Compo
 | `proxy` | Traefik. Forwards `/api` to the backend and everything else to the frontend, limits request rates, sets the security headers. With `compose.tls.yaml`: HTTPS with automatically renewed certificates | Certificates |
 | `web` | nginx with the built frontend as static files | None |
 | `api` | Backend; applies database migrations on start, after a database dump | Media volume, separate from the database volume and with a quota |
-| `db` | PostgreSQL | Database volume |
+| `db` | PostgreSQL with pgvector | Database volume |
+| `embeddings` | Ollama with the language model BAAI/bge-m3, for the search by meaning. Optional: the application runs without it. Needs about 2 GB of memory and 10 GB of disk | The model |
 | `backup` | Planned ([[SKS-18]]): scheduled database dump and media copy, encrypted and sent off-site | None |
 
 Only the proxy is reachable from outside. The database is not published on the host.

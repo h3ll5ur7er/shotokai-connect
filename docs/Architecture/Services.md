@@ -119,7 +119,7 @@ All engines are pure functions of what the manager hands them.
 | **TrainingAccess** | read planning rules, store plan, staff session, cancel session, add participant, remove participant, mark held, list facts for a period | PostgreSQL | V-16 |
 | **ArticleAccess** | store version, set status, record review decision, hide version, list versions | PostgreSQL | V-16 |
 | **MediaAccess** | accept file, deliver file, withdraw file, report usage | Media volume, later object storage | V-12 |
-| **SearchAccess** | index article, remove from index, query with a restriction | PostgreSQL full-text search, later something else | V-11 |
+| **SearchAccess** | index text, remove from index, find text | PostgreSQL with pgvector, and a language model served by Ollama | V-11 |
 | **MessageAccess** | send message, report delivery failure | Mail provider, later calendar and push | V-13, V-14 |
 | **DirectoryAccess** | read members of the outside directory | ClubDesk or a successor. Not built until a use case needs it. | V-14 |
 

@@ -28,3 +28,5 @@ Countermeasures from the threat analysis ([[Threat register]]):
 - [ ] TH-65: Limits on term length, time and result size; paging.
 
 Progress, 21 December 2026: search is built on pgvector. Articles are cut into passages, each stored as a vector; a search returns per article the passage that matches best. "Mae-Geri", "Mae Geri" and "maegeri" find the same (AC-5, tested on PostgreSQL). The vectors compare spelling, not meaning ([[SKS-57]]). Open: highlighting the hit, filters, paging.
+
+22 December 2026: the search also compares by meaning with a language model, merged with the search by spelling. All of it sits behind SearchAccess; managers pass text ([[SKS-57]]).

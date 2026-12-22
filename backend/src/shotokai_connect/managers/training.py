@@ -118,12 +118,7 @@ class TrainingManager:
         self.session(session_id)
         self._training.set_note(session_id, text)
         self._search.index(
-            Indexed.TRAINING_NOTE,
-            session_id,
-            [
-                Passage(passage, content.embed_passage(passage))
-                for passage in content.passages(text)
-            ],
+            Indexed.TRAINING_NOTE, session_id, [Passage(p) for p in content.passages(text)]
         )
         self._audit.record(caller.person_id, "session.note-changed", session_id, {"note": text})
         return self.session(session_id)
@@ -142,10 +137,7 @@ class TrainingManager:
                 for session in self._training.sessions_with_notes(MAX_FINDINGS)
             ]
 
-        query = content.embed_query(text)
-        if not any(query):
-            return []
-        hits = self._search.find(Indexed.TRAINING_NOTE, query, content.CLOSE_ENOUGH, MAX_FINDINGS)
+        hits = self._search.find(Indexed.TRAINING_NOTE, text, MAX_FINDINGS)
         passages = {hit.subject_id: hit.text for hit in hits}
         return [
             NoteFinding(session, passages[session.id])

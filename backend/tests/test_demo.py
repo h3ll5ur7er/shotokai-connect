@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from shotokai_connect import demo
 from shotokai_connect.access.articles import SqlArticleAccess
+from shotokai_connect.access.embedding import NoEmbedder
 from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
 from shotokai_connect.domain.training import HalfYear, SessionStatus
@@ -60,7 +61,7 @@ def test_the_seed_covers_this_half_year_and_the_next(today: date, expected: list
 
 @pytest.mark.integration
 def test_seeding_gives_people_and_a_calendar_in_every_state(db: Session) -> None:
-    assert demo.seed(db, DATA, TODAY) is True
+    assert demo.seed(db, DATA, TODAY, NoEmbedder()) is True
 
     assert db.scalar(select(func.count()).select_from(PersonRow)) == len(DATA.people)
     sessions = SqlTrainingAccess(db).sessions_between(date(2027, 1, 1), date(2027, 12, 31))
@@ -81,7 +82,7 @@ def test_seeding_gives_people_and_a_calendar_in_every_state(db: Session) -> None
 
 @pytest.mark.integration
 def test_seeded_past_sessions_have_attendance_and_notes(db: Session) -> None:
-    demo.seed(db, DATA, TODAY)
+    demo.seed(db, DATA, TODAY, NoEmbedder())
     access = SqlTrainingAccess(db)
     first, second = access.sessions_between(date(2027, 1, 1), date(2027, 1, 5))
 
@@ -96,8 +97,10 @@ def test_seeded_past_sessions_have_attendance_and_notes(db: Session) -> None:
 
 @pytest.mark.integration
 def test_seeded_notes_answer_when_something_was_last_done(db: Session) -> None:
-    demo.seed(db, DATA, date(2027, 2, 1))
-    training = TrainingManager(SqlTrainingAccess(db), SqlSearchAccess(db), SqlAuditLog(db))
+    demo.seed(db, DATA, date(2027, 2, 1), NoEmbedder())
+    training = TrainingManager(
+        SqlTrainingAccess(db), SqlSearchAccess(db, NoEmbedder()), SqlAuditLog(db)
+    )
 
     found = training.find_notes("heian shodan")
 
@@ -109,8 +112,10 @@ def test_seeded_notes_answer_when_something_was_last_done(db: Session) -> None:
 @pytest.mark.integration
 def test_seeded_articles_are_found_in_every_spelling_and_carry_their_status(db: Session) -> None:
     """Acceptance scenario AC-5, on PostgreSQL with pgvector."""
-    demo.seed(db, DATA, TODAY)
-    knowledge = KnowledgeManager(SqlArticleAccess(db), SqlSearchAccess(db), SqlAuditLog(db))
+    demo.seed(db, DATA, TODAY, NoEmbedder())
+    knowledge = KnowledgeManager(
+        SqlArticleAccess(db), SqlSearchAccess(db, NoEmbedder()), SqlAuditLog(db)
+    )
 
     found = {
         spelling: knowledge.search(spelling) for spelling in ("Mae-Geri", "mae geri", "MAEGERI")
@@ -132,6 +137,6 @@ def test_seeded_articles_are_found_in_every_spelling_and_carry_their_status(db: 
 
 @pytest.mark.integration
 def test_seeding_twice_changes_nothing(db: Session) -> None:
-    demo.seed(db, DATA, TODAY)
+    demo.seed(db, DATA, TODAY, NoEmbedder())
 
-    assert demo.seed(db, DATA, TODAY) is False
+    assert demo.seed(db, DATA, TODAY, NoEmbedder()) is False

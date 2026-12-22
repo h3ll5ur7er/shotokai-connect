@@ -9,6 +9,8 @@ from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from uuid import UUID, uuid4
 
+from shotokai_connect.access import spelling
+from shotokai_connect.access.ranking import fuse
 from shotokai_connect.domain.people import Person, PersonRef
 from shotokai_connect.domain.search import Indexed, Passage, PassageHit
 from shotokai_connect.domain.training import (
@@ -238,26 +240,25 @@ class InMemoryArticleAccess:
 
 @dataclass
 class InMemorySearchAccess:
+    """Compares by spelling only, like the real index without a language model."""
+
     indexed: dict[tuple[Indexed, UUID], list[Passage]] = field(default_factory=dict)
 
     def index(self, kind: Indexed, subject_id: UUID, passages: Sequence[Passage]) -> None:
         self.indexed[kind, subject_id] = list(passages)
 
-    def find(
-        self, kind: Indexed, query: Sequence[float], minimum: float, limit: int
-    ) -> list[PassageHit]:
+    def find(self, kind: Indexed, text: str, limit: int) -> list[PassageHit]:
         best: list[PassageHit] = []
         for (indexed_kind, subject_id), passages in self.indexed.items():
             if indexed_kind is not kind or not passages:
                 continue
             top = max(
-                (PassageHit(subject_id, p.text, _inner_product(query, p.vector)) for p in passages),
+                (
+                    PassageHit(subject_id, p.text, spelling.share_found(text, p.compared))
+                    for p in passages
+                ),
                 key=lambda hit: hit.score,
             )
-            if top.score >= minimum:
+            if top.score >= spelling.CLOSE_ENOUGH:
                 best.append(top)
-        return sorted(best, key=lambda hit: -hit.score)[:limit]
-
-
-def _inner_product(a: Sequence[float], b: Sequence[float]) -> float:
-    return sum(x * y for x, y in zip(a, b, strict=True))
+        return fuse([sorted(best, key=lambda hit: -hit.score)])[:limit]

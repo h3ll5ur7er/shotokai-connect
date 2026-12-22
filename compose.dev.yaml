@@ -18,5 +18,25 @@ services:
     volumes:
       - dev-db-data:/var/lib/postgresql/data
 
+  # The language model for the search by meaning. Only with `make dev-model`.
+  embeddings:
+    profiles: [model]
+    image: ollama/ollama:0.40.25
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        ollama serve &
+        until ollama list >/dev/null 2>&1; do sleep 1; done
+        ollama pull bge-m3
+        wait
+    environment:
+      OLLAMA_KEEP_ALIVE: "-1"
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - dev-models:/root/.ollama
+
 volumes:
   dev-db-data:
+  dev-models:

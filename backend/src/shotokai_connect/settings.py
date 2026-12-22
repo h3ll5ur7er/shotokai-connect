@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     # which person it acts for. Anyone can be anyone. Never enable with real data.
     demo_sign_in: bool = False
 
+    # Address of the language model for the search by meaning (Ollama with bge-m3).
+    # Without it the search compares spelling only.
+    embedding_url: str | None = None
+
 
 @lru_cache
 def get_settings() -> Settings:

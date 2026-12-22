@@ -17,8 +17,11 @@ docker compose up --build -d
 ```
 
 Then open <http://localhost:8080>. The first start fills the database with fictitious
-people, trainings and articles. `docker compose down` stops it; add `-v` to also
-throw the data away. Settings: [.env.example](.env.example).
+people, trainings and articles, and fetches the language model for the search by
+meaning (about 10 GB of disk in all, 2 GB of memory). The application works while
+that is still under way, and without the model altogether: see `.env.example`.
+`docker compose down` stops it; add `-v` to also throw the data away. Settings:
+[.env.example](.env.example).
 
 ## What is in the repository
 

@@ -12,6 +12,8 @@ from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
 from shotokai_connect.access.articles import SqlArticleAccess
+from shotokai_connect.access.embedding import HttpEmbedder, NoEmbedder
+from shotokai_connect.access.ports import Embedder
 from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
 from shotokai_connect.managers.attendance import AttendanceManager
@@ -22,6 +24,11 @@ from shotokai_connect.settings import Settings
 from shotokai_connect.utilities import clock
 from shotokai_connect.utilities.security import Identities
 from shotokai_connect.utilities.sql import SqlAuditLog, SqlIdentities
+
+
+def embedder_for(configured: Settings) -> Embedder:
+    """The language model if one is configured, else a stand-in that knows none."""
+    return HttpEmbedder(configured.embedding_url) if configured.embedding_url else NoEmbedder()
 
 
 def settings(request: Request) -> Settings:
@@ -47,8 +54,10 @@ def membership_manager(known: Annotated[Identities, Depends(identities)]) -> Mem
     return MembershipManager(known)
 
 
-def training_manager(db: UnitOfWork) -> TrainingManager:
-    return TrainingManager(SqlTrainingAccess(db), SqlSearchAccess(db), SqlAuditLog(db))
+def training_manager(request: Request, db: UnitOfWork) -> TrainingManager:
+    return TrainingManager(
+        SqlTrainingAccess(db), SqlSearchAccess(db, request.app.state.embedder), SqlAuditLog(db)
+    )
 
 
 def attendance_manager(db: UnitOfWork) -> AttendanceManager:
@@ -57,5 +66,7 @@ def attendance_manager(db: UnitOfWork) -> AttendanceManager:
     )
 
 
-def knowledge_manager(db: UnitOfWork) -> KnowledgeManager:
-    return KnowledgeManager(SqlArticleAccess(db), SqlSearchAccess(db), SqlAuditLog(db))
+def knowledge_manager(request: Request, db: UnitOfWork) -> KnowledgeManager:
+    return KnowledgeManager(
+        SqlArticleAccess(db), SqlSearchAccess(db, request.app.state.embedder), SqlAuditLog(db)
+    )

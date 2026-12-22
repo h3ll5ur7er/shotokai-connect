@@ -13,7 +13,7 @@ A skeleton with two use cases cut through every layer, started while the club's 
 | Training | Calendar as a list, session with its leaders, take over and withdraw as leader, half-year planning in the backend (preview and generate) | Month view, assigning others, cancelling and moving, planning screen |
 | Attendance | Recording and correcting on phone or desktop: members ticked from the roster, guests by name, who led kept apart; reading the list on the session | Reports, a queue that sends by itself when reception returns, moving a list to another session |
 | Training notes | A leader writes what a session is about, before or after; a search answers "when did we last do it?", latest first | Links from a note to wiki articles |
-| Wiki | Finding articles by title, tags and text in any spelling, reading an article with its state | Writing, media, review, versions |
+| Wiki | Finding articles by title, tags and text, in any spelling and by meaning; reading an article with its state | Writing, media, review, versions |
 | Sign-in | A stand-in: choose the person to act as | Personal sign-in ([[SKS-16]]) |
 | Hosting | One command with Docker Compose and Traefik | HTTPS tried on a real domain, backup, published images |
 
@@ -107,7 +107,46 @@ For GitHub Pages: switch Pages to "GitHub Actions" in the repository settings; `
 
 ## Search
 
-One index serves the wiki and the training notes. Texts are cut into passages; each passage is stored as a vector in PostgreSQL with pgvector, and a search returns per text its best passage. Articles come best match first, training notes latest training first. Today the vectors describe spelling, not meaning: a text is its letter triples, which is what makes "Mae-Geri", "Mae Geri" and "maegeri" the same (AC-5). "Fusstritt" does not find "Mae-Geri". A language model would replace the two `embed_` functions in `engines/content.py` and nothing else; choosing one is part of [[SKS-57]].
+One index serves the wiki and the training notes. Texts are cut into passages, and a search returns per text its best passage. Articles come best match first, training notes latest training first.
+
+Every passage is compared in two ways, and the two rankings are merged (reciprocal rank fusion):
+
+| | By spelling | By meaning |
+| --- | --- | --- |
+| How | The letter triples of the text as a vector | A vector from the language model BAAI/bge-m3 |
+| Finds | Exact terms in any spelling: "Mae-Geri", "Mae Geri", "maegeri" (AC-5); a word inside a longer one | Other words for the same thing: "Abstand zum Gegner" finds "Distanz im Kumite", "zu zweit üben" finds partner exercises |
+| Needs | Nothing | The model service; about 2 GB of memory |
+| Counts as a find | 85 % of the search text is in the passage | Cosine of the two vectors at least 0.55 |
+
+All of it lives behind `SearchAccess` (`access/search.py`, `spelling.py`, `embedding.py`, `ranking.py`). Managers hand over text and get findings; they know nothing about vectors. Both vectors sit in the table `passage` in PostgreSQL with pgvector.
+
+**The model is optional at every moment.** The application does not wait for it. Passages stored while it is away get their meaning vector later (`sks embed-missing`, started in the background when the backend container starts), and a search without the model compares spelling only. To leave the model out for good, see `.env.example`.
+
+### What the model does and does not do
+
+Tried on the demo texts on 22 December 2026:
+
+- It bridges ordinary German: paraphrases, compounds, "Muskeln lockern" for an article on warming up.
+- **It does not know karate terms.** "Fusstritt" does not find a note that only says "Mae-Geri". The model has no idea that the two are the same. A glossary of terms would close that gap and needs no model ([[SKS-65]]).
+- Scores sit close together: texts on another subject altogether reached 0.50 ("Kochen mit Gemüse"), real paraphrases started around 0.55. The threshold of 0.55 was set on 17 passages and 20 searches. That is thin: check it again with real notes ([[SKS-57]]).
+
+### Running the model
+
+The model runs in Ollama, as the Compose service `embeddings`. Measured here:
+
+| | |
+| --- | --- |
+| Memory | About 1.4 GB in use, 2.5 GB with the file cache |
+| Disk | About 10 GB: the Ollama image is large, the model is 1.2 GB |
+| First start | Fetches the model; some minutes. The application works meanwhile. |
+| A search | 30 to 50 ms through the whole stack |
+
+Two things learned the hard way:
+
+- **Threads.** Ollama starts one thread per core of the host, also in a container that is allowed fewer. A search then took 30 seconds in place of 0.1. The client therefore tells it how many threads to use (`access/embedding.py`).
+- **The first choice of server did not fit.** text-embeddings-inference with the same model answered fast but held 10 to 15 GB of memory, and did not start within 4 GB. Ollama serves a half-precision build of the model and gives the same scores.
+
+The demo build has no model: in the browser the search compares spelling.
 
 ## Running it
 
@@ -131,4 +170,5 @@ Input for the next iteration of the architecture ([[Architecture/Iterations]]):
 - **The demo is the test double.** One in-memory backend serves the component tests and the demo for the club, so it is exercised constantly.
 - **Attendance as commands paid off at once.** The recording screen only says what changed; sending twice or from two phones does no harm, and a draft kept on the device costs a few lines.
 - **A second kind of text needed no second search.** Notes went into the same index as articles, told apart by a kind.
+- **How texts are found belongs in one place.** At first the managers built vectors and passed them to the index. Adding a second way of comparing would have changed every manager; now they pass text, and the index does the rest.
 - **Not built because nothing needs them yet:** Events, NotificationManager, RetentionEngine, CountingEngine, MediaAccess.

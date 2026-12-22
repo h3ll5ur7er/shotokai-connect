@@ -5,6 +5,8 @@ SHELL := /bin/bash
 # Node comes from nvm in the version named in frontend/.nvmrc.
 NODE := . "$${NVM_DIR:-$$HOME/.nvm}/nvm.sh" && nvm install >/dev/null &&
 DEV_DATABASE := postgresql+psycopg://sks:sks@localhost:54329/sks
+# Where `make dev-model` serves the language model. Without it the search compares spelling.
+DEV_MODEL := http://localhost:11434
 
 .PHONY: help
 help: ## Show this list
@@ -65,9 +67,16 @@ dev-db: ## Start the development database and bring it up to date with demo data
 	cd backend && SKS_DATABASE_URL=$(DEV_DATABASE) uv run sks migrate
 	cd backend && SKS_DATABASE_URL=$(DEV_DATABASE) uv run sks seed-demo ../demo/demo-data.json
 
+.PHONY: dev-model
+dev-model: ## Optional: start the language model, then let it read the development database
+	docker compose -f compose.dev.yaml --profile model up -d
+	cd backend && SKS_DATABASE_URL=$(DEV_DATABASE) SKS_EMBEDDING_URL=$(DEV_MODEL) \
+		uv run sks embed-missing --wait 1800
+
 .PHONY: dev-api
 dev-api: ## Run the backend with reload on http://localhost:8000
 	cd backend && SKS_DATABASE_URL=$(DEV_DATABASE) SKS_DEMO_SIGN_IN=true \
+		SKS_EMBEDDING_URL=$${SKS_EMBEDDING_URL-$(DEV_MODEL)} \
 		uv run uvicorn shotokai_connect.app:create_app --factory --reload
 
 .PHONY: dev-web

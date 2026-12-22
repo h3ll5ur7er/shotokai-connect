@@ -12,6 +12,7 @@ import pytest
 from sqlalchemy.orm import Session
 
 from shotokai_connect.access.articles import SqlArticleAccess
+from shotokai_connect.access.embedding import NoEmbedder
 from shotokai_connect.access.ports import ArticleAccess, SearchAccess, TrainingAccess
 from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
@@ -69,5 +70,5 @@ def storage(request: pytest.FixtureRequest) -> Storage:
         SqlIdentities(session),
         SqlTrainingAccess(session),
         SqlArticleAccess(session),
-        SqlSearchAccess(session),
+        SqlSearchAccess(session, NoEmbedder()),
     )

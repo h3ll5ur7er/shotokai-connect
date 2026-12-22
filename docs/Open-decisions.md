@@ -60,7 +60,7 @@ The specification lists decisions that must be made before the effort can be est
 | Training notes | Who may write the note of a session: every leader and assistant (assumed), or only who leads it? One text for plan and review (assumed), or two? | [[SKS-3]] |
 | Recording attendance | Assumed in the skeleton: every leader and assistant may record any session, from the day of the training on; recording is what makes a session held. | [[SKS-2]], [[SKS-3]] |
 | Skeleton | When the club's answers are in: build on the skeleton, or start again? | [[SKS-63]] |
-| Meaning in search | Should the wiki search understand meaning (a language model), or is spelling enough? | [[SKS-57]] |
+| Karate terms in search | The language model does not connect German descriptions with Japanese terms ("Fusstritt" and "Mae-Geri"). Should a glossary of terms do that? | [[SKS-65]] |
 
 ## Decided
 
@@ -69,3 +69,4 @@ The specification lists decisions that must be made before the effort can be est
 | 13 December 2026 | Architecture iteration 2 is good enough to trace call chains on. | [[Architecture/Iterations]] |
 | 21 December 2026 | Stack: FastAPI with uv, PostgreSQL with pgvector, Angular with nvm and npm, Traefik, Docker Compose. A skeleton is built without waiting for the club. | [[Architecture]], [[Development]] |
 | 21 December 2026 | The look follows shotokai.ch; the application speaks Swiss High German. | [[Architecture/Frontend]] |
+| 22 December 2026 | The search also compares by meaning, with the language model BAAI/bge-m3 run locally. Member texts do not leave the server. | [[Development]] |

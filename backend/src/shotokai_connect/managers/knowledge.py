@@ -59,10 +59,7 @@ class KnowledgeManager:
         if not text:
             return [Finding(article, _beginning(article)) for article in self._articles.articles()]
 
-        query = content.embed_query(text)
-        if not any(query):
-            return []
-        hits = self._search.find(Indexed.ARTICLE, query, content.CLOSE_ENOUGH, MAX_FINDINGS)
+        hits = self._search.find(Indexed.ARTICLE, text, MAX_FINDINGS)
         articles = {a.id: a for a in self._articles.articles({hit.subject_id for hit in hits})}
         return [
             Finding(articles[hit.subject_id], hit.text)
@@ -83,6 +80,6 @@ def _passages_of(article: Article) -> list[Passage]:
     """
     heading = f"{article.title}. {', '.join(article.tags)}"
     return [
-        Passage(_beginning(article), content.embed_passage(heading)),
-        *(Passage(text, content.embed_passage(text)) for text in content.passages(article.body)),
+        Passage(_beginning(article), compared_as=heading),
+        *(Passage(text) for text in content.passages(article.body)),
     ]

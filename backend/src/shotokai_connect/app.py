@@ -9,6 +9,7 @@ from fastapi.routing import APIRoute
 from shotokai_connect.api import attendance, errors, health, identity, training, wiki
 from shotokai_connect.settings import Settings, get_settings
 from shotokai_connect.utilities.database import Database
+from shotokai_connect.wiring import embedder_for
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -25,6 +26,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.database = Database(settings.database_url)
+    app.state.embedder = embedder_for(settings)
     errors.install(app)
     app.middleware("http")(_never_stored)
 

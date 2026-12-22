@@ -20,8 +20,10 @@ Done when the club has tried it and the open points below are settled.
 - [x] In the demo build, with fictitious notes
 - [x] Tests in every layer, including on PostgreSQL
 - [ ] Confirm with the club: who may write, and one text or two (plan and review) ([[SKS-3]])
-- [ ] Decide whether the search should understand meaning ([[SKS-57]])
+- [x] Decide whether the search should understand meaning ([[SKS-57]])
 - [ ] Protect against two people overwriting each other's note
 - [ ] Links from a note to wiki articles
 
 Built on 21 December 2026. The search compares spelling, as in the wiki: "Heian Shodan" finds "heian-shodan", but "Tritt" does not find "Mae-Geri".
+
+22 December 2026: the note search now also finds by meaning. It answers "zu zweit üben" with the kumite trainings, but not "Fusstritt" with a note that says "Mae-Geri": the model does not know karate terms ([[SKS-65]]).

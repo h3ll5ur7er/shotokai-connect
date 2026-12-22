@@ -95,15 +95,23 @@ class ArticleAccess(Protocol):
 
 
 class SearchAccess(Protocol):
+    """Finding texts again. How texts are compared is its business alone."""
+
     def index(self, kind: Indexed, subject_id: UUID, passages: Sequence[Passage]) -> None:
         """Replaces what the index holds for the text. No passages: no longer found."""
         ...
 
-    def find(
-        self, kind: Indexed, query: Sequence[float], minimum: float, limit: int
-    ) -> list[PassageHit]:
-        """Per text of the kind its best passage scoring at least `minimum`, best first.
+    def find(self, kind: Indexed, text: str, limit: int) -> list[PassageHit]:
+        """Per text of the kind its best passage for the search text, best first.
 
-        The score of a passage is the inner product of its vector with the query.
+        A search text with nothing to compare finds nothing.
         """
+        ...
+
+
+class Embedder(Protocol):
+    """The language model behind the search by meaning."""
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]] | None:
+        """One vector per text, or None when the model is not available."""
         ...

@@ -39,9 +39,31 @@ services:
       SKS_DATABASE_URL: postgresql+psycopg://sks:${SKS_DB_PASSWORD:-sks-local-only}@db:5432/sks
       SKS_DEMO_SIGN_IN: ${SKS_DEMO_SIGN_IN:-true}
       SKS_SEED_DEMO: ${SKS_SEED_DEMO:-true}
+      SKS_EMBEDDING_URL: ${SKS_EMBEDDING_URL-http://embeddings:11434}
     depends_on:
       db:
         condition: service_healthy
+    restart: unless-stopped
+
+  # The language model for the search by meaning: Ollama with BAAI/bge-m3.
+  # It fetches the model on its first start (about 1.2 GB) and needs about 2 GB of
+  # memory. The application does not wait for it: until it answers, and whenever it
+  # is away, the search compares spelling only.
+  embeddings:
+    image: ollama/ollama:0.40.25
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        ollama serve &
+        until ollama list >/dev/null 2>&1; do sleep 1; done
+        ollama pull bge-m3
+        wait
+    environment:
+      # Keep the model in memory, so that a search does not wait for it to load.
+      OLLAMA_KEEP_ALIVE: "-1"
+    volumes:
+      - models:/root/.ollama
     restart: unless-stopped
 
   web:
@@ -67,3 +89,4 @@ services:
 
 volumes:
   db-data:
+  models:

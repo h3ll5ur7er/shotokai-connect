@@ -17,6 +17,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from shotokai_connect.access.articles import SqlArticleAccess
+from shotokai_connect.access.ports import Embedder
 from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess, rules_from_document
 from shotokai_connect.domain.training import (
@@ -130,7 +131,7 @@ def periods_around(today: date) -> list[HalfYear]:
     return [current, following]
 
 
-def seed(db: Session, data: DemoData, today: date) -> bool:
+def seed(db: Session, data: DemoData, today: date, embedder: Embedder) -> bool:
     """Seeds an empty database. Returns False and changes nothing if people exist."""
     if db.scalar(select(func.count()).select_from(PersonRow)):
         return False
@@ -149,7 +150,8 @@ def seed(db: Session, data: DemoData, today: date) -> bool:
     access = SqlTrainingAccess(db)
     access.save_planning_rules(data.rules_for(sorted({p.year for p in periods})))
     audit = SqlAuditLog(db)
-    training = TrainingManager(access, SqlSearchAccess(db), audit)
+    search = SqlSearchAccess(db, embedder)
+    training = TrainingManager(access, search, audit)
     planner = next(p for p in data.people if Role.ADMINISTRATION in p.roles)
     for period in periods:
         training.generate_plan(data.caller(planner.name), period)
@@ -161,7 +163,7 @@ def seed(db: Session, data: DemoData, today: date) -> bool:
     _hold_past(db, data, [r for r in rows if r.day < today], training, recording)
     _plan_upcoming(db, data, [r for r in rows if r.day >= today], training)
 
-    _write_articles(db, data)
+    _write_articles(db, data, search)
     return True
 
 
@@ -217,9 +219,9 @@ def _staff(db: Session, row: TrainingSessionRow, leaders: list[str], data: DemoD
     db.flush()
 
 
-def _write_articles(db: Session, data: DemoData) -> None:
+def _write_articles(db: Session, data: DemoData, search: SqlSearchAccess) -> None:
     articles = SqlArticleAccess(db)
-    knowledge = KnowledgeManager(articles, SqlSearchAccess(db), SqlAuditLog(db))
+    knowledge = KnowledgeManager(articles, search, SqlAuditLog(db))
     for demo in data.articles:
         draft = Draft(demo.title, demo.body, tuple(demo.tags))
         article = knowledge.write(data.caller(demo.author), draft)

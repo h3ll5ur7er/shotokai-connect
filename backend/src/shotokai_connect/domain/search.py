@@ -1,6 +1,5 @@
 """Plain data types of the search index, which serves the wiki and the training notes."""
 
-from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 from uuid import UUID
@@ -15,10 +14,19 @@ class Indexed(StrEnum):
 
 @dataclass(frozen=True)
 class Passage:
-    """A piece of a text as the search index keeps it."""
+    """A piece of a text for the search index.
+
+    `text` is what a finding shows. It is also what is compared, unless
+    `compared_as` says otherwise: an article's title and tags are compared, and
+    its beginning is shown.
+    """
 
     text: str
-    vector: Sequence[float]
+    compared_as: str | None = None
+
+    @property
+    def compared(self) -> str:
+        return self.compared_as or self.text
 
 
 @dataclass(frozen=True)

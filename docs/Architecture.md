@@ -81,7 +81,8 @@ The specification prescribes no technology. The stack was set by the project own
 | Frontend | Angular single-page application in Swiss High German, mobile first, Node from nvm and packages from npm | [[Architecture/Frontend]] |
 | Backend | Python with FastAPI, managed with uv; OpenAPI written from the code without starting a server | [[Architecture/Backend]] |
 | Contract | `api/openapi.json`; the Angular client is generated from it | [[Development]] |
-| Database | PostgreSQL with pgvector for the wiki search | [[Architecture/Backend]] |
+| Database | PostgreSQL with pgvector for the search | [[Architecture/Backend]] |
+| Search | By spelling and by meaning, merged; the language model BAAI/bge-m3 runs locally in Ollama and is optional | [[Development]] |
 | Hosting | Docker Compose with Traefik as reverse proxy, one command | [[Architecture/Deployment]] |
 
 ## Repository layout
@@ -104,7 +105,8 @@ tasks/       Tasks
 | Deployment unit | Built | **One backend process.** Services are logical; their borders are enforced by code structure and tests. Keeps hosting to one Compose file. |
 | Tenancy | Decided in iteration 2 | **One installation per club.** |
 | Backend language and framework | Decided by the project owner, 21 December 2026 ([[SKS-1]]) | **FastAPI**, managed with uv. Comparison on [[Architecture/Backend]]. |
-| Database | Decided, 21 December 2026 | **PostgreSQL with pgvector.** Relational data with history and reporting; the wiki search stores passages as vectors. Which vectors, spelling or meaning, is open ([[SKS-57]]). |
+| Database | Decided, 21 December 2026 | **PostgreSQL with pgvector.** Relational data with history and reporting; the search stores two vectors per passage. |
+| Search by meaning | Decided by the project owner, 22 December 2026 | **BAAI/bge-m3, run locally in Ollama**, next to the search by spelling. No text leaves the server, and the application works without the model. What it finds and what it costs: [[Development]]. |
 | API contract | Built | **OpenAPI written from the backend code** is the single source of truth; the Angular client is generated from it with ng-openapi-gen. A test fails when the committed contract is out of date. |
 | Reverse proxy | Decided, 21 December 2026 | **Traefik**, configured from a file so that it needs no access to the Docker socket. |
 | Component library | Decided while building | **None for now.** Plain HTML and CSS with the club's colours and fonts as custom properties. A library is added when a screen needs a component that is costly to build well, such as a date picker. |

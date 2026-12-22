@@ -9,8 +9,9 @@ from sqlalchemy import DateTime, ForeignKey, Index, String, Text, UniqueConstrai
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
-# Size of the vectors of the search index: engines/content.py, DIMENSIONS.
-EMBEDDING_DIMENSIONS = 1024
+# Sizes of the vectors of the search index: access/spelling.py and access/embedding.py.
+SPELLING_DIMENSIONS = 1024
+MEANING_DIMENSIONS = 1024
 
 
 class Base(DeclarativeBase):
@@ -104,23 +105,33 @@ class ArticleRow(Base):
 
 
 class PassageRow(Base):
-    """The search index: passages of articles and training notes as vectors."""
+    """The search index: passages of articles and training notes, as two vectors each."""
 
     __tablename__ = "passage"
     __table_args__ = (
         Index(
-            "passage_embedding",
-            "embedding",
+            "passage_spelling",
+            "spelling",
             postgresql_using="hnsw",
-            postgresql_ops={"embedding": "vector_ip_ops"},
+            postgresql_ops={"spelling": "vector_ip_ops"},
+        ),
+        Index(
+            "passage_meaning",
+            "meaning",
+            postgresql_using="hnsw",
+            postgresql_ops={"meaning": "vector_cosine_ops"},
         ),
     )
 
     kind: Mapped[str] = mapped_column(String(20), primary_key=True)
     subject_id: Mapped[UUID] = mapped_column(primary_key=True)
     position: Mapped[int] = mapped_column(primary_key=True)
+    # What a finding shows, and what is compared (they differ for an article's heading).
     text: Mapped[str] = mapped_column(Text)
-    embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIMENSIONS))
+    compared: Mapped[str] = mapped_column(Text)
+    spelling: Mapped[list[float]] = mapped_column(Vector(SPELLING_DIMENSIONS))
+    # From the language model. Empty while the model has not seen the passage.
+    meaning: Mapped[list[float] | None] = mapped_column(Vector(MEANING_DIMENSIONS))
 
 
 class AttendanceEntryRow(Base):
