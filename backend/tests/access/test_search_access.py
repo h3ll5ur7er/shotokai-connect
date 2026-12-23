@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 import pytest
 
 from shotokai_connect.domain.search import Indexed, Passage
+from shotokai_connect.domain.wiki import GlossaryDraft
 from tests.access.conftest import Storage
 
 ARTICLE, NOTE = Indexed.ARTICLE, Indexed.TRAINING_NOTE
@@ -107,3 +108,40 @@ def test_a_search_stays_within_its_kind_of_text(texts: tuple[Storage, dict[str, 
 
     assert found(storage, "Mae-Geri", NOTE) == {ids["warm-up"]: "Kihon: Mae-Geri, zehnmal."}
     assert ids["warm-up"] not in found(storage, "Mae-Geri", ARTICLE)
+
+
+# --- the glossary widens a search
+
+
+def test_a_search_also_finds_what_the_glossary_knows_under_another_word(
+    texts: tuple[Storage, dict[str, UUID]],
+) -> None:
+    storage, ids = texts
+    assert found(storage, "Fusstritt") == {}
+
+    storage.glossary.add(GlossaryDraft("Mae-Geri", ("Fusstritt nach vorne",)))
+
+    assert found(storage, "Fusstritt") == {
+        ids["mae-geri"]: "Der Fusstritt nach vorne.",
+        ids["kihon"]: "Danach üben wir zehnmal Mae Geri pro Seite.",
+    }
+
+
+def test_the_glossary_works_from_the_term_to_its_other_words(
+    texts: tuple[Storage, dict[str, UUID]],
+) -> None:
+    storage, ids = texts
+    storage.glossary.add(GlossaryDraft("Kata-Guruma", ("Schultern kreisen",)))
+
+    assert found(storage, "Kata Guruma") == {ids["warm-up"]: "Wir kreisen die Schultern."}
+
+
+def test_what_was_typed_comes_before_what_the_glossary_adds(
+    texts: tuple[Storage, dict[str, UUID]],
+) -> None:
+    storage, ids = texts
+    storage.glossary.add(GlossaryDraft("Schultern", ("Standbein",)))
+
+    hits = storage.search.find(ARTICLE, "Schultern", limit=10)
+
+    assert [hit.subject_id for hit in hits] == [ids["warm-up"], ids["mae-geri"]]

@@ -13,7 +13,7 @@ A skeleton with two use cases cut through every layer, started while the club's 
 | Training | Calendar as a list, session with its leaders, take over and withdraw as leader, half-year planning in the backend (preview and generate) | Month view, assigning others, cancelling and moving, planning screen |
 | Attendance | Recording and correcting on phone or desktop: members ticked from the roster, guests by name, who led kept apart; reading the list on the session | Reports, a queue that sends by itself when reception returns, moving a list to another session |
 | Training notes | A leader writes what a session is about, before or after; a search answers "when did we last do it?", latest first | Links from a note to wiki articles |
-| Wiki | Finding articles by title, tags and text, in any spelling and by meaning; reading an article with its state | Writing, media, review, versions |
+| Wiki | Finding articles by title, tags and text: in any spelling, by meaning, and by other words for a karate term; reading an article with its state; the glossary of karate terms with a screen to keep it | Writing, media, review, versions |
 | Sign-in | A stand-in: choose the person to act as | Personal sign-in ([[SKS-16]]) |
 | Hosting | One command with Docker Compose and Traefik | HTTPS tried on a real domain, backup, published images |
 
@@ -118,7 +118,7 @@ Every passage is compared in two ways, and the two rankings are merged (reciproc
 | Needs | Nothing | The model service; about 2 GB of memory |
 | Counts as a find | 85 % of the search text is in the passage | Cosine of the two vectors at least 0.55 |
 
-All of it lives behind `SearchAccess` (`access/search.py`, `spelling.py`, `embedding.py`, `ranking.py`). Managers hand over text and get findings; they know nothing about vectors. Both vectors sit in the table `passage` in PostgreSQL with pgvector.
+All of it lives behind `SearchAccess` (`access/search.py`, `spelling.py`, `embedding.py`, `ranking.py`, `glossary.py`). Managers hand over text and get findings; they know nothing about vectors. Both vectors sit in the table `passage` in PostgreSQL with pgvector.
 
 **The model is optional at every moment.** The application does not wait for it. Passages stored while it is away get their meaning vector later (`sks embed-missing`, started in the background when the backend container starts), and a search without the model compares spelling only. To leave the model out for good, see `.env.example`.
 
@@ -127,8 +127,26 @@ All of it lives behind `SearchAccess` (`access/search.py`, `spelling.py`, `embed
 Tried on the demo texts on 22 December 2026:
 
 - It bridges ordinary German: paraphrases, compounds, "Muskeln lockern" for an article on warming up.
-- **It does not know karate terms.** "Fusstritt" does not find a note that only says "Mae-Geri". The model has no idea that the two are the same. A glossary of terms would close that gap and needs no model ([[SKS-65]]).
+- **It does not know karate terms.** "Fusstritt" does not find a note that only says "Mae-Geri". The model has no idea that the two are the same. The glossary below closes that gap and needs no model.
 - Scores sit close together: texts on another subject altogether reached 0.50 ("Kochen mit Gemüse"), real paraphrases started around 0.55. The threshold of 0.55 was set on 17 passages and 20 searches. That is thin: check it again with real notes ([[SKS-57]]).
+
+### The glossary of karate terms
+
+An entry pairs a term with other words for it: other spellings ("Oi-Tsuki" for "Oi-Zuki") and German descriptions ("Fusstritt nach vorne" for "Mae-Geri"). Before comparing, the search widens the search text: a text that names one name of an entry is also searched under the entry's other names, and all rankings are merged. On a tie, what was typed stays ahead of what the glossary adds.
+
+| Search text | Names | Also searched | Why |
+| --- | --- | --- | --- |
+| Fusstritt | part of "Fusstritt nach vorne" and "Fusstritt zur Seite" | Mae-Geri, Yoko-Geri | A part of a name is enough, as is another ending ("Fusstritte") |
+| Fusstritt zur Seite | one description | Yoko-Geri | More exact words narrow it down |
+| mae geri | the term, in another spelling | Fusstritt nach vorne, gerader Fusstritt | It works in both directions |
+| Kata für Kinder | "Kata", as a whole word among others | Form | |
+| Formular, Katalog | nothing | nothing | A longer word does not name a shorter one |
+
+At most eight other names are searched per search text. The rule is `other_words_for` in `access/glossary.py`. The search reads the glossary when it searches, so a new entry works at once and nothing is indexed again.
+
+Everyone reads the glossary under Wiki → Glossar. The Technical Commission and training leaders keep it there (`glossary.write`); that is a working assumption until the club says who should ([[SKS-65]]). A term stands in it once, whatever the spelling. The ten entries of the demo data are a first proposal, not the club's wording.
+
+The demo build has the glossary too, with a simpler rule: a part of a name must be contained letter for letter, so "Fusstritte" does not name "Fusstritt" there.
 
 ### Running the model
 
@@ -146,7 +164,7 @@ Two things learned the hard way:
 - **Threads.** Ollama starts one thread per core of the host, also in a container that is allowed fewer. A search then took 30 seconds in place of 0.1. The client therefore tells it how many threads to use (`access/embedding.py`).
 - **The first choice of server did not fit.** text-embeddings-inference with the same model answered fast but held 10 to 15 GB of memory, and did not start within 4 GB. Ollama serves a half-precision build of the model and gives the same scores.
 
-The demo build has no model: in the browser the search compares spelling.
+The demo build has no model: in the browser the search compares spelling and uses the glossary.
 
 ## Running it
 
@@ -171,4 +189,5 @@ Input for the next iteration of the architecture ([[Architecture/Iterations]]):
 - **Attendance as commands paid off at once.** The recording screen only says what changed; sending twice or from two phones does no harm, and a draft kept on the device costs a few lines.
 - **A second kind of text needed no second search.** Notes went into the same index as articles, told apart by a kind.
 - **How texts are found belongs in one place.** At first the managers built vectors and passed them to the index. Adding a second way of comparing would have changed every manager; now they pass text, and the index does the rest.
+- **A third way of finding touched no manager.** The glossary widens a search inside SearchAccess. The wiki search and the note search got it without a changed line, which is what moving the comparing into one place was for.
 - **Not built because nothing needs them yet:** Events, NotificationManager, RetentionEngine, CountingEngine, MediaAccess.

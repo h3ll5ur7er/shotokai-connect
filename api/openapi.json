@@ -1198,7 +1198,7 @@
           "wiki"
         ],
         "summary": "Find Articles",
-        "description": "Articles whose title, tags or text hold the search text, best first.\n\nSpelling variants such as \"Mae-Geri\", \"Mae Geri\" and \"maegeri\" find the same.\nWithout a search text: all articles by title.",
+        "description": "Articles whose title, tags or text hold the search text, best first.\n\nSpelling variants such as \"Mae-Geri\", \"Mae Geri\" and \"maegeri\" find the same,\nand a word from the glossary also finds what is written under its other words.\nWithout a search text: all articles by title.",
         "operationId": "find_articles",
         "security": [
           {
@@ -1320,6 +1320,349 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wiki/glossary": {
+      "get": {
+        "tags": [
+          "wiki"
+        ],
+        "summary": "List Glossary",
+        "description": "Karate terms with other words for them, by term.",
+        "operationId": "list_glossary",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GlossaryEntry"
+                  },
+                  "type": "array",
+                  "title": "Response List Glossary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "wiki"
+        ],
+        "summary": "Add Glossary Entry",
+        "description": "Adds a term. From then on a search for one of its words also finds the others.",
+        "operationId": "add_glossary_entry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GlossaryEntryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlossaryEntry"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ]
+      }
+    },
+    "/api/wiki/glossary/{entry_id}": {
+      "put": {
+        "tags": [
+          "wiki"
+        ],
+        "summary": "Change Glossary Entry",
+        "operationId": "change_glossary_entry",
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GlossaryEntryIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlossaryEntry"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "wiki"
+        ],
+        "summary": "Remove Glossary Entry",
+        "operationId": "remove_glossary_entry",
+        "security": [
+          {
+            "demoPersona": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Entry Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
           },
           "401": {
             "description": "Not signed in",
@@ -1622,6 +1965,59 @@
         ],
         "title": "CommandKind"
       },
+      "GlossaryEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "otherWords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Otherwords"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "term",
+          "otherWords"
+        ],
+        "title": "GlossaryEntry",
+        "description": "A karate term with other words for it. A search for one also finds the others."
+      },
+      "GlossaryEntryIn": {
+        "properties": {
+          "term": {
+            "type": "string",
+            "title": "Term",
+            "description": "The term as the club writes it, such as \"Mae-Geri\"."
+          },
+          "otherWords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Otherwords",
+            "description": "Other spellings and German descriptions, at least one."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "term",
+          "otherWords"
+        ],
+        "title": "GlossaryEntryIn"
+      },
       "Guest": {
         "properties": {
           "id": {
@@ -1759,7 +2155,8 @@
           "plan.generate",
           "attendance.read",
           "attendance.record",
-          "wiki.read"
+          "wiki.read",
+          "glossary.write"
         ],
         "title": "Permission"
       },

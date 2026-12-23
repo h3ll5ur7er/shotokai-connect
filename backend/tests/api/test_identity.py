@@ -10,6 +10,7 @@ def test_personas_lists_everyone_by_name_with_roles(api: Api) -> None:
     assert [(p["displayName"], p["roles"]) for p in response.json()] == [
         ("Anna Keller", ["member"]),
         ("Eva Steiner", ["committee", "member"]),
+        ("Jonas Meier", ["member", "technical-commission"]),
         ("Marco Frei", ["member", "training-leader"]),
         ("Tim Baumann", ["assistant-leader", "member"]),
     ]

@@ -1,0 +1,104 @@
+.back {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lead {
+  max-width: 44rem;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.count {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Where the form is below a long list, a way to get there. */
+.to-form {
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 64rem) {
+  .to-form {
+    display: none;
+  }
+}
+
+.entries {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  background: var(--sks-surface);
+  border: 1px solid var(--sks-line);
+  border-radius: var(--sks-radius);
+  overflow: hidden;
+}
+
+.entries:empty {
+  display: none;
+}
+
+.entries li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 1rem;
+}
+
+.entries li + li {
+  border-top: 1px solid var(--sks-line);
+}
+
+.entry {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 12rem;
+  flex: 1;
+}
+
+.words {
+  color: var(--sks-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.question {
+  font-weight: 500;
+}
+
+.editor h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+}
+
+.notice {
+  margin-top: 0.75rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}

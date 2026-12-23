@@ -2,6 +2,8 @@ import {
   Article,
   ArticleFinding,
   ArticleStatus,
+  GlossaryEntry,
+  GlossaryEntryIn,
   Attendance,
   AttendanceCommand,
   Me,
@@ -42,6 +44,7 @@ export interface DemoData {
     pastGuests: string[][];
   };
   articles: { title: string; author: string; status: string; tags: string[]; body: string }[];
+  glossary: { term: string; otherWords: string[] }[];
 }
 
 interface SessionRecord extends Omit<Session, 'status' | 'present'> {
@@ -60,6 +63,9 @@ interface SessionRecord extends Omit<Session, 'status' | 'present'> {
 const MAX_NOTE = 2000;
 const MAX_GUEST_NAME = 80;
 const MAX_FINDINGS = 20;
+const MAX_TERM = 80;
+const MAX_OTHER_WORDS = 12;
+const MAX_OTHER_SEARCHES = 8;
 const PASSAGE_LENGTH = 240;
 
 function statusOf(session: SessionRecord): SessionStatus {
@@ -92,6 +98,8 @@ export class DemoWorld {
   private readonly people: Me[];
   private readonly records: SessionRecord[];
   private readonly articles: Article[];
+  private readonly terms: GlossaryEntry[];
+  private termsEver: number;
 
   constructor(
     data: DemoData,
@@ -118,6 +126,12 @@ export class DemoWorld {
         updatedAt: `${today}T12:00:00Z`,
       }))
       .sort((a, b) => a.title.localeCompare(b.title));
+    this.terms = data.glossary.map((entry, index) => ({
+      id: `demo-term-${index + 1}`,
+      term: entry.term,
+      otherWords: [...entry.otherWords],
+    }));
+    this.termsEver = this.terms.length;
   }
 
   // --- people
@@ -179,11 +193,14 @@ export class DemoWorld {
     return this.answer(record);
   }
 
-  /** Sessions whose note holds every word of the search text, latest first. */
+  /**
+   * Sessions whose note holds every word of the search text, or of another word the
+   * glossary knows for it, latest first.
+   */
   findNotes(search: string): NoteFinding[] {
     const listing = search.trim() === '';
-    const words = wordsOf(search);
-    if (!listing && words.length === 0) {
+    const searches = this.searchesFor(search);
+    if (!listing && searches.length === 0) {
       return [];
     }
     return this.records
@@ -193,7 +210,7 @@ export class DemoWorld {
         const passages = passagesOf(record.note);
         const passage = listing
           ? passages[0]
-          : passages.find((candidate) => holdsAll(candidate, words));
+          : passages.find((candidate) => holdsAny(candidate, searches));
         return passage === undefined ? [] : [{ session: this.answer(record), passage }];
       })
       .slice(0, MAX_FINDINGS);
@@ -304,12 +321,13 @@ export class DemoWorld {
 
   /**
    * Articles whose title, tags or text hold every word of the search text, in any
-   * spelling. Simpler than the backend, which also ranks; the findings are the same.
+   * spelling, or of another word the glossary knows for it. Simpler than the backend,
+   * which also ranks and compares by meaning.
    */
   findArticles(search: string): ArticleFinding[] {
     const listing = search.trim() === '';
-    const words = wordsOf(search);
-    if (!listing && words.length === 0) {
+    const searches = this.searchesFor(search);
+    if (!listing && searches.length === 0) {
       return [];
     }
     return this.articles.flatMap((article) => {
@@ -317,9 +335,9 @@ export class DemoWorld {
       const heading = `${article.title} ${article.tags.join(' ')}`;
       // Found by title or tags, an article shows how it begins.
       const passage =
-        listing || holdsAll(heading, words)
+        listing || holdsAny(heading, searches)
           ? passages[0]
-          : passages.find((candidate) => holdsAll(candidate, words));
+          : passages.find((candidate) => holdsAny(candidate, searches));
       if (passage === undefined) {
         return [];
       }
@@ -337,6 +355,74 @@ export class DemoWorld {
   }
 
   // --- inner workings
+
+  // --- glossary
+
+  /** Karate terms with other words for them, by term. */
+  glossary(): GlossaryEntry[] {
+    return structuredClone(this.terms).sort((a, b) => a.term.localeCompare(b.term));
+  }
+
+  addTerm(draft: GlossaryEntryIn, personId: string | null): GlossaryEntry {
+    this.may(personId, 'glossary.write');
+    const entry = { id: `demo-term-${++this.termsEver}`, ...this.checked(draft) };
+    this.terms.push(entry);
+    return structuredClone(entry);
+  }
+
+  changeTerm(id: string, draft: GlossaryEntryIn, personId: string | null): GlossaryEntry {
+    this.may(personId, 'glossary.write');
+    const entry = this.entry(id);
+    Object.assign(entry, this.checked(draft, id));
+    return structuredClone(entry);
+  }
+
+  removeTerm(id: string, personId: string | null): void {
+    this.may(personId, 'glossary.write');
+    this.terms.splice(this.terms.indexOf(this.entry(id)), 1);
+  }
+
+  private entry(id: string): GlossaryEntry {
+    const entry = this.terms.find((candidate) => candidate.id === id);
+    if (!entry) {
+      throw new ProblemError('not-found');
+    }
+    return entry;
+  }
+
+  /** The draft, tidied. A term stands in the glossary once, whatever the spelling. */
+  private checked(draft: GlossaryEntryIn, apartFrom?: string): GlossaryEntryIn {
+    const term = draft.term.trim();
+    const otherWords: string[] = [];
+    for (const word of draft.otherWords.map((each) => each.trim())) {
+      if (word && ![term, ...otherWords].some((kept) => normalize(kept) === normalize(word))) {
+        otherWords.push(word);
+      }
+    }
+    if (
+      !normalize(term) ||
+      otherWords.length === 0 ||
+      otherWords.length > MAX_OTHER_WORDS ||
+      [term, ...otherWords].some((word) => word.length > MAX_TERM)
+    ) {
+      throw new ProblemError('invalid');
+    }
+    if (
+      this.terms.some(
+        (entry) => entry.id !== apartFrom && normalize(entry.term) === normalize(term),
+      )
+    ) {
+      throw new ProblemError('term-exists');
+    }
+    return { term, otherWords };
+  }
+
+  /** What a search looks for: the words of the text, and of each other word for it. */
+  private searchesFor(search: string): string[][] {
+    return [search, ...otherWordsFor(search, this.terms)]
+      .map(wordsOf)
+      .filter((words) => words.length > 0);
+  }
 
   private named(name: string): { id: string; displayName: string } {
     const { id, displayName } = this.people.find((person) => person.displayName === name)!;
@@ -504,4 +590,43 @@ export function passagesOf(text: string): string[] {
 function holdsAll(passage: string, words: string[]): boolean {
   const normalized = normalize(passage);
   return words.every((word) => normalized.includes(word));
+}
+
+function holdsAny(passage: string, searches: string[][]): boolean {
+  return searches.some((words) => holdsAll(passage, words));
+}
+
+/**
+ * What else to search for: the other names of every glossary entry that the text
+ * names. Names that the text names itself are left out; the search finds them anyway.
+ */
+export function otherWordsFor(text: string, entries: GlossaryEntry[]): string[] {
+  const others = new Map<string, string>();
+  for (const entry of entries) {
+    const names = [entry.term, ...entry.otherWords];
+    const named = names.map((name) => namesIt(text, name));
+    if (named.some(Boolean)) {
+      names
+        .filter((name, index) => !named[index] && !others.has(normalize(name)))
+        .forEach((name) => others.set(normalize(name), name));
+    }
+  }
+  return [...others.values()].slice(0, MAX_OTHER_SEARCHES);
+}
+
+/**
+ * The text is the name or a part of it, or the name stands in the text as whole
+ * words. A part is enough in one direction only: "Tritt" names "Fusstritt", but
+ * "Formular" does not name "Form".
+ */
+function namesIt(text: string, name: string): boolean {
+  const words = wordsOf(text);
+  if (words.length > 0 && holdsAll(name, words)) {
+    return true;
+  }
+  const wanted = normalize(name);
+  const all = text.split(/\s+/).map(normalize).filter(Boolean);
+  return all.some((_, first) =>
+    all.some((_, last) => last >= first && all.slice(first, last + 1).join('') === wanted),
+  );
 }

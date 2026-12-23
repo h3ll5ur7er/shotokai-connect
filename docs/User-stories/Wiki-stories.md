@@ -71,6 +71,27 @@ As a **member**, I want to search for a term such as "Mae-Geri", so that I find 
 
 Source: WK-02 · Scenario: AC-5 · Milestone: M2
 
+### US-42 Find a technique by another word for it
+
+As a **member**, I want to search with the German word I know, so that I also find what is written under the Japanese term, and the other way round.
+
+- "Fusstritt" finds texts that only say "Mae-Geri"; "Mae-Geri" finds texts that only say "Fusstritt nach vorne".
+- It works in the wiki and in the training notes.
+- I can read which terms the search knows, and what other words it knows for each.
+
+Source: idea F-20, finding of [[SKS-57]] · Milestone: built in the skeleton ([[SKS-65]])
+
+### US-43 Keep the glossary of terms
+
+As a **member of the Technical Commission**, I want to add, change and remove terms and the other words for them, so that the search knows the club's vocabulary.
+
+- An entry is a term with at least one other word: another spelling or a German description.
+- A term stands in the glossary once, whatever the spelling.
+- A change works in the search at once.
+- Who keeps the glossary is not decided; training leaders may too, for now.
+
+Source: idea F-20 · Milestone: built in the skeleton ([[SKS-65]])
+
 ### US-34 Read an article and know its standing
 
 As a **member**, I want to see at once whether what I read was reviewed, so that I can judge how far to rely on it.

@@ -3,6 +3,8 @@ import {
   ArticleFinding,
   Attendance,
   AttendanceCommand,
+  GlossaryEntry,
+  GlossaryEntryIn,
   Me,
   NoteFinding,
   Persona,
@@ -51,4 +53,9 @@ export abstract class WikiGateway {
   /** Articles that hold the search text, best first. Without a text: all, by title. */
   abstract find(search: string): Promise<ArticleFinding[]>;
   abstract article(id: string): Promise<Article>;
+  /** Karate terms with other words for them, by term. A search for one finds the others. */
+  abstract glossary(): Promise<GlossaryEntry[]>;
+  abstract addTerm(entry: GlossaryEntryIn): Promise<GlossaryEntry>;
+  abstract changeTerm(id: string, entry: GlossaryEntryIn): Promise<GlossaryEntry>;
+  abstract removeTerm(id: string): Promise<void>;
 }

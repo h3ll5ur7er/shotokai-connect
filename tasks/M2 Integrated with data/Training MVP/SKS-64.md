@@ -27,3 +27,5 @@ Done when the club has tried it and the open points below are settled.
 Built on 21 December 2026. The search compares spelling, as in the wiki: "Heian Shodan" finds "heian-shodan", but "Tritt" does not find "Mae-Geri".
 
 22 December 2026: the note search now also finds by meaning. It answers "zu zweit üben" with the kumite trainings, but not "Fusstritt" with a note that says "Mae-Geri": the model does not know karate terms ([[SKS-65]]).
+
+23 December 2026: with the glossary ([[SKS-65]]) the note search answers "Fusstritt" with the trainings that say "Mae-Geri" or "Yoko-Geri".

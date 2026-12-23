@@ -1,6 +1,6 @@
 import demoData from '../../../../demo/demo-data.json';
 import { ProblemError } from '../core/problem';
-import { DemoData, DemoWorld } from './demo-world';
+import { DemoData, DemoWorld, otherWordsFor } from './demo-world';
 
 const DATA = demoData as DemoData;
 const TODAY = '2027-01-14';
@@ -196,6 +196,105 @@ describe('DemoWorld', () => {
 
       expect(world.article(first.id).body).toContain('Distanz ist im Kumite das Erste');
       expect(() => world.article('missing')).toThrow(new ProblemError('not-found'));
+    });
+  });
+
+  describe('the glossary', () => {
+    const jonas = idOf('Jonas Meier');
+    const MAE_GERI = { term: 'Mae-Geri', otherWords: ['Fusstritt nach vorne'] };
+
+    it('lists the seeded terms by name', () => {
+      const terms = world.glossary().map((entry) => entry.term);
+
+      expect(terms).toHaveLength(10);
+      expect(terms).toEqual([...terms].sort((a, b) => a.localeCompare(b)));
+      expect(world.glossary().find((entry) => entry.term === 'Kata')!.otherWords).toEqual(['Form']);
+    });
+
+    it('lets a German word find articles and notes that only use the term', () => {
+      const titles = world.findArticles('Fusstritt').map((finding) => finding.title);
+      const notes = world.findNotes('Fusstritt').map((finding) => finding.passage);
+
+      expect(titles).toContain('Kihon für Erwachsene');
+      expect(notes.some((passage) => passage.includes('Yoko-Geri'))).toBe(true);
+      expect(notes.every((passage) => passage.includes('Geri'))).toBe(true);
+    });
+
+    it('works from the term to its other words too', () => {
+      world.addTerm({ term: 'Maai', otherWords: ['Distanz'] }, jonas);
+
+      expect(world.findArticles('Maai').map((finding) => finding.title)).toContain(
+        'Kumite: Distanz finden',
+      );
+    });
+
+    it('still finds nothing for what nobody wrote about', () => {
+      expect(world.findArticles('Zebra')).toEqual([]);
+      expect(world.findNotes('Formular')).toEqual([]);
+    });
+
+    it('lets the Technical Commission add, change and remove a term, tidied', () => {
+      const added = world.addTerm(
+        { term: ' Zanshin ', otherWords: [' Wachsamkeit ', '', 'zanshin', 'wachsamkeit'] },
+        jonas,
+      );
+      expect(added).toEqual({ id: added.id, term: 'Zanshin', otherWords: ['Wachsamkeit'] });
+
+      const changed = world.changeTerm(
+        added.id,
+        { term: 'Zanshin', otherWords: ['Wachsamkeit', 'Aufmerksamkeit'] },
+        jonas,
+      );
+      expect(world.glossary().find((entry) => entry.id === added.id)).toEqual(changed);
+
+      world.removeTerm(added.id, jonas);
+      expect(world.glossary().map((entry) => entry.term)).not.toContain('Zanshin');
+    });
+
+    it('refuses what the backend refuses, with the same codes', () => {
+      const kata = world.glossary().find((entry) => entry.term === 'Kata')!;
+
+      expect(() => world.addTerm(MAE_GERI, idOf('Anna Keller'))).toThrow(
+        new ProblemError('forbidden'),
+      );
+      expect(() => world.addTerm({ term: 'mae geri', otherWords: ['Tritt'] }, jonas)).toThrow(
+        new ProblemError('term-exists'),
+      );
+      expect(() => world.changeTerm(kata.id, MAE_GERI, jonas)).toThrow(
+        new ProblemError('term-exists'),
+      );
+      expect(() => world.addTerm({ term: 'Kime', otherWords: [' '] }, jonas)).toThrow(
+        new ProblemError('invalid'),
+      );
+      expect(() => world.addTerm({ term: 'K'.repeat(81), otherWords: ['x'] }, jonas)).toThrow(
+        new ProblemError('invalid'),
+      );
+      expect(() => world.changeTerm('missing', MAE_GERI, jonas)).toThrow(
+        new ProblemError('not-found'),
+      );
+      expect(() => world.removeTerm('missing', jonas)).toThrow(new ProblemError('not-found'));
+    });
+
+    describe('which other words a search text stands for', () => {
+      const entries = [
+        { id: '1', term: 'Mae-Geri', otherWords: ['Fusstritt nach vorne', 'gerader Fusstritt'] },
+        { id: '2', term: 'Yoko-Geri', otherWords: ['Fusstritt zur Seite'] },
+        { id: '3', term: 'Kata', otherWords: ['Form'] },
+      ];
+
+      it.each([
+        ['mae geri', ['Fusstritt nach vorne', 'gerader Fusstritt']],
+        ['Fusstritt', ['Mae-Geri', 'Yoko-Geri']],
+        ['Tritt', ['Mae-Geri', 'Yoko-Geri']],
+        ['Fusstritt zur Seite', ['Yoko-Geri']],
+        ['Kata für Kinder', ['Form']],
+        ['Formular', []],
+        ['Katalog', []],
+        ['Zebra', []],
+        ['', []],
+      ])('%s', (text, expected) => {
+        expect(otherWordsFor(text, entries)).toEqual(expected);
+      });
     });
   });
 

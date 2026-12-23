@@ -13,7 +13,13 @@ from shotokai_connect.domain.training import (
     PlanningRules,
     TrainingSession,
 )
-from shotokai_connect.domain.wiki import Article, ArticleStatus, Draft
+from shotokai_connect.domain.wiki import (
+    Article,
+    ArticleStatus,
+    Draft,
+    GlossaryDraft,
+    GlossaryEntry,
+)
 
 
 class TrainingAccess(Protocol):
@@ -94,6 +100,24 @@ class ArticleAccess(Protocol):
         ...
 
 
+class GlossaryAccess(Protocol):
+    """Karate terms and other words for them. The search reads it to widen a search text."""
+
+    def entries(self) -> list[GlossaryEntry]:
+        """All entries, by term."""
+        ...
+
+    def entry(self, entry_id: UUID) -> GlossaryEntry | None: ...
+
+    def add(self, draft: GlossaryDraft) -> GlossaryEntry: ...
+
+    def change(self, entry_id: UUID, draft: GlossaryDraft) -> None: ...
+
+    def remove(self, entry_id: UUID) -> None:
+        """Removing an unknown entry changes nothing."""
+        ...
+
+
 class SearchAccess(Protocol):
     """Finding texts again. How texts are compared is its business alone."""
 
@@ -104,7 +128,9 @@ class SearchAccess(Protocol):
     def find(self, kind: Indexed, text: str, limit: int) -> list[PassageHit]:
         """Per text of the kind its best passage for the search text, best first.
 
-        A search text with nothing to compare finds nothing.
+        The search text is widened by the glossary: a text that names a term or one
+        of its other words also finds what is written under the others. A search
+        text with nothing to compare finds nothing.
         """
         ...
 

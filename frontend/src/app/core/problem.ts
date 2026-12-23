@@ -15,6 +15,7 @@ const MESSAGES: Record<string, string> = {
   'session-cancelled': 'Dieses Training ist abgesagt.',
   'session-held': 'Dieses Training hat bereits stattgefunden.',
   'session-not-started': 'Die Anwesenheit lässt sich erst am Trainingstag erfassen.',
+  'term-exists': 'Diesen Begriff gibt es im Glossar schon.',
 };
 
 const UNEXPECTED = 'Das hat nicht geklappt. Bitte versuche es später noch einmal.';

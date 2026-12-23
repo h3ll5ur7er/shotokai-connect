@@ -90,7 +90,7 @@ Scenarios AC-5 to AC-8 on [[Acceptance scenarios]] cover this module. The rollou
 
 ## Related
 
-- User stories US-30 to US-41: [[User-stories/Wiki-stories]]
+- User stories US-30 to US-43: [[User-stories/Wiki-stories]]
 - Who may do what: [[Roles and permissions]]
 - Media limits and rights: [[Nonfunctional requirements]], [[SKS-6]]
 - Later extensions for this module: BL-08 and BL-09 on [[Extension backlog]]

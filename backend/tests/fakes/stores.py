@@ -10,6 +10,7 @@ from datetime import UTC, date, datetime
 from uuid import UUID, uuid4
 
 from shotokai_connect.access import spelling
+from shotokai_connect.access.glossary import other_words_for
 from shotokai_connect.access.ranking import fuse
 from shotokai_connect.domain.people import Person, PersonRef
 from shotokai_connect.domain.search import Indexed, Passage, PassageHit
@@ -20,7 +21,13 @@ from shotokai_connect.domain.training import (
     PlanningRules,
     TrainingSession,
 )
-from shotokai_connect.domain.wiki import Article, ArticleStatus, Draft
+from shotokai_connect.domain.wiki import (
+    Article,
+    ArticleStatus,
+    Draft,
+    GlossaryDraft,
+    GlossaryEntry,
+)
 from shotokai_connect.utilities.security import Caller, Role
 
 
@@ -239,15 +246,43 @@ class InMemoryArticleAccess:
 
 
 @dataclass
+class InMemoryGlossaryAccess:
+    stored: dict[UUID, GlossaryEntry] = field(default_factory=dict)
+
+    def entries(self) -> list[GlossaryEntry]:
+        return sorted(self.stored.values(), key=lambda entry: entry.term)
+
+    def entry(self, entry_id: UUID) -> GlossaryEntry | None:
+        return self.stored.get(entry_id)
+
+    def add(self, draft: GlossaryDraft) -> GlossaryEntry:
+        entry = GlossaryEntry(uuid4(), draft.term, draft.other_words)
+        self.stored[entry.id] = entry
+        return entry
+
+    def change(self, entry_id: UUID, draft: GlossaryDraft) -> None:
+        if entry_id in self.stored:
+            self.stored[entry_id] = GlossaryEntry(entry_id, draft.term, draft.other_words)
+
+    def remove(self, entry_id: UUID) -> None:
+        self.stored.pop(entry_id, None)
+
+
+@dataclass
 class InMemorySearchAccess:
     """Compares by spelling only, like the real index without a language model."""
 
+    glossary: InMemoryGlossaryAccess = field(default_factory=InMemoryGlossaryAccess)
     indexed: dict[tuple[Indexed, UUID], list[Passage]] = field(default_factory=dict)
 
     def index(self, kind: Indexed, subject_id: UUID, passages: Sequence[Passage]) -> None:
         self.indexed[kind, subject_id] = list(passages)
 
     def find(self, kind: Indexed, text: str, limit: int) -> list[PassageHit]:
+        texts = [text, *other_words_for(text, self.glossary.entries())]
+        return fuse([self._by_spelling(kind, each) for each in texts])[:limit]
+
+    def _by_spelling(self, kind: Indexed, text: str) -> list[PassageHit]:
         best: list[PassageHit] = []
         for (indexed_kind, subject_id), passages in self.indexed.items():
             if indexed_kind is not kind or not passages:
@@ -261,4 +296,4 @@ class InMemorySearchAccess:
             )
             if top.score >= spelling.CLOSE_ENOUGH:
                 best.append(top)
-        return fuse([sorted(best, key=lambda hit: -hit.score)])[:limit]
+        return sorted(best, key=lambda hit: -hit.score)

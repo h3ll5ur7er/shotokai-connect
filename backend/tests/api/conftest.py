@@ -20,6 +20,7 @@ from shotokai_connect.settings import Settings
 from shotokai_connect.utilities.security import Caller, Role
 from tests.fakes.stores import (
     InMemoryArticleAccess,
+    InMemoryGlossaryAccess,
     InMemoryPeople,
     InMemorySearchAccess,
     InMemoryTrainingAccess,
@@ -47,6 +48,7 @@ class Api:
     leader: Caller
     committee: Caller
     assistant: Caller
+    commission: Caller
 
     def as_(self, caller: Caller) -> dict[str, str]:
         return {PERSONA_HEADER: str(caller.person_id)}
@@ -71,8 +73,9 @@ def make_api() -> ApiFactory:
         people = InMemoryPeople()
         training = InMemoryTrainingAccess(people, RULES)
         audit = RecordingAuditLog()
-        search = InMemorySearchAccess()
-        knowledge = KnowledgeManager(InMemoryArticleAccess(people), search, audit)
+        glossary = InMemoryGlossaryAccess()
+        search = InMemorySearchAccess(glossary)
+        knowledge = KnowledgeManager(InMemoryArticleAccess(people), glossary, search, audit)
         attendance = AttendanceManager(training, people, audit, lambda: TODAY, lambda: NOW)
         app = create_app(Settings(demo_sign_in=demo_sign_in))
         app.dependency_overrides[wiring.identities] = lambda: people
@@ -91,6 +94,7 @@ def make_api() -> ApiFactory:
             leader=people.add("Marco Frei", Role.MEMBER, Role.TRAINING_LEADER),
             committee=people.add("Eva Steiner", Role.MEMBER, Role.COMMITTEE),
             assistant=people.add("Tim Baumann", Role.MEMBER, Role.ASSISTANT_LEADER),
+            commission=people.add("Jonas Meier", Role.MEMBER, Role.TECHNICAL_COMMISSION),
         )
 
     return make

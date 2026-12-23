@@ -104,6 +104,25 @@ describe('the gateways on the API', () => {
     expect(http.expectOne('/api/training/notes?q=heian%20shodan').request.method).toBe('GET');
   });
 
+  it('reads and keeps the glossary on its own address', async () => {
+    const wiki = TestBed.inject(WikiGateway);
+    const entry = { term: 'Mae-Geri', otherWords: ['Fusstritt nach vorne'] };
+
+    void wiki.glossary();
+    void wiki.addTerm(entry);
+    void wiki.changeTerm('t1', entry);
+    const removed = wiki.removeTerm('t1');
+
+    const [list, add] = http.match('/api/wiki/glossary');
+    expect([list.request.method, add.request.method]).toEqual(['GET', 'POST']);
+    expect(add.request.body).toEqual(entry);
+    const [change, remove] = http.match('/api/wiki/glossary/t1');
+    expect([change.request.method, change.request.body]).toEqual(['PUT', entry]);
+    expect(remove.request.method).toBe('DELETE');
+    remove.flush(null, { status: 204, statusText: 'No Content' });
+    expect(await removed).toBeUndefined();
+  });
+
   it('hands failures on with their code', async () => {
     const session = TestBed.inject(TrainingGateway).session('missing');
 

@@ -1,8 +1,23 @@
 """Plain data types of the search index, which serves the wiki and the training notes."""
 
+import re
+import unicodedata
 from dataclasses import dataclass
 from enum import StrEnum
 from uuid import UUID
+
+_NOT_A_LETTER_OR_DIGIT = re.compile(r"[^a-z0-9]+")
+
+
+def normalize(text: str) -> str:
+    """Lower case, without accents, and without anything that is not a letter or digit.
+
+    Two texts that are the same after this are one word in two spellings:
+    "Mae-Geri", "Mae Geri" and "maegeri".
+    """
+    plain = unicodedata.normalize("NFKD", text.lower())
+    without_accents = "".join(c for c in plain if not unicodedata.combining(c))
+    return _NOT_A_LETTER_OR_DIGIT.sub("", without_accents)
 
 
 class Indexed(StrEnum):

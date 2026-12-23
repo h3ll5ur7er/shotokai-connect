@@ -5,18 +5,19 @@ import math
 import pytest
 
 from shotokai_connect.access import spelling
+from shotokai_connect.domain.search import normalize
 
 # --- normalising
 
 
 @pytest.mark.parametrize("variant", ["Mae-Geri", "Mae Geri", "maegeri", "MAE  GERI", "mae_geri"])
 def test_spellings_of_one_term_become_the_same(variant: str) -> None:
-    assert spelling.normalize(variant) == "maegeri"
+    assert normalize(variant) == "maegeri"
 
 
 def test_accents_and_long_vowels_do_not_matter() -> None:
-    assert spelling.normalize("Dōjō") == spelling.normalize("Dojo") == "dojo"
-    assert spelling.normalize("Hüfte") == "hufte"
+    assert normalize("Dōjō") == normalize("Dojo") == "dojo"
+    assert normalize("Hüfte") == "hufte"
 
 
 # --- vectors

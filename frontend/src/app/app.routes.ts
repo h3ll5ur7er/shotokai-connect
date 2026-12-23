@@ -44,6 +44,11 @@ export const routes: Routes = [
         loadComponent: () => import('./wiki/wiki-page').then((m) => m.WikiPage),
       },
       {
+        path: 'wiki/glossar',
+        title: 'Glossar · Shotokai Connect',
+        loadComponent: () => import('./glossary/glossary-page').then((m) => m.GlossaryPage),
+      },
+      {
         path: 'wiki/:id',
         title: 'Artikel · Shotokai Connect',
         loadComponent: () => import('./wiki/article-page').then((m) => m.ArticlePage),

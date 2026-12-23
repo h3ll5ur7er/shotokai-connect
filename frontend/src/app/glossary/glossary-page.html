@@ -1,0 +1,110 @@
+<a class="back" routerLink="/wiki">‹ Wiki</a>
+
+<h1>Glossar</h1>
+<p class="lead">
+  Karate-Begriffe und andere Wörter dafür. Die Suche im Wiki und in den Trainingsnotizen kennt sie:
+  «Fusstritt» findet auch «Mae-Geri», und umgekehrt.
+</p>
+
+<p class="notice failure" role="alert">{{ loadFailure() }}</p>
+
+<div [class.columns]="canChange()">
+  <section aria-label="Begriffe">
+    @if (!loading() && !loadFailure()) {
+      <p class="count muted" aria-live="polite">{{ entries().length }} Begriffe</p>
+    }
+    @if (canChange()) {
+      <button type="button" class="button small to-form" (click)="edit()">
+        Begriff hinzufügen
+      </button>
+    }
+    <ul class="entries">
+      @for (entry of entries(); track entry.id) {
+        <li>
+          <div class="entry">
+            <strong>{{ entry.term }}</strong>
+            <span class="words">{{ entry.otherWords.join(', ') }}</span>
+          </div>
+          @if (canChange()) {
+            <div class="actions">
+              @if (removing() === entry.id) {
+                <span class="question">Entfernen?</span>
+                <button
+                  type="button"
+                  class="button small primary"
+                  [disabled]="busy()"
+                  (click)="remove(entry)"
+                >
+                  Ja, entfernen
+                </button>
+                <button type="button" class="button small" (click)="removing.set(undefined)">
+                  Abbrechen
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  class="button small"
+                  [attr.aria-label]="entry.term + ' ändern'"
+                  (click)="edit(entry)"
+                >
+                  Ändern
+                </button>
+                <button
+                  type="button"
+                  class="button small"
+                  [attr.aria-label]="entry.term + ' entfernen'"
+                  (click)="removing.set(entry.id)"
+                >
+                  Entfernen
+                </button>
+              }
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+
+  @if (canChange()) {
+    <section class="card editor" aria-labelledby="eintrag">
+      <h2 id="eintrag">{{ editing() ? 'Begriff ändern' : 'Begriff hinzufügen' }}</h2>
+      <form #form (submit)="save($event, term.value, words.value)">
+        <label for="begriff">Begriff</label>
+        <input
+          #term
+          id="begriff"
+          class="field"
+          maxlength="80"
+          autocomplete="off"
+          placeholder="zum Beispiel Mae-Geri"
+          [value]="editing()?.term ?? ''"
+        />
+
+        <label for="andere">Andere Wörter dafür</label>
+        <input
+          #words
+          id="andere"
+          class="field"
+          autocomplete="off"
+          aria-describedby="andere-hinweis"
+          placeholder="zum Beispiel Fusstritt nach vorne, gerader Fusstritt"
+          [value]="editing()?.otherWords?.join(', ') ?? ''"
+        />
+        <p id="andere-hinweis" class="hint muted">
+          Andere Schreibweisen und deutsche Beschreibungen, durch Komma getrennt.
+        </p>
+
+        <p class="notice failure" role="alert">{{ failure() }}</p>
+
+        <div class="buttons">
+          <button type="submit" class="button primary" [disabled]="busy()">
+            {{ editing() ? 'Speichern' : 'Hinzufügen' }}
+          </button>
+          @if (editing()) {
+            <button type="button" class="button" (click)="cancel(form)">Abbrechen</button>
+          }
+        </div>
+      </form>
+    </section>
+  }
+</div>

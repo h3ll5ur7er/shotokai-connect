@@ -6,22 +6,13 @@ a longer one. It knows nothing about meaning: that is the other half of the sear
 (see search.py).
 """
 
-import re
-import unicodedata
 import zlib
+
+from shotokai_connect.domain.search import normalize
 
 DIMENSIONS = 1024
 # A passage that contains at least this share of the search text counts as a find.
 CLOSE_ENOUGH = 0.85
-
-_NOT_A_LETTER_OR_DIGIT = re.compile(r"[^a-z0-9]+")
-
-
-def normalize(text: str) -> str:
-    """Lower case, without accents, and without anything that is not a letter or digit."""
-    plain = unicodedata.normalize("NFKD", text.lower())
-    without_accents = "".join(c for c in plain if not unicodedata.combining(c))
-    return _NOT_A_LETTER_OR_DIGIT.sub("", without_accents)
 
 
 def passage_vector(text: str) -> list[float]:

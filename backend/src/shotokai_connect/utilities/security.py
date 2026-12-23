@@ -31,6 +31,7 @@ class Permission(StrEnum):
     ATTENDANCE_READ = "attendance.read"
     ATTENDANCE_RECORD = "attendance.record"
     WIKI_READ = "wiki.read"
+    GLOSSARY_WRITE = "glossary.write"
 
 
 _EVERYONE = frozenset(Role)
@@ -48,6 +49,8 @@ POLICY: Mapping[Permission, frozenset[Role]] = {
     # Working assumption (SKS-2): every leader and assistant on site may record.
     Permission.ATTENDANCE_RECORD: _LEADERS,
     Permission.WIKI_READ: _EVERYONE,
+    # Working assumption (SKS-65): those who answer for technique keep the terms.
+    Permission.GLOSSARY_WRITE: frozenset({Role.TECHNICAL_COMMISSION, Role.TRAINING_LEADER}),
 }
 
 

@@ -35,7 +35,7 @@ Features that are **not** in the specification but could be handy in an applicat
 
 | ID | Idea | Why it is handy | Effort | Verdict |
 | --- | --- | --- | --- | --- |
-| F-20 | **Term glossary.** Japanese terms with spelling variants, meaning and pronunciation, linked automatically from articles. | The Mae-Geri problem of the specification, solved at the root: one term, many spellings. | M | M3 candidate. Prepare: tags carry synonyms (WK-02). |
+| F-20 | **Term glossary.** Japanese terms with spelling variants, meaning and pronunciation, linked automatically from articles. | The Mae-Geri problem of the specification, solved at the root: one term, many spellings. | M | Partly built ([[SKS-65]]): terms with other words for them, used by the search. Meaning, pronunciation and links from articles are still M3 candidates. |
 | F-21 | **Article templates.** Technique, kata, seminar notes, training idea. | Lowers the barrier to start writing and makes articles comparable without unifying their content. | S | M3 candidate |
 | F-22 | **Private draft.** An author can work on an article before anyone sees it. | The specification makes new articles visible at once. Some people will not start writing in public. | S | Ask the club ([[SKS-5]]) |
 | F-23 | **Follow and digest.** Follow a tag or an article; a weekly mail with what is new. | A wiki nobody is reminded of dies quietly. Overlaps with BL-09 (review notifications). | M | M3 candidate |

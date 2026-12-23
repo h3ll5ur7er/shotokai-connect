@@ -2,6 +2,8 @@
 
 The specification and the user interface are German. Code, API and documentation use the English terms below.
 
+This page is about the words of the project. The glossary of karate terms inside the application, which the search uses, is described on [[Development]].
+
 | German | Abbreviation | English term | Meaning |
 | --- | --- | --- | --- |
 | Training | | training session, session | One dated training with time, location, status and leaders |

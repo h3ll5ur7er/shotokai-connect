@@ -31,8 +31,15 @@ def test_a_member_reads_but_does_not_change() -> None:
     }
 
 
-def test_the_technical_commission_has_no_training_rights_beyond_a_member() -> None:
-    assert permissions_of([Role.TECHNICAL_COMMISSION]) == permissions_of([Role.MEMBER])
+def test_the_technical_commission_keeps_the_glossary_and_has_no_training_rights() -> None:
+    beyond_a_member = permissions_of([Role.TECHNICAL_COMMISSION]) - permissions_of([Role.MEMBER])
+
+    assert beyond_a_member == {Permission.GLOSSARY_WRITE}
+
+
+def test_training_leaders_keep_the_glossary_too_but_assistants_do_not() -> None:
+    assert Permission.GLOSSARY_WRITE in permissions_of([Role.TRAINING_LEADER])
+    assert Permission.GLOSSARY_WRITE not in permissions_of([Role.ASSISTANT_LEADER])
 
 
 def test_roles_combine() -> None:

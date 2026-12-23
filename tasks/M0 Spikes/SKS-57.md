@@ -37,3 +37,5 @@ Open:
 - [ ] Set the threshold again on real notes and articles of the club, with about 30 real questions
 - [ ] Compare one or two other models on the same questions; the candidates were not tried
 - [ ] Highlight the matching words in a passage
+
+23 December 2026: the gap with karate terms is closed by a glossary, not by the model ([[SKS-65]]).

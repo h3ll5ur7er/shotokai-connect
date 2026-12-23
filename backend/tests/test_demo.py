@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from shotokai_connect import demo
 from shotokai_connect.access.articles import SqlArticleAccess
 from shotokai_connect.access.embedding import NoEmbedder
+from shotokai_connect.access.glossary import SqlGlossaryAccess
 from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
 from shotokai_connect.domain.training import HalfYear, SessionStatus
@@ -114,7 +115,10 @@ def test_seeded_articles_are_found_in_every_spelling_and_carry_their_status(db: 
     """Acceptance scenario AC-5, on PostgreSQL with pgvector."""
     demo.seed(db, DATA, TODAY, NoEmbedder())
     knowledge = KnowledgeManager(
-        SqlArticleAccess(db), SqlSearchAccess(db, NoEmbedder()), SqlAuditLog(db)
+        SqlArticleAccess(db),
+        SqlGlossaryAccess(db),
+        SqlSearchAccess(db, NoEmbedder()),
+        SqlAuditLog(db),
     )
 
     found = {
@@ -140,3 +144,19 @@ def test_seeding_twice_changes_nothing(db: Session) -> None:
     demo.seed(db, DATA, TODAY, NoEmbedder())
 
     assert demo.seed(db, DATA, TODAY, NoEmbedder()) is False
+
+
+@pytest.mark.integration
+def test_with_the_seeded_glossary_a_german_word_finds_notes_that_use_the_term(db: Session) -> None:
+    """No note says "Fusstritt"; the glossary knows it as Mae-Geri and Yoko-Geri."""
+    demo.seed(db, DATA, date(2027, 2, 1), NoEmbedder())
+    training = TrainingManager(
+        SqlTrainingAccess(db), SqlSearchAccess(db, NoEmbedder()), SqlAuditLog(db)
+    )
+
+    found = training.find_notes("Fusstritt")
+
+    assert {"Mae-Geri", "Yoko-Geri"} <= {
+        term for f in found for term in ("Mae-Geri", "Yoko-Geri") if term in f.passage
+    }
+    assert all("Geri" in f.passage for f in found)

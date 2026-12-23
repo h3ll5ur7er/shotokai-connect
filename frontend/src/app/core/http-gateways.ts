@@ -6,6 +6,8 @@ import {
   ArticleFinding,
   Attendance,
   AttendanceCommand,
+  GlossaryEntry,
+  GlossaryEntryIn,
   Me,
   NoteFinding,
   Persona,
@@ -23,8 +25,12 @@ import { getSession } from '../api/generated/fn/training/get-session';
 import { listSessions } from '../api/generated/fn/training/list-sessions';
 import { takeOverSession } from '../api/generated/fn/training/take-over-session';
 import { withdrawFromSession } from '../api/generated/fn/training/withdraw-from-session';
+import { addGlossaryEntry } from '../api/generated/fn/wiki/add-glossary-entry';
+import { changeGlossaryEntry } from '../api/generated/fn/wiki/change-glossary-entry';
 import { findArticles } from '../api/generated/fn/wiki/find-articles';
 import { getArticle } from '../api/generated/fn/wiki/get-article';
+import { listGlossary } from '../api/generated/fn/wiki/list-glossary';
+import { removeGlossaryEntry } from '../api/generated/fn/wiki/remove-glossary-entry';
 import { AttendanceGateway, IdentityGateway, TrainingGateway, WikiGateway } from './gateways';
 
 /** The gateways on the real API, through the generated client. */
@@ -97,5 +103,21 @@ export class HttpWikiGateway extends WikiGateway {
 
   article(id: string): Promise<Article> {
     return this.api.invoke(getArticle, { article_id: id });
+  }
+
+  glossary(): Promise<GlossaryEntry[]> {
+    return this.api.invoke(listGlossary);
+  }
+
+  addTerm(entry: GlossaryEntryIn): Promise<GlossaryEntry> {
+    return this.api.invoke(addGlossaryEntry, { body: entry });
+  }
+
+  changeTerm(id: string, entry: GlossaryEntryIn): Promise<GlossaryEntry> {
+    return this.api.invoke(changeGlossaryEntry, { entry_id: id, body: entry });
+  }
+
+  async removeTerm(id: string): Promise<void> {
+    await this.api.invoke(removeGlossaryEntry, { entry_id: id });
   }
 }

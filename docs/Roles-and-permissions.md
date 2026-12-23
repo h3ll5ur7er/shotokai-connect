@@ -23,6 +23,7 @@ Roles can be combined: one person can be a member, a training leader and a TK me
 | Edit attendance | No | Yes | Only if training leader | No |
 | Read wiki, write own contributions | Yes | Yes | Yes | Yes |
 | Approve wiki versions | No | No | No | Yes |
+| Keep the glossary of karate terms | No | Yes | No | Yes |
 
 Administration is not part of the matrix in the specification. Treat it as a separate role for accounts, master data, roles and configuration.
 
@@ -40,6 +41,7 @@ These need an answer from the club before the permission model is final. They ar
 - **Attendance corrections.** Who is responsible for corrections: only the leader of that training, or any training leader?
 - **Reports.** Who may read person-related reports is not decided.
 - **Wiki editing.** Whether everyone may change other people's articles, and who may delete and restore, is not decided.
+- **Glossary.** The specification does not know the glossary of karate terms ([[SKS-65]]). The row in the matrix is a working assumption: the Technical Commission and training leaders keep it, everyone reads it.
 - **Assistant leaders.** Assistant leaders (TLA) appear only as part of the committee. Whether they may record attendance when they lead a holiday training is not stated; the matrix says committee members edit attendance only if they are training leaders.
 
 Implementation: [[SKS-17]].

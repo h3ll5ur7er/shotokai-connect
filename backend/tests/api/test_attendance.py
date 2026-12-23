@@ -21,6 +21,7 @@ def test_the_sheet_gives_roster_session_and_the_planned_leaders(api: Api) -> Non
     assert [(e["displayName"], e["canLead"]) for e in sheet["roster"]] == [
         ("Anna Keller", False),
         ("Eva Steiner", True),
+        ("Jonas Meier", False),
         ("Marco Frei", True),
         ("Tim Baumann", True),
     ]

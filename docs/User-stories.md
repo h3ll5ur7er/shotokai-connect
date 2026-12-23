@@ -46,7 +46,7 @@ The few use cases that are the essence of the product. The architecture must sup
 | Area | Stories | Page |
 | --- | --- | --- |
 | Training | US-10 to US-26 | [[User-stories/Training-stories]] |
-| Wiki | US-30 to US-41 | [[User-stories/Wiki-stories]] |
+| Wiki | US-30 to US-43 | [[User-stories/Wiki-stories]] |
 | Platform: accounts, security, operations, later extensions | US-01 to US-05, US-50 to US-53, US-60 to US-65 | [[User-stories/Platform-stories]] |
 
 ## Gaps found while writing

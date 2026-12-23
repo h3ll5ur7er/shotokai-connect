@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from shotokai_connect.access.articles import SqlArticleAccess
 from shotokai_connect.access.embedding import HttpEmbedder, NoEmbedder
+from shotokai_connect.access.glossary import SqlGlossaryAccess
 from shotokai_connect.access.ports import Embedder
 from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
@@ -68,5 +69,8 @@ def attendance_manager(db: UnitOfWork) -> AttendanceManager:
 
 def knowledge_manager(request: Request, db: UnitOfWork) -> KnowledgeManager:
     return KnowledgeManager(
-        SqlArticleAccess(db), SqlSearchAccess(db, request.app.state.embedder), SqlAuditLog(db)
+        SqlArticleAccess(db),
+        SqlGlossaryAccess(db),
+        SqlSearchAccess(db, request.app.state.embedder),
+        SqlAuditLog(db),
     )

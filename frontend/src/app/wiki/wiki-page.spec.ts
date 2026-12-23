@@ -75,6 +75,23 @@ describe('WikiPage', () => {
     expect(titles(page)).toHaveLength(4);
   });
 
+  it('finds a term by a German word for it, thanks to the glossary', async () => {
+    const [fixture, page] = await show();
+
+    await searchFor(fixture, page, 'Fusstritt');
+
+    expect(titles(page)).toContain('Kihon für Erwachsene');
+  });
+
+  it('leads to the glossary', async () => {
+    const [, page] = await show();
+
+    const link = page.querySelector('a.glossary')!;
+
+    expect(link.getAttribute('href')).toBe('/wiki/glossar');
+    expect(textOf(link)).toBe('Glossar der Karate-Begriffe');
+  });
+
   it('links each finding to its article', async () => {
     const [, page] = await show();
 

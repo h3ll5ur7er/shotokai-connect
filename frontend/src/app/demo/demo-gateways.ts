@@ -5,6 +5,8 @@ import {
   ArticleFinding,
   Attendance,
   AttendanceCommand,
+  GlossaryEntry,
+  GlossaryEntryIn,
   Me,
   NoteFinding,
   Persona,
@@ -85,6 +87,7 @@ export class DemoAttendanceGateway extends AttendanceGateway {
 @Injectable()
 export class DemoWikiGateway extends WikiGateway {
   private readonly world = inject(DemoWorld);
+  private readonly choice = inject(PersonaChoice);
 
   find(search: string): Promise<ArticleFinding[]> {
     return answer(() => this.world.findArticles(search));
@@ -92,5 +95,21 @@ export class DemoWikiGateway extends WikiGateway {
 
   article(id: string): Promise<Article> {
     return answer(() => this.world.article(id));
+  }
+
+  glossary(): Promise<GlossaryEntry[]> {
+    return answer(() => this.world.glossary());
+  }
+
+  addTerm(entry: GlossaryEntryIn): Promise<GlossaryEntry> {
+    return answer(() => this.world.addTerm(entry, this.choice.id()));
+  }
+
+  changeTerm(id: string, entry: GlossaryEntryIn): Promise<GlossaryEntry> {
+    return answer(() => this.world.changeTerm(id, entry, this.choice.id()));
+  }
+
+  removeTerm(id: string): Promise<void> {
+    return answer(() => this.world.removeTerm(id, this.choice.id()));
   }
 }

@@ -93,7 +93,7 @@ A test checks rules 1 to 5 on the imports of the code and fails the build when o
 | **MembershipManager** | Signing in and regaining access; creating, changing, deactivating and erasing people; assigning roles; linking a guest's entries to a person; importing and reconciling members | V-03 | US-01 to US-04, US-60 |
 | **TrainingManager** | Planning a half-year; staffing, cancelling, moving and re-planning sessions; maintaining the planning rules; removing a person who left from future sessions | V-06 | US-10 to US-17, US-23, US-24 |
 | **AttendanceManager** | Handing out the recording sheet; applying and correcting attendance commands; marking a session as recorded and held; evaluating participation | V-07 | US-18 to US-22 |
-| **KnowledgeManager** | Writing, tagging, submitting, reviewing, publishing, revising, deleting, restoring and moderating articles; accepting files; searching | V-09 | US-30 to US-41 |
+| **KnowledgeManager** | Writing, tagging, submitting, reviewing, publishing, revising, deleting, restoring and moderating articles; accepting files; searching; keeping the glossary of karate terms | V-09 | US-30 to US-43 |
 | **NotificationManager** | Reacting to events and to the timer: deciding who is told what, when, and through which channel | V-13 | US-61, US-62 |
 
 Each manager also maintains the settings of its own behaviour: planning rules in TrainingManager, counting rules in AttendanceManager, upload limits in KnowledgeManager, the policy in MembershipManager.
@@ -119,7 +119,8 @@ All engines are pure functions of what the manager hands them.
 | **TrainingAccess** | read planning rules, store plan, staff session, cancel session, add participant, remove participant, mark held, list facts for a period | PostgreSQL | V-16 |
 | **ArticleAccess** | store version, set status, record review decision, hide version, list versions | PostgreSQL | V-16 |
 | **MediaAccess** | accept file, deliver file, withdraw file, report usage | Media volume, later object storage | V-12 |
-| **SearchAccess** | index text, remove from index, find text | PostgreSQL with pgvector, and a language model served by Ollama | V-11 |
+| **SearchAccess** | index text, remove from index, find text (widened by the glossary) | PostgreSQL with pgvector, and a language model served by Ollama | V-11 |
+| **GlossaryAccess** | list terms, add term, change term, remove term | PostgreSQL. The same resource as the search, which reads the terms to widen a search text. | V-11 |
 | **MessageAccess** | send message, report delivery failure | Mail provider, later calendar and push | V-13, V-14 |
 | **DirectoryAccess** | read members of the outside directory | ClubDesk or a successor. Not built until a use case needs it. | V-14 |
 

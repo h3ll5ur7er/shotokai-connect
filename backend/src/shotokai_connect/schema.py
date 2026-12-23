@@ -104,6 +104,16 @@ class ArticleRow(Base):
     author: Mapped[PersonRow] = relationship(lazy="joined")
 
 
+class GlossaryEntryRow(Base):
+    """A karate term with other words for it. Read by the search to widen a search text."""
+
+    __tablename__ = "glossary_entry"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    term: Mapped[str] = mapped_column(String(80))
+    other_words: Mapped[list[str]] = mapped_column(ARRAY(String(80)))
+
+
 class PassageRow(Base):
     """The search index: passages of articles and training notes, as two vectors each."""
 

@@ -16,7 +16,7 @@ from shotokai_connect.domain.training import (
     TrainingSession,
 )
 from shotokai_connect.domain.wiki import Article as DomainArticle
-from shotokai_connect.domain.wiki import ArticleStatus, Finding
+from shotokai_connect.domain.wiki import ArticleStatus, Finding, GlossaryDraft
 from shotokai_connect.utilities.security import Caller, Permission, Role
 
 
@@ -183,6 +183,24 @@ class Article(ApiModel):
             author=PersonName.of(article.author),
             updated_at=article.updated_at,
         )
+
+
+class GlossaryEntry(ApiModel):
+    """A karate term with other words for it. A search for one also finds the others."""
+
+    id: UUID
+    term: str
+    other_words: list[str]
+
+
+class GlossaryEntryIn(ApiModel):
+    term: str = Field(description='The term as the club writes it, such as "Mae-Geri".')
+    other_words: list[str] = Field(
+        description="Other spellings and German descriptions, at least one."
+    )
+
+    def draft(self) -> GlossaryDraft:
+        return GlossaryDraft(self.term, tuple(self.other_words))
 
 
 class NoteIn(ApiModel):

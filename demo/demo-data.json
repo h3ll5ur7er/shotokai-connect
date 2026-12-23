@@ -1,5 +1,5 @@
 {
-  "about": "Fictitious demo data, used by the backend seed (sks seed-demo) and by the frontend demo build. Names, places and dates are invented. Holidays and breaks are month-day and apply to every year. The permissions repeat what the backend policy grants the roles; a backend test fails when they drift.",
+  "about": "Fictitious demo data, used by the backend seed (sks seed-demo) and by the frontend demo build. Names, places and dates are invented. The glossary is a first proposal for the club to correct. Holidays and breaks are month-day and apply to every year. The permissions repeat what the backend policy grants the roles; a backend test fails when they drift.",
   "people": [
     {
       "id": "f9de1c11-3668-5e5c-ad16-1de2c859974b",
@@ -38,6 +38,7 @@
         "attendance.read",
         "attendance.record",
         "calendar.read",
+        "glossary.write",
         "notes.write",
         "plan.generate",
         "session.lead",
@@ -54,6 +55,7 @@
       "permissions": [
         "attendance.read",
         "calendar.read",
+        "glossary.write",
         "wiki.read"
       ]
     },
@@ -93,6 +95,7 @@
         "attendance.read",
         "attendance.record",
         "calendar.read",
+        "glossary.write",
         "notes.write",
         "plan.generate",
         "session.lead",
@@ -124,6 +127,7 @@
         "attendance.read",
         "attendance.record",
         "calendar.read",
+        "glossary.write",
         "notes.write",
         "plan.generate",
         "session.lead",
@@ -141,6 +145,7 @@
         "attendance.read",
         "attendance.record",
         "calendar.read",
+        "glossary.write",
         "notes.write",
         "session.lead",
         "wiki.read"
@@ -381,6 +386,76 @@
         "Beinarbeit"
       ],
       "body": "Bevor wir Beintechniken üben, wärmen wir Hüfte und Oberschenkel auf. Fünf Minuten lockeres Laufen genügen, danach kreisen wir die Hüfte in beide Richtungen.\n\nKaltes Dehnen lasse ich weg. Besser sind ruhige Beinschwünge nach vorne und zur Seite, jede Seite zehnmal."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Mae-Geri",
+      "otherWords": [
+        "Fusstritt nach vorne",
+        "gerader Fusstritt"
+      ]
+    },
+    {
+      "term": "Yoko-Geri",
+      "otherWords": [
+        "Fusstritt zur Seite",
+        "seitlicher Fusstritt"
+      ]
+    },
+    {
+      "term": "Oi-Zuki",
+      "otherWords": [
+        "Oi-Tsuki",
+        "Fauststoss im Schritt",
+        "gleichseitiger Fauststoss"
+      ]
+    },
+    {
+      "term": "Gyaku-Zuki",
+      "otherWords": [
+        "Gyaku-Tsuki",
+        "gegenseitiger Fauststoss"
+      ]
+    },
+    {
+      "term": "Age-Uke",
+      "otherWords": [
+        "Abwehr nach oben",
+        "Block nach oben"
+      ]
+    },
+    {
+      "term": "Kokutsu-Dachi",
+      "otherWords": [
+        "Rückwärtsstellung"
+      ]
+    },
+    {
+      "term": "Kihon",
+      "otherWords": [
+        "Grundschule",
+        "Grundtechniken"
+      ]
+    },
+    {
+      "term": "Kata",
+      "otherWords": [
+        "Form"
+      ]
+    },
+    {
+      "term": "Kumite",
+      "otherWords": [
+        "Partnerübung",
+        "Kampf"
+      ]
+    },
+    {
+      "term": "Gohon Kumite",
+      "otherWords": [
+        "Fünf-Schritt-Kampf"
+      ]
     }
   ]
 }

@@ -13,7 +13,13 @@ from sqlalchemy.orm import Session
 
 from shotokai_connect.access.articles import SqlArticleAccess
 from shotokai_connect.access.embedding import NoEmbedder
-from shotokai_connect.access.ports import ArticleAccess, SearchAccess, TrainingAccess
+from shotokai_connect.access.glossary import SqlGlossaryAccess
+from shotokai_connect.access.ports import (
+    ArticleAccess,
+    GlossaryAccess,
+    SearchAccess,
+    TrainingAccess,
+)
 from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess
 from shotokai_connect.schema import PersonRow, RoleAssignmentRow
@@ -21,6 +27,7 @@ from shotokai_connect.utilities.security import Caller, Identities, Role
 from shotokai_connect.utilities.sql import SqlIdentities
 from tests.fakes.stores import (
     InMemoryArticleAccess,
+    InMemoryGlossaryAccess,
     InMemoryPeople,
     InMemorySearchAccess,
     InMemoryTrainingAccess,
@@ -50,6 +57,7 @@ class Storage:
     identities: Identities
     training: TrainingAccess
     articles: ArticleAccess
+    glossary: GlossaryAccess
     search: SearchAccess
 
 
@@ -57,12 +65,14 @@ class Storage:
 def storage(request: pytest.FixtureRequest) -> Storage:
     if request.param == "memory":
         people = InMemoryPeople()
+        glossary = InMemoryGlossaryAccess()
         return Storage(
             people,
             people,
             InMemoryTrainingAccess(people),
             InMemoryArticleAccess(people),
-            InMemorySearchAccess(),
+            glossary,
+            InMemorySearchAccess(glossary),
         )
     session: Session = request.getfixturevalue("db")
     return Storage(
@@ -70,5 +80,6 @@ def storage(request: pytest.FixtureRequest) -> Storage:
         SqlIdentities(session),
         SqlTrainingAccess(session),
         SqlArticleAccess(session),
+        SqlGlossaryAccess(session),
         SqlSearchAccess(session, NoEmbedder()),
     )

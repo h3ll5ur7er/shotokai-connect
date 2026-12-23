@@ -44,3 +44,23 @@ class Finding:
 
     article: Article
     passage: str
+
+
+@dataclass(frozen=True)
+class GlossaryDraft:
+    """A karate term with other words for it: other spellings and German descriptions."""
+
+    term: str
+    other_words: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class GlossaryEntry:
+    id: UUID
+    term: str
+    other_words: tuple[str, ...]
+
+    @property
+    def names(self) -> tuple[str, ...]:
+        """Everything the entry is known as, the term first."""
+        return (self.term, *self.other_words)

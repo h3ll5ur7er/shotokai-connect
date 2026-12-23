@@ -17,6 +17,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from shotokai_connect.access.articles import SqlArticleAccess
+from shotokai_connect.access.glossary import SqlGlossaryAccess
 from shotokai_connect.access.ports import Embedder
 from shotokai_connect.access.search import SqlSearchAccess
 from shotokai_connect.access.training import SqlTrainingAccess, rules_from_document
@@ -26,7 +27,7 @@ from shotokai_connect.domain.training import (
     HalfYear,
     PlanningRules,
 )
-from shotokai_connect.domain.wiki import ArticleStatus, Draft
+from shotokai_connect.domain.wiki import ArticleStatus, Draft, GlossaryDraft
 from shotokai_connect.managers.attendance import AttendanceManager
 from shotokai_connect.managers.knowledge import KnowledgeManager
 from shotokai_connect.managers.training import TrainingManager
@@ -87,12 +88,18 @@ class DemoArticle(_Model):
     body: str
 
 
+class DemoGlossaryEntry(_Model):
+    term: str
+    other_words: list[str]
+
+
 class DemoData(_Model):
     about: str
     people: list[DemoPerson]
     planning_rules: dict[str, list[dict[str, object]]]
     sessions: DemoSessions
     articles: list[DemoArticle]
+    glossary: list[DemoGlossaryEntry]
 
     def caller(self, name: str) -> Caller:
         person = next(p for p in self.people if p.name == name)
@@ -163,7 +170,7 @@ def seed(db: Session, data: DemoData, today: date, embedder: Embedder) -> bool:
     _hold_past(db, data, [r for r in rows if r.day < today], training, recording)
     _plan_upcoming(db, data, [r for r in rows if r.day >= today], training)
 
-    _write_articles(db, data, search)
+    _write_wiki(db, data, search)
     return True
 
 
@@ -219,9 +226,14 @@ def _staff(db: Session, row: TrainingSessionRow, leaders: list[str], data: DemoD
     db.flush()
 
 
-def _write_articles(db: Session, data: DemoData, search: SqlSearchAccess) -> None:
+def _write_wiki(db: Session, data: DemoData, search: SqlSearchAccess) -> None:
     articles = SqlArticleAccess(db)
-    knowledge = KnowledgeManager(articles, search, SqlAuditLog(db))
+    knowledge = KnowledgeManager(articles, SqlGlossaryAccess(db), search, SqlAuditLog(db))
+    keeper = next(p for p in data.people if Role.TECHNICAL_COMMISSION in p.roles)
+    for entry in data.glossary:
+        knowledge.add_term(
+            data.caller(keeper.name), GlossaryDraft(entry.term, tuple(entry.other_words))
+        )
     for demo in data.articles:
         draft = Draft(demo.title, demo.body, tuple(demo.tags))
         article = knowledge.write(data.caller(demo.author), draft)
